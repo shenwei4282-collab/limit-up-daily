@@ -256,6 +256,11 @@ def pick_top5(zt_pool, etf_pool, sector_heat):
     # 彻底过滤创业板后再排序
     pool_main = [s for s in zt_pool if not is_chinext(s["c"])]
     ranked = sorted(pool_main, key=score, reverse=True)[:5]
+
+    # 找出所有最高板的股票（用于梯队联动提醒）
+    max_lbc_main = max((s.get("lbc", 1) for s in pool_main), default=1)
+    top_leaders = [s for s in pool_main if s.get("lbc", 1) == max_lbc_main]
+
     stocks = []
     for s in ranked:
         hy = s.get("hybk", "")
@@ -286,28 +291,35 @@ def pick_top5(zt_pool, etf_pool, sector_heat):
         reasons = []
         # 1. 明日买入建议（放在最前面）
         reasons.append(f"【明日操作】{buy_rating}：{buy_reason}")
-        # 2. 板块热度
+        # 2. 梯队联动提醒（2板及以下必须看高位板脸色）
+        if lbc == 2 and top_leaders:
+            # 列出所有最高板股票，避免只选一只导致的混乱
+            leader_names = "、".join([f"{ld['n']}（{ld.get('lbc',3)}板）" for ld in top_leaders if ld["c"] != s["c"]])
+            if leader_names:
+                leader_lbc = max(ld.get("lbc", 3) for ld in top_leaders)
+                reasons.append(f"【梯队联动】本股2进3能否成功，取决于今日{leader_lbc}板龙头（{leader_names}）明日能否{leader_lbc+1}板；龙头成功则梯队完整，龙头断板则本股也需放弃")
+        # 3. 板块热度
         if heat >= 3:
             reasons.append(f"【板块】{hy}今日{heat}家涨停，属当前主线热点")
         elif heat == 2:
             reasons.append(f"【板块】{hy}今日{heat}家涨停，板块有联动效应")
         else:
             reasons.append(f"【板块】{hy}独立行情，{heat}家涨停")
-        # 3. 资金强度
+        # 4. 资金强度
         if ratio >= 2:
             reasons.append(f"【资金】封单{fund_yi:.1f}亿，占流通市值{ratio:.1f}%，抢购力度强")
         elif ratio >= 1:
             reasons.append(f"【资金】封单{fund_yi:.1f}亿，占流通市值{ratio:.1f}%，封单扎实")
         else:
             reasons.append(f"【资金】封单{fund_yi:.1f}亿")
-        # 4. 首封时间
+        # 5. 首封时间
         if fbt <= 93000:
             reasons.append(f"【时间】{fbt_str}即封板，早盘资金共识强")
         elif fbt <= 103000:
             reasons.append(f"【时间】{fbt_str}封板，上午完成涨停")
         else:
             reasons.append(f"【时间】{fbt_str}封板")
-        # 5. 趋势
+        # 6. 趋势
         if lbc >= 3:
             reasons.append(f"【趋势】已{days}天{lbc}板，处于主升浪")
         elif lbc == 2:

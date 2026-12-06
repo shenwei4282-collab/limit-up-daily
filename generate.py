@@ -374,13 +374,13 @@ def pick_top5(zt_pool, etf_pool, sector_heat, concept_groups=None):
         # ----- 明日买入评级（直接用前面算好的 _rating）-----
         buy_rating = s["_rating"]
         if buy_rating == "👀 优先观察":
-            buy_reason = "满足主线板块、早盘封单较强；观察方向：板块内部是否走出3板龙头，同时观察市场高标梯队表现"
+            buy_reason = "主线板块+早盘封单强，关注板块3板龙头能否走出"
         elif buy_rating == "🟡 次选关注":
-            buy_reason = "2板位置 + 板块有联动，但板块强度弱于主线，属于支线联动，弹性弱于主线标的"
+            buy_reason = "2板+板块联动，支线弹性弱于主线"
         elif buy_rating == "🟠 小仓博弈":
-            buy_reason = "独立个股行情，缺少板块共振，封单偏弱，属于空间板博弈，断板回撤风险高"
+            buy_reason = "独立行情，空间板博弈，断板风险高"
         else:
-            buy_reason = "板块无集群涨停，独立行情，缺少板块加持，接力性价比低"
+            buy_reason = "独立行情，缺板块加持，性价比低"
 
         # ----- 生成基于真实数据的推荐理由 -----
         reasons = []
@@ -397,14 +397,13 @@ def pick_top5(zt_pool, etf_pool, sector_heat, concept_groups=None):
                 # 同板块有龙头 → 看同板块
                 sector_max_lbc = max(x.get("lbc", 1) for x in same_sector_higher)
                 sector_leaders = [x for x in same_sector_higher if x.get("lbc", 1) == sector_max_lbc]
-                leader_names = "、".join([f"{ld['n']}（{ld.get('lbc',3)}板）" for ld in sector_leaders])
-                reasons.append(f"【梯队联动】本股2进3能否成功，优先看同板块（{hy}）{sector_max_lbc}板龙头（{leader_names}）明日能否{sector_max_lbc+1}板")
+                leader_names = "、".join([f"{ld['n']}（{ld.get('lbc',3)}板）" for ld in sector_leaders[:2]])
+                reasons.append(f"【梯队联动】2进3看同板块{sector_max_lbc}板龙头{leader_names}能否续板")
             elif market_leaders and max_lbc_all > 2:
                 # 同板块没龙头 → 兜底看全市场最高板（情绪风向标）
-                mkt_leader_names = "、".join([f"{ld['n']}（{ld.get('lbc',3)}板）" for ld in market_leaders if ld["c"] != s["c"]])
+                mkt_leader_names = "、".join([f"{ld['n']}（{ld.get('lbc',3)}板）" for ld in market_leaders[:2] if ld["c"] != s["c"]])
                 if mkt_leader_names:
-                    # 统一标准话术
-                    reasons.append(f"【情绪联动】本股板块暂无更高连板龙头，联动参考全市场最高连板梯队（{mkt_leader_names}）；若后续本板块走出更高板龙头，则联动切换为本板块龙头，优先跟随板块情绪。梯队标的出现分化、断板时，本标的的接力风险上升")
+                    reasons.append(f"【情绪联动】板块无高标，联动参考市场龙头{mkt_leader_names}，分化断板时接力风险上升")
         # 3. 板块热度
         if heat >= 3:
             reasons.append(f"【板块】{hy}今日{heat}家涨停，属当前主线热点")
@@ -870,25 +869,24 @@ tbody tr:hover {{ background: #fafbfc; }}
 .sub-title {{ font-size: 1rem; font-weight: 700; color: var(--ink); margin-bottom: 1rem; }}
 
 /* 股票卡片列表 */
-.stock-list {{ display: flex; flex-direction: column; gap: 1rem; }}
+.stock-list {{ display: flex; flex-direction: column; gap: 0.6rem; }}
 .stock-card {{
-  border: 1px solid var(--rule); border-radius: 12px; padding: 1.2rem 1.4rem;
+  border: 1px solid var(--rule); border-radius: 8px; padding: 0.7rem 1rem;
   background: #fafbfc; transition: all 0.15s;
 }}
 .stock-card:hover {{ border-color: var(--accent); background: #fff; }}
 .stock-card-head {{
-  display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
-  margin-bottom: 0.8rem; padding-bottom: 0.8rem; border-bottom: 1px dashed var(--rule);
+  display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
 }}
 .rank-badge {{
-  width: 2.2rem; height: 2.2rem; border-radius: 50%;
+  width: 1.6rem; height: 1.6rem; border-radius: 50%;
   background: var(--gold); color: #fff; font-weight: 800;
-  display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+  display: flex; align-items: center; justify-content: center; font-size: 0.85rem;
   flex-shrink: 0;
 }}
-.stock-meta {{ flex: 1; min-width: 150px; }}
-.stock-name {{ font-size: 1.1rem; font-weight: 700; color: var(--ink); }}
-.stock-code {{ font-size: 0.8rem; color: var(--muted); margin-top: 0.1rem; }}
+.stock-meta {{ flex: 1; min-width: 120px; }}
+.stock-name {{ font-size: 0.95rem; font-weight: 700; color: var(--ink); }}
+.stock-code {{ font-size: 0.72rem; color: var(--muted); margin-top: 0.1rem; }}
 .stock-tags {{ display: flex; gap: 0.5rem; flex-wrap: wrap; }}
 .stock-tags span {{
   font-size: 0.78rem; padding: 3px 10px; border-radius: 12px; font-weight: 600;
@@ -897,11 +895,13 @@ tbody tr:hover {{ background: #fafbfc; }}
 .tag-fund {{ background: #e0f2fe; color: #0369a1; }}
 .tag-ratio {{ background: #fef3c7; color: #b45309; }}
 .stock-reasons {{
-  list-style: none; padding: 0; display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.4rem 1.5rem;
+  list-style: none; padding: 0; margin-top: 0.5rem;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 0.2rem 1rem;
 }}
 .stock-reasons li {{
-  font-size: 0.85rem; color: #333; padding-left: 1rem; position: relative; line-height: 1.5;
+  font-size: 0.85rem; color: #333; line-height: 1.5;
+  padding-left: 1rem; position: relative;
 }}
 .stock-reasons li::before {{
   content: '▸'; position: absolute; left: 0; color: var(--accent); font-weight: bold;

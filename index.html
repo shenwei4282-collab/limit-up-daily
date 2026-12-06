@@ -145,25 +145,24 @@ tbody tr:hover { background: #fafbfc; }
 .sub-title { font-size: 1rem; font-weight: 700; color: var(--ink); margin-bottom: 1rem; }
 
 /* 股票卡片列表 */
-.stock-list { display: flex; flex-direction: column; gap: 1rem; }
+.stock-list { display: flex; flex-direction: column; gap: 0.6rem; }
 .stock-card {
-  border: 1px solid var(--rule); border-radius: 12px; padding: 1.2rem 1.4rem;
+  border: 1px solid var(--rule); border-radius: 8px; padding: 0.7rem 1rem;
   background: #fafbfc; transition: all 0.15s;
 }
 .stock-card:hover { border-color: var(--accent); background: #fff; }
 .stock-card-head {
-  display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
-  margin-bottom: 0.8rem; padding-bottom: 0.8rem; border-bottom: 1px dashed var(--rule);
+  display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
 }
 .rank-badge {
-  width: 2.2rem; height: 2.2rem; border-radius: 50%;
+  width: 1.6rem; height: 1.6rem; border-radius: 50%;
   background: var(--gold); color: #fff; font-weight: 800;
-  display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+  display: flex; align-items: center; justify-content: center; font-size: 0.85rem;
   flex-shrink: 0;
 }
-.stock-meta { flex: 1; min-width: 150px; }
-.stock-name { font-size: 1.1rem; font-weight: 700; color: var(--ink); }
-.stock-code { font-size: 0.8rem; color: var(--muted); margin-top: 0.1rem; }
+.stock-meta { flex: 1; min-width: 120px; }
+.stock-name { font-size: 0.95rem; font-weight: 700; color: var(--ink); }
+.stock-code { font-size: 0.72rem; color: var(--muted); margin-top: 0.1rem; }
 .stock-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 .stock-tags span {
   font-size: 0.78rem; padding: 3px 10px; border-radius: 12px; font-weight: 600;
@@ -172,11 +171,13 @@ tbody tr:hover { background: #fafbfc; }
 .tag-fund { background: #e0f2fe; color: #0369a1; }
 .tag-ratio { background: #fef3c7; color: #b45309; }
 .stock-reasons {
-  list-style: none; padding: 0; display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.4rem 1.5rem;
+  list-style: none; padding: 0; margin-top: 0.5rem;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 0.2rem 1rem;
 }
 .stock-reasons li {
-  font-size: 0.85rem; color: #333; padding-left: 1rem; position: relative; line-height: 1.5;
+  font-size: 0.85rem; color: #333; line-height: 1.5;
+  padding-left: 1rem; position: relative;
 }
 .stock-reasons li::before {
   content: '▸'; position: absolute; left: 0; color: var(--accent); font-weight: bold;
@@ -282,7 +283,7 @@ footer {
               <span style="background:#e63946;color:#fff;font-size:0.75rem;padding:0.15rem 0.5rem;border-radius:4px;font-weight:600">👀 优先观察</span>
             </div>
           </div>
-          <ul class="stock-reasons"><li>【明日操作】👀 优先观察：满足主线板块、早盘封单较强；观察方向：板块内部是否走出3板龙头，同时观察市场高标梯队表现</li><li>【情绪联动】本股板块暂无更高连板龙头，联动参考全市场最高连板梯队（大唐电信（3板）、格尔软件（3板）、华映科技（3板））；若后续本板块走出更高板龙头，则联动切换为本板块龙头，优先跟随板块情绪。梯队标的出现分化、断板时，本标的的接力风险上升</li><li>【板块】IT服务Ⅱ今日3家涨停，属当前主线热点</li><li>【概念】叠加9个集群概念（人工智能、华为概念、区块链），跨主线加持</li><li>【资金】封单2.5亿，占流通市值2.2%，抢购力度强</li><li>【时间】09:25:00即封板，早盘资金共识强</li><li>【趋势】二连板成功，趋势延续</li></ul>
+          <ul class="stock-reasons"><li>【明日操作】👀 优先观察：主线板块+早盘封单强，关注板块3板龙头能否走出</li><li>【情绪联动】板块无高标，联动参考市场龙头大唐电信（3板）、格尔软件（3板），分化断板时接力风险上升</li><li>【板块】IT服务Ⅱ今日3家涨停，属当前主线热点</li><li>【概念】叠加9个集群概念（人工智能、华为概念、区块链），跨主线加持</li><li>【资金】封单2.5亿，占流通市值2.2%，抢购力度强</li><li>【时间】09:25:00即封板，早盘资金共识强</li><li>【趋势】二连板成功，趋势延续</li></ul>
         </div><div class="stock-card" style="">
           <div class="stock-card-head">
             <div class="rank-badge">2</div>
@@ -297,7 +298,7 @@ footer {
               <span style="background:#f59e0b;color:#fff;font-size:0.75rem;padding:0.15rem 0.5rem;border-radius:4px;font-weight:600">🟡 次选关注</span>
             </div>
           </div>
-          <ul class="stock-reasons"><li>【明日操作】🟡 次选关注：2板位置 + 板块有联动，但板块强度弱于主线，属于支线联动，弹性弱于主线标的</li><li>【情绪联动】本股板块暂无更高连板龙头，联动参考全市场最高连板梯队（大唐电信（3板）、格尔软件（3板）、华映科技（3板））；若后续本板块走出更高板龙头，则联动切换为本板块龙头，优先跟随板块情绪。梯队标的出现分化、断板时，本标的的接力风险上升</li><li>【板块】计算机设今日2家涨停，板块有联动效应</li><li>【概念】叠加9个集群概念（央国企改革、人工智能、华为概念），跨主线加持</li><li>【资金】封单2.5亿，占流通市值1.8%，封单扎实</li><li>【时间】09:25:00即封板，早盘资金共识强</li><li>【趋势】二连板成功，趋势延续</li></ul>
+          <ul class="stock-reasons"><li>【明日操作】🟡 次选关注：2板+板块联动，支线弹性弱于主线</li><li>【情绪联动】板块无高标，联动参考市场龙头大唐电信（3板）、格尔软件（3板），分化断板时接力风险上升</li><li>【板块】计算机设今日2家涨停，板块有联动效应</li><li>【概念】叠加9个集群概念（央国企改革、人工智能、华为概念），跨主线加持</li><li>【资金】封单2.5亿，占流通市值1.8%，封单扎实</li><li>【时间】09:25:00即封板，早盘资金共识强</li><li>【趋势】二连板成功，趋势延续</li></ul>
         </div><div class="stock-card" style="">
           <div class="stock-card-head">
             <div class="rank-badge">3</div>
@@ -312,7 +313,7 @@ footer {
               <span style="background:#f97316;color:#fff;font-size:0.75rem;padding:0.15rem 0.5rem;border-radius:4px;font-weight:600">🟠 小仓博弈</span>
             </div>
           </div>
-          <ul class="stock-reasons"><li>【明日操作】🟠 小仓博弈：独立个股行情，缺少板块共振，封单偏弱，属于空间板博弈，断板回撤风险高</li><li>【板块】软件开发独立行情，1家涨停</li><li>【概念】叠加9个集群概念（人工智能、华为概念、区块链），跨主线加持</li><li>【资金】封单4.1亿，占流通市值9.1%，抢购力度强</li><li>【时间】09:25:01即封板，早盘资金共识强</li><li>【趋势】已5天3板，处于主升浪</li></ul>
+          <ul class="stock-reasons"><li>【明日操作】🟠 小仓博弈：独立行情，空间板博弈，断板风险高</li><li>【板块】软件开发独立行情，1家涨停</li><li>【概念】叠加9个集群概念（人工智能、华为概念、区块链），跨主线加持</li><li>【资金】封单4.1亿，占流通市值9.1%，抢购力度强</li><li>【时间】09:25:01即封板，早盘资金共识强</li><li>【趋势】已5天3板，处于主升浪</li></ul>
         </div><div class="stock-card" style="">
           <div class="stock-card-head">
             <div class="rank-badge">4</div>
@@ -327,7 +328,7 @@ footer {
               <span style="background:#f97316;color:#fff;font-size:0.75rem;padding:0.15rem 0.5rem;border-radius:4px;font-weight:600">🟠 小仓博弈</span>
             </div>
           </div>
-          <ul class="stock-reasons"><li>【明日操作】🟠 小仓博弈：独立个股行情，缺少板块共振，封单偏弱，属于空间板博弈，断板回撤风险高</li><li>【板块】通信设备独立行情，1家涨停</li><li>【概念】叠加5个集群概念（央国企改革、芯片概念、一带一路），跨主线加持</li><li>【资金】封单0.6亿</li><li>【时间】09:25:01即封板，早盘资金共识强</li><li>【趋势】已3天3板，处于主升浪</li></ul>
+          <ul class="stock-reasons"><li>【明日操作】🟠 小仓博弈：独立行情，空间板博弈，断板风险高</li><li>【板块】通信设备独立行情，1家涨停</li><li>【概念】叠加5个集群概念（央国企改革、芯片概念、一带一路），跨主线加持</li><li>【资金】封单0.6亿</li><li>【时间】09:25:01即封板，早盘资金共识强</li><li>【趋势】已3天3板，处于主升浪</li></ul>
         </div><div class="stock-card" style="">
           <div class="stock-card-head">
             <div class="rank-badge">5</div>
@@ -342,7 +343,7 @@ footer {
               <span style="background:#f97316;color:#fff;font-size:0.75rem;padding:0.15rem 0.5rem;border-radius:4px;font-weight:600">🟠 小仓博弈</span>
             </div>
           </div>
-          <ul class="stock-reasons"><li>【明日操作】🟠 小仓博弈：独立个股行情，缺少板块共振，封单偏弱，属于空间板博弈，断板回撤风险高</li><li>【板块】光学光电独立行情，1家涨停</li><li>【概念】命中多概念集群，跨主线有支撑</li><li>【资金】封单0.5亿</li><li>【时间】10:15:36封板，上午完成涨停</li><li>【趋势】已3天3板，处于主升浪</li></ul>
+          <ul class="stock-reasons"><li>【明日操作】🟠 小仓博弈：独立行情，空间板博弈，断板风险高</li><li>【板块】光学光电独立行情，1家涨停</li><li>【概念】命中多概念集群，跨主线有支撑</li><li>【资金】封单0.5亿</li><li>【时间】10:15:36封板，上午完成涨停</li><li>【趋势】已3天3板，处于主升浪</li></ul>
         </div>
     </div>
 
@@ -830,7 +831,7 @@ footer {
 
   <footer>
     <p>⚠️ 本页面仅作数据整理，不构成任何投资建议。股市有风险，入市需谨慎。</p>
-    <p style="margin-top:0.3rem;">数据源：东方财富 / 新浪财经 · 自动生成于 2026-12-06 21:47</p>
+    <p style="margin-top:0.3rem;">数据源：东方财富 / 新浪财经 · 自动生成于 2026-12-06 21:56</p>
   </footer>
 </div>
 

@@ -318,9 +318,42 @@ def pick_top5(zt_pool, etf_pool, sector_heat, concept_groups=None):
         if 5 < hs < 25: sc += 3
         return sc
 
-    # 彻底过滤创业板后再排序
+    # 彻底过滤创业板
     pool_main = [s for s in zt_pool if not is_chinext(s["c"])]
-    ranked = sorted(pool_main, key=score, reverse=True)[:5]
+
+    # 买入评级优先级（数值越大越靠前）
+    rating_priority = {
+        "👀 优先观察": 4,
+        "🟡 次选关注": 3,
+        "🟠 小仓博弈": 2,
+        "⚪ 观望": 1,
+    }
+
+    # 先全量计算每只的买入评级和综合score，再按评级优先级+score排序
+    def calc_rating(s):
+        hy = s.get("hybk", "")
+        heat = sector_heat.get(hy, 1)
+        ratio = (s.get("fund", 0) / s.get("ltsz", 1) * 100) if s.get("ltsz") else 0
+        lbc = s.get("lbc", 1)
+        if lbc == 2 and heat >= 3 and ratio >= 1:
+            return "👀 优先观察"
+        elif lbc == 2 and heat >= 2:
+            return "🟡 次选关注"
+        elif lbc >= 3:
+            return "🟠 小仓博弈"
+        else:
+            return "⚪ 观望"
+
+    for s in pool_main:
+        s["_rating"] = calc_rating(s)
+        s["_score"] = score(s)
+
+    # 排序：评级优先级降序 → 综合score降序
+    ranked = sorted(
+        pool_main,
+        key=lambda s: (rating_priority.get(s["_rating"], 0), s["_score"]),
+        reverse=True
+    )[:5]
 
     # 全市场最高板（用于"情绪联动"兜底提示）
     max_lbc_all = max((s.get("lbc", 1) for s in pool_main), default=1)
@@ -338,22 +371,15 @@ def pick_top5(zt_pool, etf_pool, sector_heat, concept_groups=None):
         days = (s.get("zttj") or {}).get("days", s.get("lbc", 1))
         lbc = s.get("lbc", 1)
 
-        # ----- 明日买入评级（按用户规则）-----
-        if lbc == 2 and heat >= 3 and ratio >= 1:
-            # 主线板块 + 早盘封单强 → 优先观察（去掉"成功率高"，更谨慎）
-            buy_rating = "👀 优先观察"
+        # ----- 明日买入评级（直接用前面算好的 _rating）-----
+        buy_rating = s["_rating"]
+        if buy_rating == "👀 优先观察":
             buy_reason = "满足主线板块、早盘封单较强；观察方向：板块内部是否走出3板龙头，同时观察市场高标梯队表现"
-        elif lbc == 2 and heat >= 2:
-            # 有联动但强度弱于主线 → 次选关注 + 备注支线
-            buy_rating = "🟡 次选关注"
+        elif buy_rating == "🟡 次选关注":
             buy_reason = "2板位置 + 板块有联动，但板块强度弱于主线，属于支线联动，弹性弱于主线标的"
-        elif lbc >= 3:
-            # 高位板独立行情、封单弱 → 小仓博弈 + 风险补充
-            buy_rating = "🟠 小仓博弈"
+        elif buy_rating == "🟠 小仓博弈":
             buy_reason = "独立个股行情，缺少板块共振，封单偏弱，属于空间板博弈，断板回撤风险高"
         else:
-            # 独立行情、无板块集群 → 观望 + 补充
-            buy_rating = "⚪ 观望"
             buy_reason = "板块无集群涨停，独立行情，缺少板块加持，接力性价比低"
 
         # ----- 生成基于真实数据的推荐理由 -----

@@ -194,13 +194,14 @@ def build_tiers(zt_pool):
             "fund": yi(s.get("fund", 0)), "hs": f"{s.get('hs',0):.1f}",
             "is_chinext": is_chinext(s["c"])
         }
-        # 优先归入"炸板回封"分类：只要盘中炸过板（zbc>=1），不论几板，都是分歧转一致走势
-        if zbc >= 1:
-            tiers["rebreak"]["items"].append(item)
-        elif lbc >= 4:
+        # 分类优先级：先看板高（梯队），再看走势（炸板回封）
+        # 3板股票不管炸没炸过板，都归入"三进四候选"——明天核心任务是冲4板
+        if lbc >= 4:
             tiers["multi"]["items"].append(item)     # 4板及以上
         elif lbc == 3:
-            tiers["t34"]["items"].append(item)        # 三进四候选
+            tiers["t34"]["items"].append(item)        # 三进四候选（含炸过板的）
+        elif zbc >= 1:
+            tiers["rebreak"]["items"].append(item)    # 炸板回封（仅2板及以下）
         elif lbc == 2:
             tiers["second"]["items"].append(item)     # 干净二板
         elif lbc == 1:
@@ -257,9 +258,9 @@ def pick_top5(zt_pool, etf_pool, sector_heat):
     pool_main = [s for s in zt_pool if not is_chinext(s["c"])]
     ranked = sorted(pool_main, key=score, reverse=True)[:5]
 
-    # 找出所有最高板的股票（用于梯队联动提醒）
-    max_lbc_main = max((s.get("lbc", 1) for s in pool_main), default=1)
-    top_leaders = [s for s in pool_main if s.get("lbc", 1) == max_lbc_main]
+    # 全市场最高板（用于"情绪联动"兜底提示）
+    max_lbc_all = max((s.get("lbc", 1) for s in pool_main), default=1)
+    market_leaders = [s for s in pool_main if s.get("lbc", 1) == max_lbc_all]
 
     stocks = []
     for s in ranked:
@@ -273,31 +274,47 @@ def pick_top5(zt_pool, etf_pool, sector_heat):
         days = (s.get("zttj") or {}).get("days", s.get("lbc", 1))
         lbc = s.get("lbc", 1)
 
-        # ----- 明日买入评级 -----
+        # ----- 明日买入评级（按用户规则）-----
         if lbc == 2 and heat >= 3 and ratio >= 1:
-            buy_rating = "⭐ 首选买入"
-            buy_reason = "2板位置 + 主线板块（今日3家涨停）+ 封单扎实，明日2进3成功率高"
+            # 主线板块 + 早盘封单强 → 优先观察（去掉"成功率高"，更谨慎）
+            buy_rating = "👀 优先观察"
+            buy_reason = "满足主线板块、早盘封单较强；观察方向：板块内部是否走出3板龙头，同时观察市场高标梯队表现"
         elif lbc == 2 and heat >= 2:
+            # 有联动但强度弱于主线 → 次选关注 + 备注支线
             buy_rating = "🟡 次选关注"
-            buy_reason = "2板位置 + 板块有联动，明日2进3可观察"
+            buy_reason = "2板位置 + 板块有联动，但板块强度弱于主线，属于支线联动，弹性弱于主线标的"
         elif lbc >= 3:
+            # 高位板独立行情、封单弱 → 小仓博弈 + 风险补充
             buy_rating = "🟠 小仓博弈"
-            buy_reason = "高位板冲晋级（生死战），成则打开空间，败则大面，需小仓位"
+            buy_reason = "独立个股行情，缺少板块共振，封单偏弱，属于空间板博弈，断板回撤风险高"
         else:
+            # 独立行情、无板块集群 → 观望 + 补充
             buy_rating = "⚪ 观望"
-            buy_reason = "独立行情或位置不佳，明日追高风险大"
+            buy_reason = "板块无集群涨停，独立行情，缺少板块加持，接力性价比低"
 
         # ----- 生成基于真实数据的推荐理由 -----
         reasons = []
         # 1. 明日买入建议（放在最前面）
         reasons.append(f"【明日操作】{buy_rating}：{buy_reason}")
-        # 2. 梯队联动提醒（2板及以下必须看高位板脸色）
-        if lbc == 2 and top_leaders:
-            # 列出所有最高板股票，避免只选一只导致的混乱
-            leader_names = "、".join([f"{ld['n']}（{ld.get('lbc',3)}板）" for ld in top_leaders if ld["c"] != s["c"]])
-            if leader_names:
-                leader_lbc = max(ld.get("lbc", 3) for ld in top_leaders)
-                reasons.append(f"【梯队联动】本股2进3能否成功，取决于今日{leader_lbc}板龙头（{leader_names}）明日能否{leader_lbc+1}板；龙头成功则梯队完整，龙头断板则本股也需放弃")
+        # 2. 梯队联动/情绪联动提醒
+        if lbc == 2:
+            # 先找同板块有没有更高板龙头
+            same_sector_higher = [
+                x for x in pool_main
+                if x.get("hybk", "") == hy and x.get("lbc", 1) > 2 and x["c"] != s["c"]
+            ]
+            if same_sector_higher:
+                # 同板块有龙头 → 看同板块
+                sector_max_lbc = max(x.get("lbc", 1) for x in same_sector_higher)
+                sector_leaders = [x for x in same_sector_higher if x.get("lbc", 1) == sector_max_lbc]
+                leader_names = "、".join([f"{ld['n']}（{ld.get('lbc',3)}板）" for ld in sector_leaders])
+                reasons.append(f"【梯队联动】本股2进3能否成功，优先看同板块（{hy}）{sector_max_lbc}板龙头（{leader_names}）明日能否{sector_max_lbc+1}板")
+            elif market_leaders and max_lbc_all > 2:
+                # 同板块没龙头 → 兜底看全市场最高板（情绪风向标）
+                mkt_leader_names = "、".join([f"{ld['n']}（{ld.get('lbc',3)}板）" for ld in market_leaders if ld["c"] != s["c"]])
+                if mkt_leader_names:
+                    # 统一标准话术
+                    reasons.append(f"【情绪联动】本股板块暂无更高连板龙头，联动参考全市场最高连板梯队（{mkt_leader_names}）；若后续本板块走出更高板龙头，则联动切换为本板块龙头，优先跟随板块情绪。梯队标的出现分化、断板时，本标的的接力风险上升")
         # 3. 板块热度
         if heat >= 3:
             reasons.append(f"【板块】{hy}今日{heat}家涨停，属当前主线热点")
@@ -542,9 +559,9 @@ def generate_html(date, zt_pool, zb_pool, etf_pool):
     top5_stock_cards = ""
     for i, s in enumerate(top5_stocks):
         reasons_html = "".join(f"<li>{r}</li>" for r in s["reasons"])
-        # 买入评级标签配色（A股习惯：红=买入）
+        # 买入评级标签配色（A股习惯：红=涨=买入）
         rating = s.get("buy_rating", "")
-        if "首选" in rating:
+        if "优先观察" in rating:
             rating_style = "background:#e63946;color:#fff"
         elif "次选" in rating:
             rating_style = "background:#f59e0b;color:#fff"
@@ -552,7 +569,7 @@ def generate_html(date, zt_pool, zb_pool, etf_pool):
             rating_style = "background:#f97316;color:#fff"
         else:
             rating_style = "background:#9ca3af;color:#fff"
-        top5_stock_cards += f"""<div class="stock-card" style="{ 'border-left: 4px solid #e63946;' if '首选' in rating else '' }">
+        top5_stock_cards += f"""<div class="stock-card" style="{ 'border-left: 4px solid #e63946;' if '优先观察' in rating else '' }">
           <div class="stock-card-head">
             <div class="rank-badge">{i+1}</div>
             <div class="stock-meta">

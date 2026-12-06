@@ -77,6 +77,57 @@ def fetch_etf():
     except Exception:
         return []
 
+# 热门概念关键词白名单（只保留打板圈关注的概念，过滤掉无关的）
+CONCEPT_WHITELIST = [
+    "华为", "鸿蒙", "昇腾", "鲲鹏", "信创", "国产软件", "网络安全", "数据安全",
+    "算力", "数据中心", "云计算", "AI", "人工智能", "大模型", "芯片", "半导体",
+    "消费电子", "苹果", "机器人", "新能源", "光伏", "锂电池", "军工", "航天",
+    "医药", "中药", "白酒", "食品", "零售", "房地产", "基建", "一带一路",
+    "国企改革", "央企", "东数西算", "区块链", "数字货币", "元宇宙",
+]
+
+def fetch_concepts(code):
+    """查询单只股票所属的概念板块名称（只返回白名单内的热门概念）"""
+    suffix = "SH" if code.startswith("6") else "SZ"
+    url = (f"https://datacenter.eastmoney.com/securities/api/data/v1/get?"
+           f"reportName=RPT_F10_CORETHEME_BOARDTYPE&columns=BOARD_NAME"
+           f"&pageNumber=1&pageSize=20&filter=(SECUCODE%3D%22{code}.{suffix}%22)")
+    try:
+        r = subprocess.run(
+            ["curl", "-s", "--max-time", "8",
+             "-H", "User-Agent: Mozilla/5.0",
+             "-H", "Referer: https://data.eastmoney.com/",
+             url],
+            capture_output=True, text=True, timeout=12
+        )
+        d = json.loads(r.stdout)
+        rows = (d.get("result") or {}).get("data") or []
+        concepts = []
+        for row in rows:
+            name = row.get("BOARD_NAME", "")
+            # 只保留白名单内的热门概念
+            for kw in CONCEPT_WHITELIST:
+                if kw in name:
+                    concepts.append(name)
+                    break
+        return list(set(concepts))  # 去重
+    except Exception:
+        return []
+
+def build_concept_groups(zt_pool):
+    """按概念板块分组涨停股（只保留主板）"""
+    groups = {}
+    for s in zt_pool:
+        if is_chinext(s["c"]):
+            continue
+        concepts = fetch_concepts(s["c"])
+        for c in concepts:
+            groups.setdefault(c, []).append(s)
+    # 只保留有2只以上涨停股的概念（有集群效应的）
+    groups = {k: v for k, v in groups.items() if len(v) >= 2}
+    # 按涨停数量排序
+    return dict(sorted(groups.items(), key=lambda x: -len(x[1])))
+
 def fetch_up5_pool():
     """
     拉取"近5日连续上涨"的候选池：
@@ -219,22 +270,35 @@ def build_sector_heatmap(zt_pool):
     # 按热度排序
     return dict(sorted(heat.items(), key=lambda x: -x[1]))
 
-def pick_top5(zt_pool, etf_pool, sector_heat):
+def pick_top5(zt_pool, etf_pool, sector_heat, concept_groups=None):
     """
     改进评分模型（全部基于真实数据）：
     - 板块热度：该行业今日涨停家数越多分越高（主线热点）
+    - 概念热度：命中的集群概念越多分越高（跨主线加持）⭐新增
     - 资金强度：封单/流通市值比（抢购力度）
     - 首封时间：越早封板分越高（资金共识）
     - 连板趋势：zttj.days 历史连续涨停天数（趋势延续）
     - 换手健康：5%~25% 加分
     - 炸板次数：扣分
     """
+    concept_groups = concept_groups or {}
+
+    def get_concept_heat(code):
+        """这只股票命中的所有集群概念的涨停数总和"""
+        total = 0
+        for concept, stocks in concept_groups.items():
+            if any(s["c"] == code for s in stocks):
+                total += len(stocks)
+        return total
+
     def score(s):
         if is_chinext(s["c"]): return -999
         sc = 0
         hy = s.get("hybk", "")
-        # 板块热度分（权重最大）
+        # 行业板块热度分
         sc += sector_heat.get(hy, 1) * 8
+        # 概念热度分（跨主线加持，权重高）
+        sc += get_concept_heat(s["c"]) * 0.3
         # 连板梯队分
         sc += (s.get("lbc", 1)) * 10
         # 资金强度：封单占流通市值比
@@ -322,6 +386,16 @@ def pick_top5(zt_pool, etf_pool, sector_heat):
             reasons.append(f"【板块】{hy}今日{heat}家涨停，板块有联动效应")
         else:
             reasons.append(f"【板块】{hy}独立行情，{heat}家涨停")
+        # 3.5 概念热度（跨主线加持）
+        c_heat = get_concept_heat(s["c"])
+        if c_heat >= 30:
+            # 找出这只股票命中的概念名
+            hit_concepts = [c for c, stocks in concept_groups.items()
+                            if any(x["c"] == s["c"] for x in stocks)]
+            top_concepts = "、".join(hit_concepts[:3])
+            reasons.append(f"【概念】叠加{len(hit_concepts)}个集群概念（{top_concepts}），跨主线加持")
+        elif c_heat >= 15:
+            reasons.append(f"【概念】命中多概念集群，跨主线有支撑")
         # 4. 资金强度
         if ratio >= 2:
             reasons.append(f"【资金】封单{fund_yi:.1f}亿，占流通市值{ratio:.1f}%，抢购力度强")
@@ -463,7 +537,8 @@ def generate_html(date, zt_pool, zb_pool, etf_pool):
 
     tiers = build_tiers(zt_pool)
     sector_heat = build_sector_heatmap(zt_pool)
-    top5_stocks, top5_etfs = pick_top5(zt_pool, etf_pool, sector_heat)
+    concept_groups = build_concept_groups(zt_pool)
+    top5_stocks, top5_etfs = pick_top5(zt_pool, etf_pool, sector_heat, concept_groups)
     first_board_top5 = pick_first_board_top5(zt_pool, sector_heat)
     up5_pool = fetch_up5_pool()
 
@@ -541,6 +616,18 @@ def generate_html(date, zt_pool, zb_pool, etf_pool):
           <p class="tier-desc">{t['desc']}</p>
           {render_stock_table(t['items'])}
         </section>"""
+
+    # 概念板块分组 HTML（只显示有2只以上涨停的热门概念，最多5个）
+    concept_html = ""
+    if concept_groups:
+        for concept, stocks in list(concept_groups.items())[:5]:
+            stock_names = "、".join([f"{s['n']}({s['c']})" for s in stocks])
+            concept_html += f"""<div class="concept-card">
+              <div class="concept-name">{concept} <span class="concept-count">{len(stocks)}只涨停</span></div>
+              <div class="concept-stocks">{stock_names}</div>
+            </div>"""
+    else:
+        concept_html = '<p class="muted">当日无集群效应的热门概念</p>'
 
     # 炸板 HTML
     zb_rows = ""
@@ -691,6 +778,16 @@ header .sub {{ color: var(--muted); margin-top: 0.5rem; font-size: 0.95rem; }}
 .stat-card.c-green .num  {{ color: #16a34a; }}
 .stat-card.c-gray .num   {{ color: #8c95a5; }}
 
+/* 概念板块卡片 */
+.concept-card {{
+  background: var(--bg2); border: 1px solid var(--rule); border-radius: 10px;
+  padding: 1rem 1.2rem; margin-bottom: 0.8rem;
+  border-left: 3px solid var(--accent);
+}}
+.concept-name {{ font-weight: 700; font-size: 1rem; color: var(--ink); margin-bottom: 0.4rem; }}
+.concept-count {{ font-size: 0.75rem; color: var(--accent); margin-left: 0.5rem; }}
+.concept-stocks {{ font-size: 0.9rem; color: var(--muted); line-height: 1.6; }}
+
 /* 区块 */
 section.block {{
   background: var(--bg2); border: 1px solid var(--rule); border-radius: 14px;
@@ -838,6 +935,7 @@ footer {{
   <div class="nav-inner">
     <div class="nav-brand">📈 涨停复盘</div>
     <a href="#top5">⭐ TOP5</a>
+    <a href="#concept">🔥 概念板块</a>
     <a href="#tier-t34">🚀 三进四<span class="num">{t34_count}</span></a>
     <a href="#tier-multi">🏆 高位板<span class="num">{multi_count}</span></a>
     <a href="#tier-second">二连板<span class="num">{second_count}</span></a>
@@ -882,6 +980,12 @@ footer {{
     <div class="etf-list">
       {top5_etf_cards}
     </div>
+  </section>
+
+  <section class="block" id="concept">
+    <h2>🔥 热门概念板块（集群涨停） <span class="tag">华为/信创/算力等</span></h2>
+    <p class="muted" style="margin-bottom:1rem;">按概念归类涨停股，只保留有2只以上涨停的概念（有集群效应的主线）</p>
+    {concept_html}
   </section>
 
   <section class="block">

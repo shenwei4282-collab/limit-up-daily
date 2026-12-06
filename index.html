@@ -79,6 +79,16 @@ header .sub { color: var(--muted); margin-top: 0.5rem; font-size: 0.95rem; }
 .stat-card.c-green .num  { color: #16a34a; }
 .stat-card.c-gray .num   { color: #8c95a5; }
 
+/* 概念板块卡片 */
+.concept-card {
+  background: var(--bg2); border: 1px solid var(--rule); border-radius: 10px;
+  padding: 1rem 1.2rem; margin-bottom: 0.8rem;
+  border-left: 3px solid var(--accent);
+}
+.concept-name { font-weight: 700; font-size: 1rem; color: var(--ink); margin-bottom: 0.4rem; }
+.concept-count { font-size: 0.75rem; color: var(--accent); margin-left: 0.5rem; }
+.concept-stocks { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+
 /* 区块 */
 section.block {
   background: var(--bg2); border: 1px solid var(--rule); border-radius: 14px;
@@ -226,6 +236,7 @@ footer {
   <div class="nav-inner">
     <div class="nav-brand">📈 涨停复盘</div>
     <a href="#top5">⭐ TOP5</a>
+    <a href="#concept">🔥 概念板块</a>
     <a href="#tier-t34">🚀 三进四<span class="num">3</span></a>
     <a href="#tier-multi">🏆 高位板<span class="num">0</span></a>
     <a href="#tier-second">二连板<span class="num">4</span></a>
@@ -271,7 +282,7 @@ footer {
               <span style="background:#f97316;color:#fff;font-size:0.75rem;padding:0.15rem 0.5rem;border-radius:4px;font-weight:600">🟠 小仓博弈</span>
             </div>
           </div>
-          <ul class="stock-reasons"><li>【明日操作】🟠 小仓博弈：独立个股行情，缺少板块共振，封单偏弱，属于空间板博弈，断板回撤风险高</li><li>【板块】软件开发独立行情，1家涨停</li><li>【资金】封单4.1亿，占流通市值9.1%，抢购力度强</li><li>【时间】09:25:01即封板，早盘资金共识强</li><li>【趋势】已5天3板，处于主升浪</li></ul>
+          <ul class="stock-reasons"><li>【明日操作】🟠 小仓博弈：独立个股行情，缺少板块共振，封单偏弱，属于空间板博弈，断板回撤风险高</li><li>【板块】软件开发独立行情，1家涨停</li><li>【概念】叠加9个集群概念（人工智能、华为概念、区块链），跨主线加持</li><li>【资金】封单4.1亿，占流通市值9.1%，抢购力度强</li><li>【时间】09:25:01即封板，早盘资金共识强</li><li>【趋势】已5天3板，处于主升浪</li></ul>
         </div><div class="stock-card" style="border-left: 4px solid #e63946;">
           <div class="stock-card-head">
             <div class="rank-badge">2</div>
@@ -286,7 +297,7 @@ footer {
               <span style="background:#e63946;color:#fff;font-size:0.75rem;padding:0.15rem 0.5rem;border-radius:4px;font-weight:600">👀 优先观察</span>
             </div>
           </div>
-          <ul class="stock-reasons"><li>【明日操作】👀 优先观察：满足主线板块、早盘封单较强；观察方向：板块内部是否走出3板龙头，同时观察市场高标梯队表现</li><li>【情绪联动】本股板块暂无更高连板龙头，联动参考全市场最高连板梯队（大唐电信（3板）、格尔软件（3板）、华映科技（3板））；若后续本板块走出更高板龙头，则联动切换为本板块龙头，优先跟随板块情绪。梯队标的出现分化、断板时，本标的的接力风险上升</li><li>【板块】IT服务Ⅱ今日3家涨停，属当前主线热点</li><li>【资金】封单2.5亿，占流通市值2.2%，抢购力度强</li><li>【时间】09:25:00即封板，早盘资金共识强</li><li>【趋势】二连板成功，趋势延续</li></ul>
+          <ul class="stock-reasons"><li>【明日操作】👀 优先观察：满足主线板块、早盘封单较强；观察方向：板块内部是否走出3板龙头，同时观察市场高标梯队表现</li><li>【情绪联动】本股板块暂无更高连板龙头，联动参考全市场最高连板梯队（大唐电信（3板）、格尔软件（3板）、华映科技（3板））；若后续本板块走出更高板龙头，则联动切换为本板块龙头，优先跟随板块情绪。梯队标的出现分化、断板时，本标的的接力风险上升</li><li>【板块】IT服务Ⅱ今日3家涨停，属当前主线热点</li><li>【概念】叠加9个集群概念（人工智能、华为概念、区块链），跨主线加持</li><li>【资金】封单2.5亿，占流通市值2.2%，抢购力度强</li><li>【时间】09:25:00即封板，早盘资金共识强</li><li>【趋势】二连板成功，趋势延续</li></ul>
         </div><div class="stock-card" style="">
           <div class="stock-card-head">
             <div class="rank-badge">3</div>
@@ -301,7 +312,7 @@ footer {
               <span style="background:#f59e0b;color:#fff;font-size:0.75rem;padding:0.15rem 0.5rem;border-radius:4px;font-weight:600">🟡 次选关注</span>
             </div>
           </div>
-          <ul class="stock-reasons"><li>【明日操作】🟡 次选关注：2板位置 + 板块有联动，但板块强度弱于主线，属于支线联动，弹性弱于主线标的</li><li>【情绪联动】本股板块暂无更高连板龙头，联动参考全市场最高连板梯队（大唐电信（3板）、格尔软件（3板）、华映科技（3板））；若后续本板块走出更高板龙头，则联动切换为本板块龙头，优先跟随板块情绪。梯队标的出现分化、断板时，本标的的接力风险上升</li><li>【板块】计算机设今日2家涨停，板块有联动效应</li><li>【资金】封单2.5亿，占流通市值1.8%，封单扎实</li><li>【时间】09:25:00即封板，早盘资金共识强</li><li>【趋势】二连板成功，趋势延续</li></ul>
+          <ul class="stock-reasons"><li>【明日操作】🟡 次选关注：2板位置 + 板块有联动，但板块强度弱于主线，属于支线联动，弹性弱于主线标的</li><li>【情绪联动】本股板块暂无更高连板龙头，联动参考全市场最高连板梯队（大唐电信（3板）、格尔软件（3板）、华映科技（3板））；若后续本板块走出更高板龙头，则联动切换为本板块龙头，优先跟随板块情绪。梯队标的出现分化、断板时，本标的的接力风险上升</li><li>【板块】计算机设今日2家涨停，板块有联动效应</li><li>【概念】叠加9个集群概念（央国企改革、人工智能、华为概念），跨主线加持</li><li>【资金】封单2.5亿，占流通市值1.8%，封单扎实</li><li>【时间】09:25:00即封板，早盘资金共识强</li><li>【趋势】二连板成功，趋势延续</li></ul>
         </div><div class="stock-card" style="">
           <div class="stock-card-head">
             <div class="rank-badge">4</div>
@@ -316,7 +327,7 @@ footer {
               <span style="background:#f97316;color:#fff;font-size:0.75rem;padding:0.15rem 0.5rem;border-radius:4px;font-weight:600">🟠 小仓博弈</span>
             </div>
           </div>
-          <ul class="stock-reasons"><li>【明日操作】🟠 小仓博弈：独立个股行情，缺少板块共振，封单偏弱，属于空间板博弈，断板回撤风险高</li><li>【板块】通信设备独立行情，1家涨停</li><li>【资金】封单0.6亿</li><li>【时间】09:25:01即封板，早盘资金共识强</li><li>【趋势】已3天3板，处于主升浪</li></ul>
+          <ul class="stock-reasons"><li>【明日操作】🟠 小仓博弈：独立个股行情，缺少板块共振，封单偏弱，属于空间板博弈，断板回撤风险高</li><li>【板块】通信设备独立行情，1家涨停</li><li>【概念】叠加5个集群概念（央国企改革、芯片概念、一带一路），跨主线加持</li><li>【资金】封单0.6亿</li><li>【时间】09:25:01即封板，早盘资金共识强</li><li>【趋势】已3天3板，处于主升浪</li></ul>
         </div><div class="stock-card" style="">
           <div class="stock-card-head">
             <div class="rank-badge">5</div>
@@ -331,7 +342,7 @@ footer {
               <span style="background:#9ca3af;color:#fff;font-size:0.75rem;padding:0.15rem 0.5rem;border-radius:4px;font-weight:600">⚪ 观望</span>
             </div>
           </div>
-          <ul class="stock-reasons"><li>【明日操作】⚪ 观望：板块无集群涨停，独立行情，缺少板块加持，接力性价比低</li><li>【情绪联动】本股板块暂无更高连板龙头，联动参考全市场最高连板梯队（大唐电信（3板）、格尔软件（3板）、华映科技（3板））；若后续本板块走出更高板龙头，则联动切换为本板块龙头，优先跟随板块情绪。梯队标的出现分化、断板时，本标的的接力风险上升</li><li>【板块】化学制品独立行情，1家涨停</li><li>【资金】封单2.5亿，占流通市值1.3%，封单扎实</li><li>【时间】09:25:00即封板，早盘资金共识强</li><li>【趋势】二连板成功，趋势延续</li></ul>
+          <ul class="stock-reasons"><li>【明日操作】⚪ 观望：板块无集群涨停，独立行情，缺少板块加持，接力性价比低</li><li>【情绪联动】本股板块暂无更高连板龙头，联动参考全市场最高连板梯队（大唐电信（3板）、格尔软件（3板）、华映科技（3板））；若后续本板块走出更高板龙头，则联动切换为本板块龙头，优先跟随板块情绪。梯队标的出现分化、断板时，本标的的接力风险上升</li><li>【板块】化学制品独立行情，1家涨停</li><li>【概念】叠加5个集群概念（央国企改革、人工智能、一带一路），跨主线加持</li><li>【资金】封单2.5亿，占流通市值1.3%，封单扎实</li><li>【时间】09:25:00即封板，早盘资金共识强</li><li>【趋势】二连板成功，趋势延续</li></ul>
         </div>
     </div>
 
@@ -445,6 +456,27 @@ footer {
           <div class="etf-amt muted">1.13亿</div>
         </div>
     </div>
+  </section>
+
+  <section class="block" id="concept">
+    <h2>🔥 热门概念板块（集群涨停） <span class="tag">华为/信创/算力等</span></h2>
+    <p class="muted" style="margin-bottom:1rem;">按概念归类涨停股，只保留有2只以上涨停的概念（有集群效应的主线）</p>
+    <div class="concept-card">
+              <div class="concept-name">央国企改革 <span class="concept-count">13只涨停</span></div>
+              <div class="concept-stocks">江南化工(002226)、电科网安(002268)、大唐电信(600198)、浙江东方(600120)、长虹美菱(000521)、上海贝岭(600171)、中国长城(000066)、兰石重装(603169)、高新发展(000628)、华映科技(000536)、合百集团(000417)、张江高科(600895)、华升股份(600156)</div>
+            </div><div class="concept-card">
+              <div class="concept-name">人工智能 <span class="concept-count">11只涨停</span></div>
+              <div class="concept-stocks">神州信息(000555)、江南化工(002226)、电科网安(002268)、格尔软件(603232)、长虹美菱(000521)、信雅达(600571)、中电鑫龙(002298)、华胜天成(600410)、四川长虹(600839)、东方嘉盛(002889)、张江高科(600895)</div>
+            </div><div class="concept-card">
+              <div class="concept-name">华为概念 <span class="concept-count">10只涨停</span></div>
+              <div class="concept-stocks">神州信息(000555)、电科网安(002268)、格尔软件(603232)、长虹美菱(000521)、中电鑫龙(002298)、中国长城(000066)、华胜天成(600410)、华映科技(000536)、捷荣技术(002855)、四川长虹(600839)</div>
+            </div><div class="concept-card">
+              <div class="concept-name">区块链 <span class="concept-count">8只涨停</span></div>
+              <div class="concept-stocks">神州信息(000555)、电科网安(002268)、格尔软件(603232)、中电鑫龙(002298)、中国长城(000066)、华胜天成(600410)、四川长虹(600839)、东方嘉盛(002889)</div>
+            </div><div class="concept-card">
+              <div class="concept-name">芯片概念 <span class="concept-count">8只涨停</span></div>
+              <div class="concept-stocks">电科网安(002268)、大唐电信(600198)、上海贝岭(600171)、中国长城(000066)、华胜天成(600410)、高新发展(000628)、四川长虹(600839)、张江高科(600895)</div>
+            </div>
   </section>
 
   <section class="block">
@@ -798,7 +830,7 @@ footer {
 
   <footer>
     <p>⚠️ 本页面仅作数据整理，不构成任何投资建议。股市有风险，入市需谨慎。</p>
-    <p style="margin-top:0.3rem;">数据源：东方财富 / 新浪财经 · 自动生成于 2026-12-06 21:06</p>
+    <p style="margin-top:0.3rem;">数据源：东方财富 / 新浪财经 · 自动生成于 2026-12-06 21:20</p>
   </footer>
 </div>
 

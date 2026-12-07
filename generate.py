@@ -137,7 +137,7 @@ def fetch_up5_pool():
     4. 综合评分（连涨天数、累计涨幅、换手、流通市值）筛出 Top5
     """
     url = ("https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/"
-           "Market_Center.getHQNodeData?page=1&num=200&sort=changepercent&asc=0&node=hs_a")
+           "Market_Center.getHQNodeData?page=1&num=400&sort=changepercent&asc=0&node=hs_a")
     try:
         r = subprocess.run(
             ["curl", "-s", "--max-time", "15",
@@ -162,7 +162,7 @@ def fetch_up5_pool():
         cleaned.append(s)
 
     results = []
-    for s in cleaned[:30]:
+    for s in cleaned[:80]:
         symbol = f"sh{s['code']}" if s['code'].startswith('6') else f"sz{s['code']}"
         kline_url = (f"https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData"
                      f"?symbol={symbol}&scale=240&ma=no&datalen=10")
@@ -181,7 +181,7 @@ def fetch_up5_pool():
                     up_days += 1
                 else:
                     break
-            if up_days < 5:
+            if up_days < 4:
                 continue
             recent5 = klines[-5:]
             cum_chg = (float(recent5[-1]["close"]) - float(recent5[0]["open"])) / float(recent5[0]["open"]) * 100
@@ -1021,7 +1021,7 @@ footer {{
 
   <section class="block" id="up5">
     <h2>📈 近 5 日连涨精选 <span class="tag">非涨停 · 可关注</span></h2>
-    <p class="muted" style="margin-bottom:1rem;">连续 5 天收阳但今日未涨停，趋势延续型个股，已剔除创业板/科创板/ST</p>
+    <p class="muted" style="margin-bottom:1rem;">连续 4+ 天收阳但今日未涨停，趋势延续型个股，已剔除创业板/科创板/ST</p>
     <div class="stock-list">
       {up5_cards}
     </div>

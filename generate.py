@@ -181,7 +181,7 @@ def fetch_up5_pool():
                     up_days += 1
                 else:
                     break
-            if up_days < 4:
+            if up_days < 3:
                 continue
             recent5 = klines[-5:]
             cum_chg = (float(recent5[-1]["close"]) - float(recent5[0]["open"])) / float(recent5[0]["open"]) * 100
@@ -1021,7 +1021,7 @@ footer {{
 
   <section class="block" id="up5">
     <h2>📈 近 5 日连涨精选 <span class="tag">非涨停 · 可关注</span></h2>
-    <p class="muted" style="margin-bottom:1rem;">连续 4+ 天收阳但今日未涨停，趋势延续型个股，已剔除创业板/科创板/ST</p>
+    <p class="muted" style="margin-bottom:1rem;">连续 3+ 天收阳但今日未涨停，趋势延续型个股，已剔除创业板/科创板/ST</p>
     <div class="stock-list">
       {up5_cards}
     </div>

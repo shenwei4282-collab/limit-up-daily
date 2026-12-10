@@ -38,8 +38,7 @@ jobs:
 
           # 切到 gh-pages 分支
           git fetch origin gh-pages
-         git checkout -f gh-pages
-
+          git checkout -f gh-pages
 
           # 用刚生成的覆盖
           cp /tmp/index.html ./index.html

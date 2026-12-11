@@ -1,0 +1,141 @@
+{
+  "20261207": [
+    {
+      "code": "603038",
+      "name": "华立股份",
+      "rec_close": 14.37,
+      "d1": {
+        "date": "20261208",
+        "close": 15.81,
+        "chg": 10.02,
+        "is_zt": true,
+        "is_red": true
+      },
+      "d2": {
+        "date": "20261209",
+        "close": 15.23,
+        "chg": 5.98,
+        "is_zt": false,
+        "is_red": true
+      },
+      "d3": {
+        "date": "20261210",
+        "close": 13.72,
+        "chg": -4.52,
+        "is_zt": false,
+        "is_red": false
+      }
+    }
+  ],
+  "20261208": [
+    {
+      "code": "600280",
+      "name": "中央商场",
+      "rec_close": 3.5,
+      "d1": {
+        "date": "20261209",
+        "close": 3.43,
+        "chg": -2.0,
+        "is_zt": false,
+        "is_red": false
+      },
+      "d2": {
+        "date": "20261210",
+        "close": 3.46,
+        "chg": -1.14,
+        "is_zt": false,
+        "is_red": false
+      },
+      "d3": {
+        "date": "20261211",
+        "close": 3.59,
+        "chg": 2.57,
+        "is_zt": false,
+        "is_red": true
+      }
+    },
+    {
+      "code": "600280",
+      "name": "中央商场",
+      "rec_close": 3.5,
+      "d1": {
+        "date": "20261209",
+        "close": 3.43,
+        "chg": -2.0,
+        "is_zt": false,
+        "is_red": false
+      },
+      "d2": {
+        "date": "20261210",
+        "close": 3.46,
+        "chg": -1.14,
+        "is_zt": false,
+        "is_red": false
+      },
+      "d3": {
+        "date": "20261211",
+        "close": 3.59,
+        "chg": 2.57,
+        "is_zt": false,
+        "is_red": true
+      }
+    }
+  ],
+  "20261209": [],
+  "20261210": [
+    {
+      "code": "000888",
+      "name": "峨眉山Ａ",
+      "rec_close": 13.11,
+      "d1": {
+        "date": "20261211",
+        "close": 14.42,
+        "chg": 9.99,
+        "is_zt": true,
+        "is_red": true
+      },
+      "d2": null,
+      "d3": null
+    },
+    {
+      "code": "600749",
+      "name": "西藏旅游",
+      "rec_close": 12.91,
+      "d1": {
+        "date": "20261211",
+        "close": 13.62,
+        "chg": 5.5,
+        "is_zt": false,
+        "is_red": true
+      },
+      "d2": null,
+      "d3": null
+    }
+  ],
+  "20261211": [
+    {
+      "code": "600712",
+      "name": "南宁百货",
+      "rec_close": 5.12,
+      "d1": null,
+      "d2": null,
+      "d3": null
+    },
+    {
+      "code": "600797",
+      "name": "浙大网新",
+      "rec_close": 8.13,
+      "d1": null,
+      "d2": null,
+      "d3": null
+    },
+    {
+      "code": "000812",
+      "name": "陕西金叶",
+      "rec_close": 4.07,
+      "d1": null,
+      "d2": null,
+      "d3": null
+    }
+  ]
+}

@@ -449,7 +449,8 @@ def pick_top5(zt_pool, etf_pool, sector_heat, concept_groups=None):
             "heat": heat, "ratio": f"{ratio:.2f}",
             "fbt": fbt_str, "days": days,
             "buy_rating": buy_rating,
-            "reasons": reasons
+            "reasons": reasons,
+            "p": s.get("p", 0),
         })
 
     etf_ranked = sorted(etf_pool, key=lambda e: e.get("f6", 0), reverse=True)[:5]
@@ -556,7 +557,7 @@ def render_stock_table(items):
       <th>股票</th><th class="num">现价</th><th class="num">涨幅</th><th>行业</th><th class="num">首封时间</th><th class="num">换手</th><th class="num">封单</th>
     </tr></thead><tbody>{rows}</tbody></table></div>"""
 
-def generate_html(date, zt_pool, zb_pool, etf_pool):
+def generate_html(date, zt_pool, zb_pool, etf_pool, picks=None):
     date_fmt = f"{date[:4]}-{date[4:6]}-{date[6:]}"
     weekday_cn = "一二三四五六日"[datetime.strptime(date, "%Y%m%d").weekday()]
 
@@ -1008,6 +1009,8 @@ footer {{
     </div>
   </section>
 
+  {render_tracking_section(picks or {}, date)}
+
   <section class="block" id="concept">
     <h2>🔥 热门概念板块（集群涨停） <span class="tag">华为/信创/算力等</span></h2>
     <p class="muted" style="margin-bottom:1rem;">按概念归类涨停股，只保留有2只以上涨停的概念（有集群效应的主线）</p>
@@ -1058,6 +1061,197 @@ onScroll(); // 初始化
 </body>
 </html>"""
 
+# ============ 推荐追踪（picks.json） ============
+PICKS_FILE = "picks.json"
+
+def load_picks():
+    """读取历史推荐记录"""
+    try:
+        with open(PICKS_FILE, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return {}
+
+def save_picks(picks):
+    """保存推荐记录"""
+    with open(PICKS_FILE, "w", encoding="utf-8") as f:
+        json.dump(picks, f, ensure_ascii=False, indent=2)
+
+def fetch_kline(code, datalen=10):
+    """拉日K线（新浪），返回 list[{day, open, close, high, low}]"""
+    prefix = "sh" if code.startswith(("6", "9")) else "sz"
+    url = (f"https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData"
+           f"?symbol={prefix}{code}&scale=240&ma=no&datalen={datalen}")
+    try:
+        r = subprocess.run(
+            ["curl", "-s", "--max-time", "10",
+             "-H", "User-Agent: Mozilla/5.0", url],
+            capture_output=True, text=True, timeout=15
+        )
+        return json.loads(r.stdout)
+    except Exception:
+        return []
+
+def update_picks_with_next_day(picks, current_date):
+    """
+    对历史推荐（不含今天），回填「推荐日后第1、2、3天」的表现。
+    picks 结构：
+      {
+        "20261207": [
+          {"code":"600xxx","name":"xxx","rec_close":14.37,
+           "d1":{"date":"20261208","close":15.81,"chg":10.02,"is_zt":true},
+           "d2":{"date":"20261209","close":15.23,"chg":5.98,"is_zt":false},
+           "d3":{"date":"20261210","close":13.72,"chg":-4.52,"is_zt":false}},
+          ...
+        ],
+        ...
+      }
+    """
+    for date, stocks in picks.items():
+        if date >= current_date:
+            continue
+        for s in stocks:
+            klines = fetch_kline(s["code"], datalen=15)
+            rec_day_fmt = f"{date[:4]}-{date[4:6]}-{date[6:]}"
+            # 找到推荐日在K线里的位置，取之后 1/2/3 天
+            post_klines = []
+            found_rec = False
+            for k in klines:
+                if found_rec:
+                    post_klines.append(k)
+                    if len(post_klines) >= 3:
+                        break
+                if k["day"] == rec_day_fmt:
+                    found_rec = True
+
+            try:
+                rec_close = float(s["rec_close"])
+                for i, k in enumerate(post_klines, 1):
+                    key = f"d{i}"
+                    # 已回填过且日期没变就跳过（幂等）
+                    if s.get(key) and s[key].get("date") == k["day"].replace("-", ""):
+                        continue
+                    close = float(k["close"])
+                    chg = (close - rec_close) / rec_close * 100
+                    s[key] = {
+                        "date": k["day"].replace("-", ""),
+                        "close": round(close, 2),
+                        "chg": round(chg, 2),
+                        "is_zt": chg >= 9.5,
+                        "is_red": chg > 0,
+                    }
+            except Exception:
+                pass
+    return picks
+
+def save_today_picks(picks, date, top5_stocks):
+    """只保存「👀 优先观察」评级的核心股（按 code 去重）。picks 只保留最近 5 天。"""
+    core = [s for s in top5_stocks if "优先观察" in s.get("buy_rating", "")]
+    seen = set()
+    picks[date] = []
+    for s in core:
+        if s["code"] in seen:
+            continue
+        seen.add(s["code"])
+        picks[date].append({
+            "code": s["code"],
+            "name": s["name"],
+            "rec_close": s.get("p", 0) / 1000 if s.get("p") else None,
+            "d1": None, "d2": None, "d3": None,
+        })
+
+    # 只保留最近 5 天
+    all_dates = sorted(picks.keys(), reverse=True)
+    keep = set(all_dates[:5])
+    picks = {d: picks[d] for d in picks if d in keep}
+    return picks
+
+def render_tracking_section(picks, current_date):
+    """渲染「核心股追踪」板块：只显示优先观察股，连续 3 天表现"""
+    dates = sorted([d for d in picks.keys() if d <= current_date], reverse=True)[:5]
+
+    rows_html = ""
+    total_d1_red = total_d1_zt = total_d1_eval = 0
+    total_d2_red = total_d2_zt = total_d2_eval = 0
+    total_d3_red = total_d3_zt = total_d3_eval = 0
+
+    def cell(d):
+        if d is None:
+            return '<span style="color:#9ca3af">—</span>'
+        chg = d["chg"]
+        if d.get("is_zt"):
+            return f'<span style="color:#e63946;font-weight:700">🔴{chg:+.2f}%</span>'
+        elif d.get("is_red"):
+            return f'<span style="color:#e63946">🔴{chg:+.2f}%</span>'
+        else:
+            return f'<span style="color:#16a34a">🟢{chg:+.2f}%</span>'
+
+    for d in reversed(dates):
+        stocks = picks[d]
+        for s in stocks:
+            d1 = s.get("d1")
+            d2 = s.get("d2")
+            d3 = s.get("d3")
+
+            if d1:
+                total_d1_eval += 1
+                if d1.get("is_zt"): total_d1_zt += 1
+                if d1.get("is_red"): total_d1_red += 1
+            if d2:
+                total_d2_eval += 1
+                if d2.get("is_zt"): total_d2_zt += 1
+                if d2.get("is_red"): total_d2_red += 1
+            if d3:
+                total_d3_eval += 1
+                if d3.get("is_zt"): total_d3_zt += 1
+                if d3.get("is_red"): total_d3_red += 1
+
+            rows_html += f"""<tr>
+              <td style="font-size:0.85rem">{d[:4]}-{d[4:6]}-{d[6:]}</td>
+              <td style="font-size:0.85rem;font-weight:600">{s['name']}</td>
+              <td style="font-size:0.8rem;color:#666">{s['code']}</td>
+              <td style="font-size:0.85rem">{s.get('rec_close', '-')}</td>
+              <td style="font-size:0.85rem">{cell(d1)}</td>
+              <td style="font-size:0.85rem">{cell(d2)}</td>
+              <td style="font-size:0.85rem">{cell(d3)}</td>
+            </tr>"""
+
+    # 统计区
+    def rate(red, eval_):
+        return f"{red/eval_*100:.0f}%" if eval_ > 0 else "—"
+
+    stats_html = f"""<div style="display:flex;gap:1.5rem;margin:0.8rem 0;font-size:0.85rem;flex-wrap:wrap">
+      <div>D1 收红：<b style="color:#e63946">{rate(total_d1_red, total_d1_eval)}</b>（{total_d1_red}/{total_d1_eval}）</div>
+      <div>D1 涨停：<b style="color:#e63946">{rate(total_d1_zt, total_d1_eval)}</b>（{total_d1_zt}/{total_d1_eval}）</div>
+      <div>D2 收红：<b style="color:#e63946">{rate(total_d2_red, total_d2_eval)}</b>（{total_d2_red}/{total_d2_eval}）</div>
+      <div>D3 收红：<b style="color:#e63946">{rate(total_d3_red, total_d3_eval)}</b>（{total_d3_red}/{total_d3_eval}）</div>
+    </div>"""
+
+    return f"""
+  <section class="block" id="tracking">
+    <div class="block-title" style="display:flex;align-items:center;gap:0.5rem">
+      <span>🎯 核心股追踪</span>
+      <span style="font-size:0.75rem;color:#9ca3af;font-weight:400">仅「优先观察」评级 · 连续3天表现 · 最近5天</span>
+    </div>
+    {stats_html}
+    <div style="overflow-x:auto">
+      <table style="width:100%;border-collapse:collapse;font-size:0.85rem">
+        <thead>
+          <tr style="border-bottom:2px solid #e5e7eb">
+            <th style="text-align:left;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">推荐日</th>
+            <th style="text-align:left;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">股票</th>
+            <th style="text-align:left;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">代码</th>
+            <th style="text-align:left;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">推荐价</th>
+            <th style="text-align:left;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">次日 D1</th>
+            <th style="text-align:left;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">第2天 D2</th>
+            <th style="text-align:left;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">第3天 D3</th>
+          </tr>
+        </thead>
+        <tbody>{rows_html}</tbody>
+      </table>
+    </div>
+  </section>"""
+
 # ============ 主流程 ============
 def main():
     date = get_trade_date()
@@ -1069,7 +1263,23 @@ def main():
     etf_pool = fetch_etf()
     print(f"  ETF: {len(etf_pool)} 条")
 
-    html = generate_html(date, zt_pool, zb_pool, etf_pool)
+    # 推荐追踪：读历史 → 回填次日表现 → 保存今天
+    picks = load_picks()
+    print(f"  历史推荐: {len(picks)} 天")
+    picks = update_picks_with_next_day(picks, date)
+    save_picks(picks)
+
+    html = generate_html(date, zt_pool, zb_pool, etf_pool, picks=picks)
+
+    # 生成今天 Top5 后，写入 picks（要在 generate_html 之后拿 top5_stocks）
+    # 我们重新算一次 top5 来写 picks（避免改 generate_html 返回值）
+    sector_heat = build_sector_heatmap(zt_pool)
+    concept_groups = build_concept_groups(zt_pool)
+    top5_stocks, _ = pick_top5(zt_pool, etf_pool, sector_heat, concept_groups)
+    picks = save_today_picks(picks, date, top5_stocks)
+    save_picks(picks)
+    print(f"  今日 Top5 已写入 picks.json")
+
     with open("index.html", "w", encoding="utf-8") as f:
         f.write(html)
     print(f"✅ 已生成 index.html ({len(html)} 字节)")

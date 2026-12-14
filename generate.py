@@ -688,12 +688,12 @@ def generate_html(date, zt_pool, zb_pool, etf_pool, picks=None):
 
     # 大盘指数（放在顶部）
     broad_index_list = fetch_broad_index()
-    broad_index_html = '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:0.8rem;margin-bottom:1.5rem">'
+    broad_index_html = '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:0.6rem;margin-bottom:1.2rem">'
     for e in broad_index_list:
         color = "#e63946" if e["chg"] > 0 else ("#16a34a" if e["chg"] < 0 else "#666")
-        broad_index_html += f"""<div style="background:linear-gradient(135deg,#fff5f5,#fff);border:1px solid #fee2e2;border-radius:10px;padding:0.8rem 1.1rem">
-          <div style="font-size:0.9rem;color:#666;margin-bottom:0.2rem">{e['name']}</div>
-          <div style="font-size:1.2rem;font-weight:700;color:{color}">{e['price']:.2f} <span style="font-size:1rem">{e['chg']:+.2f}%</span></div>
+        broad_index_html += f"""<div style="background:linear-gradient(135deg,#fff5f5,#fff);border:1px solid #fee2e2;border-radius:8px;padding:0.6rem 0.9rem">
+          <div style="font-size:0.75rem;color:#666;margin-bottom:0.15rem">{e['name']}</div>
+          <div style="font-size:0.95rem;font-weight:700;color:{color}">{e['price']:.2f} <span style="font-size:0.8rem">{e['chg']:+.2f}%</span></div>
         </div>"""
     broad_index_html += "</div>"
 
@@ -845,9 +845,9 @@ def generate_html(date, zt_pool, zb_pool, etf_pool, picks=None):
     multi_count = len(tiers["multi"]["items"])
     first_count = len(tiers["first"]["items"])
 
-    # 主线板块（Top5 热点行业）
+    # 主线板块（Top3 热点行业）
     hot_sectors_html = ""
-    for hy, cnt in list(sector_heat.items())[:5]:
+    for hy, cnt in list(sector_heat.items())[:3]:
         color = "#e63946" if cnt >= 3 else "#f59e0b"
         hot_sectors_html += f'<span class="sector-chip" style="border-color:{color};color:{color}">{hy} × {cnt}</span>'
 
@@ -874,31 +874,31 @@ def generate_html(date, zt_pool, zb_pool, etf_pool, picks=None):
 html {{ scroll-behavior: smooth; scroll-padding-top: 80px; }}
 body {{ font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
        background: var(--bg); color: var(--ink); line-height: 1.6; padding: 0; }}
-.container {{ max-width: 1280px; margin: 0 auto; padding: 2rem; }}
+.container {{ max-width: 1200px; margin: 0 auto; padding: 1.5rem; }}
 
 /* 顶部导航 */
 .nav {{
   position: sticky; top: 0; z-index: 100;
   background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--rule);
-  padding: 1rem 2rem;
+  padding: 0.8rem 1.5rem;
 }}
-.nav-inner {{ max-width: 1280px; margin: 0 auto; display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }}
-.nav-brand {{ font-weight: 800; font-size: 1.3rem; color: var(--accent); margin-right: 2rem; }}
+.nav-inner {{ max-width: 1200px; margin: 0 auto; display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }}
+.nav-brand {{ font-weight: 800; font-size: 1.05rem; color: var(--accent); margin-right: 1.5rem; }}
 .nav a {{
-  font-size: 1.05rem; color: var(--ink); text-decoration: none;
-  padding: 0.5rem 1.1rem; border-radius: 20px; transition: all 0.2s;
+  font-size: 0.88rem; color: var(--ink); text-decoration: none;
+  padding: 0.4rem 0.9rem; border-radius: 20px; transition: all 0.2s;
 }}
 .nav a:hover {{ background: var(--accent-light); color: var(--accent); }}
 .nav a.active {{ background: var(--accent); color: #fff; font-weight: 600; }}
 .nav a.active .num {{ background: #fff; color: var(--accent); }}
-.nav a .num {{ background: var(--accent); color: #fff; font-size: 0.85rem; padding: 2px 8px; border-radius: 8px; margin-left: 0.4rem; }}
+.nav a .num {{ background: var(--accent); color: #fff; font-size: 0.7rem; padding: 1px 6px; border-radius: 8px; margin-left: 0.3rem; }}
 
 /* 头部 */
-header {{ padding: 2.5rem 0 2rem; }}
-header h1 {{ font-size: 2.6rem; font-weight: 800; letter-spacing: -0.02em; }}
+header {{ padding: 2rem 0 1.5rem; }}
+header h1 {{ font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; }}
 header h1 .accent {{ color: var(--accent); }}
-header .sub {{ color: var(--muted); margin-top: 0.6rem; font-size: 1.15rem; }}
+header .sub {{ color: var(--muted); margin-top: 0.5rem; font-size: 0.95rem; }}
 
 /* 统计卡片 */
 .stats {{
@@ -944,46 +944,46 @@ header .sub {{ color: var(--muted); margin-top: 0.6rem; font-size: 1.15rem; }}
 
 /* 区块 */
 section.block {{
-  background: var(--bg2); border: 1px solid var(--rule); border-radius: 16px;
-  padding: 2.2rem; margin-bottom: 2rem;
+  background: var(--bg2); border: 1px solid var(--rule); border-radius: 14px;
+  padding: 1.8rem; margin-bottom: 1.5rem;
 }}
 section.block > h2 {{
-  font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem;
-  display: flex; align-items: center; gap: 0.7rem;
+  font-size: 1.2rem; font-weight: 700; margin-bottom: 1.2rem;
+  display: flex; align-items: center; gap: 0.6rem;
 }}
 section.block > h2::before {{
-  content: ''; width: 5px; height: 1.5rem; background: var(--accent); border-radius: 2px;
+  content: ''; width: 4px; height: 1.2rem; background: var(--accent); border-radius: 2px;
 }}
 section.block > h2 .tag {{
-  font-size: 0.9rem; background: var(--accent-light); color: var(--accent);
-  padding: 3px 12px; border-radius: 12px; font-weight: 600;
+  font-size: 0.72rem; background: var(--accent-light); color: var(--accent);
+  padding: 2px 10px; border-radius: 10px; font-weight: 600;
 }}
 
 /* 梯队 */
-.tier-section {{ margin-bottom: 2.5rem; }}
+.tier-section {{ margin-bottom: 2rem; }}
 .tier-section:last-child {{ margin-bottom: 0; }}
 .tier-section h3 {{
-  font-size: 1.3rem; font-weight: 700; margin-bottom: 0.4rem;
-  display: flex; align-items: center; gap: 0.6rem;
+  font-size: 1.05rem; font-weight: 700; margin-bottom: 0.3rem;
+  display: flex; align-items: center; gap: 0.5rem;
 }}
 .tier-section h3 .count {{
-  font-size: 0.9rem; background: var(--bg); color: var(--muted);
-  padding: 3px 10px; border-radius: 12px; font-weight: 500;
+  font-size: 0.75rem; background: var(--bg); color: var(--muted);
+  padding: 2px 8px; border-radius: 10px; font-weight: 500;
 }}
 .tier-section.highlight h3 {{ color: var(--gold); }}
 .tier-section.highlight h3 .count {{ background: #fef3c7; color: var(--gold); }}
-.tier-desc {{ font-size: 1.05rem; color: var(--muted); margin-bottom: 1rem; }}
+.tier-desc {{ font-size: 0.85rem; color: var(--muted); margin-bottom: 0.8rem; }}
 
 /* 表格 */
 .table-wrap {{ overflow-x: auto; overflow-y: auto; max-height: 600px; border-radius: 8px; border: 1px solid var(--rule); }}
-table {{ width: 100%; border-collapse: collapse; font-size: 1.05rem; }}
+table {{ width: 100%; border-collapse: collapse; font-size: 0.88rem; }}
 thead {{ background: var(--bg); position: sticky; top: 0; }}
-th, td {{ padding: 0.9rem 1.1rem; text-align: left; border-bottom: 1px solid var(--rule); }}
-th {{ font-weight: 600; color: var(--muted); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; }}
+th, td {{ padding: 0.7rem 0.9rem; text-align: left; border-bottom: 1px solid var(--rule); }}
+th {{ font-weight: 600; color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; }}
 tbody tr:hover {{ background: #fafbfc; }}
 .num {{ text-align: right; font-variant-numeric: tabular-nums; }}
 .up {{ color: var(--accent); font-weight: 600; }}
-.muted {{ color: var(--muted); font-size: 0.95rem; }}
+.muted {{ color: var(--muted); font-size: 0.8rem; }}
 
 /* 徽标 */
 .badge {{
@@ -995,42 +995,42 @@ tbody tr:hover {{ background: #fafbfc; }}
 .badge-lbc {{ background: var(--accent); color: #fff; }}
 
 /* Top5 子标题 */
-.sub-title {{ font-size: 1.25rem; font-weight: 700; color: var(--ink); margin-bottom: 1.2rem; }}
+.sub-title {{ font-size: 1rem; font-weight: 700; color: var(--ink); margin-bottom: 1rem; }}
 
 /* 股票卡片列表 */
-.stock-list {{ display: flex; flex-direction: column; gap: 0.8rem; }}
+.stock-list {{ display: flex; flex-direction: column; gap: 0.6rem; }}
 .stock-card {{
-  border: 1px solid var(--rule); border-radius: 10px; padding: 1rem 1.3rem;
+  border: 1px solid var(--rule); border-radius: 8px; padding: 0.7rem 1rem;
   background: #fafbfc; transition: all 0.15s;
 }}
 .stock-card:hover {{ border-color: var(--accent); background: #fff; }}
 .stock-card-head {{
-  display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+  display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
 }}
 .rank-badge {{
-  width: 2rem; height: 2rem; border-radius: 50%;
+  width: 1.6rem; height: 1.6rem; border-radius: 50%;
   background: var(--gold); color: #fff; font-weight: 800;
-  display: flex; align-items: center; justify-content: center; font-size: 1.05rem;
+  display: flex; align-items: center; justify-content: center; font-size: 0.85rem;
   flex-shrink: 0;
 }}
-.stock-meta {{ flex: 1; min-width: 140px; }}
-.stock-name {{ font-size: 1.2rem; font-weight: 700; color: var(--ink); }}
-.stock-code {{ font-size: 0.9rem; color: var(--muted); margin-top: 0.15rem; }}
-.stock-tags {{ display: flex; gap: 0.6rem; flex-wrap: wrap; }}
+.stock-meta {{ flex: 1; min-width: 120px; }}
+.stock-name {{ font-size: 0.95rem; font-weight: 700; color: var(--ink); }}
+.stock-code {{ font-size: 0.72rem; color: var(--muted); margin-top: 0.1rem; }}
+.stock-tags {{ display: flex; gap: 0.5rem; flex-wrap: wrap; }}
 .stock-tags span {{
-  font-size: 0.95rem; padding: 4px 12px; border-radius: 14px; font-weight: 600;
+  font-size: 0.78rem; padding: 3px 10px; border-radius: 12px; font-weight: 600;
 }}
 .tag-lbc {{ background: var(--accent); color: #fff; }}
 .tag-fund {{ background: #e0f2fe; color: #0369a1; }}
 .tag-ratio {{ background: #fef3c7; color: #b45309; }}
 .stock-reasons {{
-  list-style: none; padding: 0; margin-top: 0.7rem;
+  list-style: none; padding: 0; margin-top: 0.5rem;
   display: grid; grid-template-columns: repeat(3, 1fr);
-  gap: 0.3rem 1.2rem;
+  gap: 0.2rem 1rem;
 }}
 .stock-reasons li {{
-  font-size: 1.05rem; color: #333; line-height: 1.6;
-  padding-left: 1.1rem; position: relative;
+  font-size: 0.85rem; color: #333; line-height: 1.5;
+  padding-left: 1rem; position: relative;
 }}
 .stock-reasons li::before {{
   content: '▸'; position: absolute; left: 0; color: var(--accent); font-weight: bold;
@@ -1089,7 +1089,7 @@ footer {{
 <nav class="nav">
   <div class="nav-inner">
     <div class="nav-brand">📈 涨停复盘</div>
-    <a href="#top5">⭐ TOP5</a>
+    <a href="#top5">⭐ TOP3</a>
     <a href="#tier-t34">🚀 三进四<span class="num">{t34_count}</span></a>
     <a href="#up5">📈 连涨精选</a>
   </div>
@@ -1105,7 +1105,7 @@ footer {{
   <section class="block" id="top5">
     <h2>⭐ 精选关注 TOP3 <span class="tag">已剔除创业板</span></h2>
     <div class="sector-bar">
-      <span class="label">🔥 今日热点板块 TOP5：</span>
+      <span class="label">🔥 今日热点板块 TOP3：</span>
       {hot_sectors_html}
     </div>
 
@@ -1320,14 +1320,14 @@ def render_tracking_section(picks, current_date):
                 total_summary = f'<span style="color:{color};font-weight:700">{latest_cum:+.2f}%</span>'
 
             rows_html += f"""<tr>
-              <td style="font-size:1.05rem">{d[:4]}-{d[4:6]}-{d[6:]}</td>
-              <td style="font-size:1.05rem;font-weight:600">{s['name']}</td>
-              <td style="font-size:1.05rem">{cell(s.get('d1'))}</td>
-              <td style="font-size:1.05rem">{cell(s.get('d2'))}</td>
-              <td style="font-size:1.05rem">{cell(s.get('d3'))}</td>
-              <td style="font-size:1.05rem">{cell(s.get('d4'))}</td>
-              <td style="font-size:1.05rem">{cell(s.get('d5'))}</td>
-              <td style="font-size:1.05rem;font-weight:600">{total_summary}</td>
+              <td style="font-size:0.85rem">{d[:4]}-{d[4:6]}-{d[6:]}</td>
+              <td style="font-size:0.85rem;font-weight:600">{s['name']}</td>
+              <td style="font-size:0.85rem">{cell(s.get('d1'))}</td>
+              <td style="font-size:0.85rem">{cell(s.get('d2'))}</td>
+              <td style="font-size:0.85rem">{cell(s.get('d3'))}</td>
+              <td style="font-size:0.85rem">{cell(s.get('d4'))}</td>
+              <td style="font-size:0.85rem">{cell(s.get('d5'))}</td>
+              <td style="font-size:0.85rem;font-weight:600">{total_summary}</td>
             </tr>"""
 
     # 统计区：每天的收红率
@@ -1339,29 +1339,29 @@ def render_tracking_section(picks, current_date):
         f'（{stats[i]["red"]}/{stats[i]["eval"]}）</div>'
         for i in range(1, 6)
     )
-    stats_html = f"""<div style="display:flex;gap:1.5rem;margin:1rem 0;font-size:1.05rem;flex-wrap:wrap">
+    stats_html = f"""<div style="display:flex;gap:1.2rem;margin:0.8rem 0;font-size:0.85rem;flex-wrap:wrap">
       {stats_items}
     </div>"""
 
     return f"""
   <section class="block" id="tracking">
-    <div class="block-title" style="display:flex;align-items:center;gap:0.6rem">
-      <span style="font-size:1.3rem">🎯 核心股追踪</span>
-      <span style="font-size:0.95rem;color:#9ca3af;font-weight:400">仅「优先观察」· 已去重 · 连续5天表现</span>
+    <div class="block-title" style="display:flex;align-items:center;gap:0.5rem">
+      <span>🎯 核心股追踪</span>
+      <span style="font-size:0.75rem;color:#9ca3af;font-weight:400">仅「优先观察」· 已去重 · 连续5天表现</span>
     </div>
     {stats_html}
     <div style="overflow-x:auto">
-      <table style="width:100%;border-collapse:collapse;font-size:1.05rem">
+      <table style="width:100%;border-collapse:collapse;font-size:0.85rem">
         <thead>
           <tr style="border-bottom:2px solid #e5e7eb">
-            <th style="text-align:left;padding:0.5rem 0.7rem;font-size:0.95rem;color:#666">推荐日</th>
-            <th style="text-align:left;padding:0.5rem 0.7rem;font-size:0.95rem;color:#666">股票</th>
-            <th style="text-align:left;padding:0.5rem 0.7rem;font-size:0.95rem;color:#666">D1</th>
-            <th style="text-align:left;padding:0.5rem 0.7rem;font-size:0.95rem;color:#666">D2</th>
-            <th style="text-align:left;padding:0.5rem 0.7rem;font-size:0.95rem;color:#666">D3</th>
-            <th style="text-align:left;padding:0.5rem 0.7rem;font-size:0.95rem;color:#666">D4</th>
-            <th style="text-align:left;padding:0.5rem 0.7rem;font-size:0.95rem;color:#666">D5</th>
-            <th style="text-align:left;padding:0.5rem 0.7rem;font-size:0.95rem;color:#666">累计</th>
+            <th style="text-align:left;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">推荐日</th>
+            <th style="text-align:left;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">股票</th>
+            <th style="text-align:left;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">D1</th>
+            <th style="text-align:left;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">D2</th>
+            <th style="text-align:left;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">D3</th>
+            <th style="text-align:left;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">D4</th>
+            <th style="text-align:left;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">D5</th>
+            <th style="text-align:left;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">累计</th>
           </tr>
         </thead>
         <tbody>{rows_html}</tbody>

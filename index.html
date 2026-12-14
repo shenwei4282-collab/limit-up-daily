@@ -21,31 +21,31 @@
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
        background: var(--bg); color: var(--ink); line-height: 1.6; padding: 0; }
-.container { max-width: 1200px; margin: 0 auto; padding: 1.5rem; }
+.container { max-width: 1280px; margin: 0 auto; padding: 2rem; }
 
 /* 顶部导航 */
 .nav {
   position: sticky; top: 0; z-index: 100;
   background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--rule);
-  padding: 0.8rem 1.5rem;
+  padding: 1rem 2rem;
 }
-.nav-inner { max-width: 1200px; margin: 0 auto; display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
-.nav-brand { font-weight: 800; font-size: 1.05rem; color: var(--accent); margin-right: 1.5rem; }
+.nav-inner { max-width: 1280px; margin: 0 auto; display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }
+.nav-brand { font-weight: 800; font-size: 1.3rem; color: var(--accent); margin-right: 2rem; }
 .nav a {
-  font-size: 0.88rem; color: var(--ink); text-decoration: none;
-  padding: 0.4rem 0.9rem; border-radius: 20px; transition: all 0.2s;
+  font-size: 1.05rem; color: var(--ink); text-decoration: none;
+  padding: 0.5rem 1.1rem; border-radius: 20px; transition: all 0.2s;
 }
 .nav a:hover { background: var(--accent-light); color: var(--accent); }
 .nav a.active { background: var(--accent); color: #fff; font-weight: 600; }
 .nav a.active .num { background: #fff; color: var(--accent); }
-.nav a .num { background: var(--accent); color: #fff; font-size: 0.7rem; padding: 1px 6px; border-radius: 8px; margin-left: 0.3rem; }
+.nav a .num { background: var(--accent); color: #fff; font-size: 0.85rem; padding: 2px 8px; border-radius: 8px; margin-left: 0.4rem; }
 
 /* 头部 */
-header { padding: 2rem 0 1.5rem; }
-header h1 { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; }
+header { padding: 2.5rem 0 2rem; }
+header h1 { font-size: 2.6rem; font-weight: 800; letter-spacing: -0.02em; }
 header h1 .accent { color: var(--accent); }
-header .sub { color: var(--muted); margin-top: 0.5rem; font-size: 0.95rem; }
+header .sub { color: var(--muted); margin-top: 0.6rem; font-size: 1.15rem; }
 
 /* 统计卡片 */
 .stats {
@@ -91,46 +91,46 @@ header .sub { color: var(--muted); margin-top: 0.5rem; font-size: 0.95rem; }
 
 /* 区块 */
 section.block {
-  background: var(--bg2); border: 1px solid var(--rule); border-radius: 14px;
-  padding: 1.8rem; margin-bottom: 1.5rem;
+  background: var(--bg2); border: 1px solid var(--rule); border-radius: 16px;
+  padding: 2.2rem; margin-bottom: 2rem;
 }
 section.block > h2 {
-  font-size: 1.2rem; font-weight: 700; margin-bottom: 1.2rem;
-  display: flex; align-items: center; gap: 0.6rem;
+  font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem;
+  display: flex; align-items: center; gap: 0.7rem;
 }
 section.block > h2::before {
-  content: ''; width: 4px; height: 1.2rem; background: var(--accent); border-radius: 2px;
+  content: ''; width: 5px; height: 1.5rem; background: var(--accent); border-radius: 2px;
 }
 section.block > h2 .tag {
-  font-size: 0.72rem; background: var(--accent-light); color: var(--accent);
-  padding: 2px 10px; border-radius: 10px; font-weight: 600;
+  font-size: 0.9rem; background: var(--accent-light); color: var(--accent);
+  padding: 3px 12px; border-radius: 12px; font-weight: 600;
 }
 
 /* 梯队 */
-.tier-section { margin-bottom: 2rem; }
+.tier-section { margin-bottom: 2.5rem; }
 .tier-section:last-child { margin-bottom: 0; }
 .tier-section h3 {
-  font-size: 1.05rem; font-weight: 700; margin-bottom: 0.3rem;
-  display: flex; align-items: center; gap: 0.5rem;
+  font-size: 1.3rem; font-weight: 700; margin-bottom: 0.4rem;
+  display: flex; align-items: center; gap: 0.6rem;
 }
 .tier-section h3 .count {
-  font-size: 0.75rem; background: var(--bg); color: var(--muted);
-  padding: 2px 8px; border-radius: 10px; font-weight: 500;
+  font-size: 0.9rem; background: var(--bg); color: var(--muted);
+  padding: 3px 10px; border-radius: 12px; font-weight: 500;
 }
 .tier-section.highlight h3 { color: var(--gold); }
 .tier-section.highlight h3 .count { background: #fef3c7; color: var(--gold); }
-.tier-desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.8rem; }
+.tier-desc { font-size: 1.05rem; color: var(--muted); margin-bottom: 1rem; }
 
 /* 表格 */
 .table-wrap { overflow-x: auto; overflow-y: auto; max-height: 600px; border-radius: 8px; border: 1px solid var(--rule); }
-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+table { width: 100%; border-collapse: collapse; font-size: 1.05rem; }
 thead { background: var(--bg); position: sticky; top: 0; }
-th, td { padding: 0.7rem 0.9rem; text-align: left; border-bottom: 1px solid var(--rule); }
-th { font-weight: 600; color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; }
+th, td { padding: 0.9rem 1.1rem; text-align: left; border-bottom: 1px solid var(--rule); }
+th { font-weight: 600; color: var(--muted); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; }
 tbody tr:hover { background: #fafbfc; }
 .num { text-align: right; font-variant-numeric: tabular-nums; }
 .up { color: var(--accent); font-weight: 600; }
-.muted { color: var(--muted); font-size: 0.8rem; }
+.muted { color: var(--muted); font-size: 0.95rem; }
 
 /* 徽标 */
 .badge {
@@ -142,42 +142,42 @@ tbody tr:hover { background: #fafbfc; }
 .badge-lbc { background: var(--accent); color: #fff; }
 
 /* Top5 子标题 */
-.sub-title { font-size: 1rem; font-weight: 700; color: var(--ink); margin-bottom: 1rem; }
+.sub-title { font-size: 1.25rem; font-weight: 700; color: var(--ink); margin-bottom: 1.2rem; }
 
 /* 股票卡片列表 */
-.stock-list { display: flex; flex-direction: column; gap: 0.6rem; }
+.stock-list { display: flex; flex-direction: column; gap: 0.8rem; }
 .stock-card {
-  border: 1px solid var(--rule); border-radius: 8px; padding: 0.7rem 1rem;
+  border: 1px solid var(--rule); border-radius: 10px; padding: 1rem 1.3rem;
   background: #fafbfc; transition: all 0.15s;
 }
 .stock-card:hover { border-color: var(--accent); background: #fff; }
 .stock-card-head {
-  display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+  display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
 }
 .rank-badge {
-  width: 1.6rem; height: 1.6rem; border-radius: 50%;
+  width: 2rem; height: 2rem; border-radius: 50%;
   background: var(--gold); color: #fff; font-weight: 800;
-  display: flex; align-items: center; justify-content: center; font-size: 0.85rem;
+  display: flex; align-items: center; justify-content: center; font-size: 1.05rem;
   flex-shrink: 0;
 }
-.stock-meta { flex: 1; min-width: 120px; }
-.stock-name { font-size: 0.95rem; font-weight: 700; color: var(--ink); }
-.stock-code { font-size: 0.72rem; color: var(--muted); margin-top: 0.1rem; }
-.stock-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.stock-meta { flex: 1; min-width: 140px; }
+.stock-name { font-size: 1.2rem; font-weight: 700; color: var(--ink); }
+.stock-code { font-size: 0.9rem; color: var(--muted); margin-top: 0.15rem; }
+.stock-tags { display: flex; gap: 0.6rem; flex-wrap: wrap; }
 .stock-tags span {
-  font-size: 0.78rem; padding: 3px 10px; border-radius: 12px; font-weight: 600;
+  font-size: 0.95rem; padding: 4px 12px; border-radius: 14px; font-weight: 600;
 }
 .tag-lbc { background: var(--accent); color: #fff; }
 .tag-fund { background: #e0f2fe; color: #0369a1; }
 .tag-ratio { background: #fef3c7; color: #b45309; }
 .stock-reasons {
-  list-style: none; padding: 0; margin-top: 0.5rem;
+  list-style: none; padding: 0; margin-top: 0.7rem;
   display: grid; grid-template-columns: repeat(3, 1fr);
-  gap: 0.2rem 1rem;
+  gap: 0.3rem 1.2rem;
 }
 .stock-reasons li {
-  font-size: 0.85rem; color: #333; line-height: 1.5;
-  padding-left: 1rem; position: relative;
+  font-size: 1.05rem; color: #333; line-height: 1.6;
+  padding-left: 1.1rem; position: relative;
 }
 .stock-reasons li::before {
   content: '▸'; position: absolute; left: 0; color: var(--accent); font-weight: bold;
@@ -237,12 +237,7 @@ footer {
   <div class="nav-inner">
     <div class="nav-brand">📈 涨停复盘</div>
     <a href="#top5">⭐ TOP5</a>
-    <a href="#concept">🔥 概念板块</a>
     <a href="#tier-t34">🚀 三进四<span class="num">3</span></a>
-    <a href="#tier-multi">🏆 高位板<span class="num">2</span></a>
-    <a href="#tier-second">二连板<span class="num">6</span></a>
-    <a href="#tier-rebreak">⚡ 炸板回封<span class="num">19</span></a>
-    <a href="#tier-first">干净首板<span class="num">16</span></a>
     <a href="#up5">📈 连涨精选</a>
   </div>
 </nav>
@@ -250,18 +245,33 @@ footer {
 <div class="container">
   <header>
     <h1>每日涨停复盘 · <span class="accent">2026-12-14</span></h1>
-    <p class="sub">周一 · 数据源：东方财富涨停池 + 新浪 ETF · 仅保留主板（60/00），已剔除创业板/科创板/北交所</p>
   </header>
 
-  <div class="stats">
-    <div class="stat-card c-red"><div class="num">46</div><div class="label">涨停总数（主板）</div></div>
-    <div class="stat-card c-orange"><div class="num">42</div><div class="label">炸板总数</div></div>
-    <div class="stat-card c-gold"><div class="num">6板</div><div class="label">市场最高板</div></div>
-    <div class="stat-card c-gray"><div class="num">0</div><div class="label">跌停数</div></div>
-  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:0.8rem;margin-bottom:1.5rem"><div style="background:linear-gradient(135deg,#fff5f5,#fff);border:1px solid #fee2e2;border-radius:10px;padding:0.8rem 1.1rem">
+          <div style="font-size:0.9rem;color:#666;margin-bottom:0.2rem">上证指数</div>
+          <div style="font-size:1.2rem;font-weight:700;color:#e63946">3632.59 <span style="font-size:1rem">+0.10%</span></div>
+        </div><div style="background:linear-gradient(135deg,#fff5f5,#fff);border:1px solid #fee2e2;border-radius:10px;padding:0.8rem 1.1rem">
+          <div style="font-size:0.9rem;color:#666;margin-bottom:0.2rem">深证成指</div>
+          <div style="font-size:1.2rem;font-weight:700;color:#e63946">10748.88 <span style="font-size:1rem">+0.60%</span></div>
+        </div><div style="background:linear-gradient(135deg,#fff5f5,#fff);border:1px solid #fee2e2;border-radius:10px;padding:0.8rem 1.1rem">
+          <div style="font-size:0.9rem;color:#666;margin-bottom:0.2rem">创业板指</div>
+          <div style="font-size:1.2rem;font-weight:700;color:#e63946">2322.64 <span style="font-size:1rem">+0.25%</span></div>
+        </div><div style="background:linear-gradient(135deg,#fff5f5,#fff);border:1px solid #fee2e2;border-radius:10px;padding:0.8rem 1.1rem">
+          <div style="font-size:0.9rem;color:#666;margin-bottom:0.2rem">科创50</div>
+          <div style="font-size:1.2rem;font-weight:700;color:#16a34a">1333.12 <span style="font-size:1rem">-1.10%</span></div>
+        </div><div style="background:linear-gradient(135deg,#fff5f5,#fff);border:1px solid #fee2e2;border-radius:10px;padding:0.8rem 1.1rem">
+          <div style="font-size:0.9rem;color:#666;margin-bottom:0.2rem">沪深300</div>
+          <div style="font-size:1.2rem;font-weight:700;color:#e63946">3998.25 <span style="font-size:1rem">+0.21%</span></div>
+        </div><div style="background:linear-gradient(135deg,#fff5f5,#fff);border:1px solid #fee2e2;border-radius:10px;padding:0.8rem 1.1rem">
+          <div style="font-size:0.9rem;color:#666;margin-bottom:0.2rem">中证500</div>
+          <div style="font-size:1.2rem;font-weight:700;color:#e63946">6522.50 <span style="font-size:1rem">+0.55%</span></div>
+        </div><div style="background:linear-gradient(135deg,#fff5f5,#fff);border:1px solid #fee2e2;border-radius:10px;padding:0.8rem 1.1rem">
+          <div style="font-size:0.9rem;color:#666;margin-bottom:0.2rem">中证1000</div>
+          <div style="font-size:1.2rem;font-weight:700;color:#e63946">6173.74 <span style="font-size:1rem">+0.62%</span></div>
+        </div></div>
 
   <section class="block" id="top5">
-    <h2>⭐ 精选关注 TOP5 <span class="tag">已剔除创业板</span></h2>
+    <h2>⭐ 精选关注 TOP3 <span class="tag">已剔除创业板</span></h2>
     <div class="sector-bar">
       <span class="label">🔥 今日热点板块 TOP5：</span>
       <span class="sector-chip" style="border-color:#e63946;color:#e63946">电力 × 8</span><span class="sector-chip" style="border-color:#e63946;color:#e63946">通用设备 × 3</span><span class="sector-chip" style="border-color:#e63946;color:#e63946">汽车零部 × 3</span><span class="sector-chip" style="border-color:#f59e0b;color:#f59e0b">IT服务Ⅱ × 2</span><span class="sector-chip" style="border-color:#f59e0b;color:#f59e0b">房地产开 × 2</span>
@@ -314,41 +324,11 @@ footer {
             </div>
           </div>
           <ul class="stock-reasons"><li>【明日操作】🟡 次选关注：2板+板块联动，支线弹性弱于主线</li><li>【情绪联动】板块无高标，联动参考市场龙头西安饮食（6板），分化断板时接力风险上升</li><li>【板块】电力今日8家涨停，属当前主线热点</li><li>【概念】命中多概念集群，跨主线有支撑</li><li>【资金】封单0.5亿</li><li>【时间】10:03:30封板，上午完成涨停</li><li>【趋势】二连板成功，趋势延续</li></ul>
-        </div><div class="stock-card" style="">
-          <div class="stock-card-head">
-            <div class="rank-badge">4</div>
-            <div class="stock-meta">
-              <div class="stock-name">劲旅环境</div>
-              <div class="stock-code">001230 · 环境治理</div>
-            </div>
-            <div class="stock-tags">
-              <span class="tag-lbc">2板</span>
-              <span class="tag-fund">封单 3.25亿</span>
-              <span class="tag-ratio">占流通 18.11%</span>
-              <span style="background:#f59e0b;color:#fff;font-size:0.75rem;padding:0.15rem 0.5rem;border-radius:4px;font-weight:600">🟡 次选关注</span>
-            </div>
-          </div>
-          <ul class="stock-reasons"><li>【明日操作】🟡 次选关注：2板+板块联动，支线弹性弱于主线</li><li>【情绪联动】板块无高标，联动参考市场龙头西安饮食（6板），分化断板时接力风险上升</li><li>【板块】环境治理今日2家涨停，板块有联动效应</li><li>【概念】命中多概念集群，跨主线有支撑</li><li>【资金】封单3.2亿，占流通市值18.1%，抢购力度强</li><li>【时间】09:32:21封板，上午完成涨停</li><li>【趋势】二连板成功，趋势延续</li></ul>
-        </div><div class="stock-card" style="">
-          <div class="stock-card-head">
-            <div class="rank-badge">5</div>
-            <div class="stock-meta">
-              <div class="stock-name">云鼎科技</div>
-              <div class="stock-code">000409 · IT服务Ⅱ</div>
-            </div>
-            <div class="stock-tags">
-              <span class="tag-lbc">2板</span>
-              <span class="tag-fund">封单 0.37亿</span>
-              <span class="tag-ratio">占流通 0.56%</span>
-              <span style="background:#f59e0b;color:#fff;font-size:0.75rem;padding:0.15rem 0.5rem;border-radius:4px;font-weight:600">🟡 次选关注</span>
-            </div>
-          </div>
-          <ul class="stock-reasons"><li>【明日操作】🟡 次选关注：2板+板块联动，支线弹性弱于主线</li><li>【梯队联动】2进3看同板块3板龙头浙大网新（3板）能否续板</li><li>【板块】IT服务Ⅱ今日2家涨停，板块有联动效应</li><li>【概念】叠加7个集群概念（央国企改革、数据中心、人工智能），跨主线加持</li><li>【资金】封单0.4亿</li><li>【时间】09:30:00即封板，早盘资金共识强</li><li>【趋势】二连板成功，趋势延续</li></ul>
         </div>
     </div>
 
     <div class="first-board-recommend">
-      <h4>🎯 首板晋级 TOP5（预测明日进二板概率评级）</h4>
+      <h4>🎯 首板晋级 TOP1（预测明日进二板概率评级）</h4>
       <p class="muted" style="margin-bottom:1rem;">基于封板时间、封单强度、板块联动、流通市值、换手健康度综合评分，已剔除创业板</p>
       <div class="stock-list"><div class="stock-card first-board-card">
           <div class="stock-card-head">
@@ -364,220 +344,12 @@ footer {
             </div>
           </div>
           <ul class="stock-reasons"><li>午后封板，力度一般</li><li>封单占流通市值 7.0%，锁仓意愿强</li><li>【板块】汽车零部今日 3 家涨停，主线热点，明天有接力</li><li>流通市值 12 亿，小盘弹性大</li></ul>
-        </div><div class="stock-card first-board-card">
-          <div class="stock-card-head">
-            <div class="rank-badge" style="background:#f59e0b">B</div>
-            <div class="stock-meta">
-              <div class="stock-name">东瑞股份</div>
-              <div class="stock-code">001201 · 养殖业</div>
-            </div>
-            <div class="stock-tags">
-              <span class="tag-lbc">首板</span>
-              <span class="tag-fund">封单 0.64亿</span>
-              <span class="tag-ratio">封板 09:37:42</span>
-            </div>
-          </div>
-          <ul class="stock-reasons"><li>上午 10 点前封板，承接良好</li><li>封单占流通市值 1.4%，一般</li><li>【板块】养殖业孤板 1 家，明日接力存疑</li><li>流通市值 47 亿，小盘弹性大</li><li>换手 5.2%，健康充分</li></ul>
-        </div><div class="stock-card first-board-card">
-          <div class="stock-card-head">
-            <div class="rank-badge" style="background:#f59e0b">B</div>
-            <div class="stock-meta">
-              <div class="stock-name">华东数控</div>
-              <div class="stock-code">002248 · 通用设备</div>
-            </div>
-            <div class="stock-tags">
-              <span class="tag-lbc">首板</span>
-              <span class="tag-fund">封单 0.41亿</span>
-              <span class="tag-ratio">封板 10:16:54</span>
-            </div>
-          </div>
-          <ul class="stock-reasons"><li>上午封板</li><li>封单占流通市值 1.3%，一般</li><li>【板块】通用设备今日 3 家涨停，主线热点，明天有接力</li><li>流通市值 32 亿，小盘弹性大</li></ul>
-        </div><div class="stock-card first-board-card">
-          <div class="stock-card-head">
-            <div class="rank-badge" style="background:#f59e0b">B</div>
-            <div class="stock-meta">
-              <div class="stock-name">卧龙新能</div>
-              <div class="stock-code">600173 · 房地产开</div>
-            </div>
-            <div class="stock-tags">
-              <span class="tag-lbc">首板</span>
-              <span class="tag-fund">封单 0.29亿</span>
-              <span class="tag-ratio">封板 13:02:19</span>
-            </div>
-          </div>
-          <ul class="stock-reasons"><li>午后封板，力度一般</li><li>封单占流通市值 0.7%，一般</li><li>【板块】房地产开今日 2 家涨停，有联动效应</li><li>流通市值 39 亿，小盘弹性大</li><li>换手 5.3%，健康充分</li></ul>
-        </div><div class="stock-card first-board-card">
-          <div class="stock-card-head">
-            <div class="rank-badge" style="background:#f59e0b">B</div>
-            <div class="stock-meta">
-              <div class="stock-name">中旗新材</div>
-              <div class="stock-code">001212 · 装修建材</div>
-            </div>
-            <div class="stock-tags">
-              <span class="tag-lbc">首板</span>
-              <span class="tag-fund">封单 1.03亿</span>
-              <span class="tag-ratio">封板 14:18:36</span>
-            </div>
-          </div>
-          <ul class="stock-reasons"><li>午后封板，力度一般</li><li>封单占流通市值 2.1%，封单扎实</li><li>【板块】装修建材孤板 1 家，明日接力存疑</li><li>流通市值 49 亿，小盘弹性大</li><li>换手 6.2%，健康充分</li></ul>
         </div></div>
     </div>
-
-    <h3 class="sub-title" style="margin-top:2rem;">💰 ETF 关注（按成交额筛流动性）</h3>
-    <div class="etf-list">
-      <div class="etf-card">
-          <div class="etf-rank">#1</div>
-          <div class="etf-name">N港股通汽车ETF华泰柏瑞</div>
-          <div class="etf-code">526020</div>
-          <div class="etf-chg up">+4.10%</div>
-          <div class="etf-amt muted">2.23亿</div>
-        </div><div class="etf-card">
-          <div class="etf-rank">#2</div>
-          <div class="etf-name">港股通汽车ETF广发</div>
-          <div class="etf-code">520600</div>
-          <div class="etf-chg up">+4.83%</div>
-          <div class="etf-amt muted">2.18亿</div>
-        </div><div class="etf-card">
-          <div class="etf-rank">#3</div>
-          <div class="etf-name">港股汽车</div>
-          <div class="etf-code">159323</div>
-          <div class="etf-chg up">+4.72%</div>
-          <div class="etf-amt muted">1.71亿</div>
-        </div><div class="etf-card">
-          <div class="etf-rank">#4</div>
-          <div class="etf-name">港汽车</div>
-          <div class="etf-code">159121</div>
-          <div class="etf-chg up">+5.00%</div>
-          <div class="etf-amt muted">1.38亿</div>
-        </div><div class="etf-card">
-          <div class="etf-rank">#5</div>
-          <div class="etf-name">中药ETF汇添富</div>
-          <div class="etf-code">560080</div>
-          <div class="etf-chg up">+2.57%</div>
-          <div class="etf-amt muted">1.02亿</div>
-        </div>
-    </div>
   </section>
 
-  
-  <section class="block" id="tracking">
-    <div class="block-title" style="display:flex;align-items:center;gap:0.5rem">
-      <span>🎯 核心股追踪</span>
-      <span style="font-size:0.75rem;color:#9ca3af;font-weight:400">仅「优先观察」评级 · 连续3天表现 · 最近5天</span>
-    </div>
-    <div style="display:flex;gap:1.5rem;margin:0.8rem 0;font-size:0.85rem;flex-wrap:wrap">
-      <div>D1 收红：<b style="color:#e63946">62%</b>（5/8）</div>
-      <div>D1 涨停：<b style="color:#e63946">38%</b>（3/8）</div>
-      <div>D2 收红：<b style="color:#e63946">40%</b>（2/5）</div>
-      <div>D3 收红：<b style="color:#e63946">67%</b>（2/3）</div>
-    </div>
-    <div style="overflow-x:auto">
-      <table style="width:100%;border-collapse:collapse;font-size:0.85rem">
-        <thead>
-          <tr style="border-bottom:2px solid #e5e7eb">
-            <th style="text-align:left;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">推荐日</th>
-            <th style="text-align:left;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">股票</th>
-            <th style="text-align:left;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">代码</th>
-            <th style="text-align:left;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">推荐价</th>
-            <th style="text-align:left;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">次日 D1</th>
-            <th style="text-align:left;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">第2天 D2</th>
-            <th style="text-align:left;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">第3天 D3</th>
-          </tr>
-        </thead>
-        <tbody><tr>
-              <td style="font-size:0.85rem">2026-12-07</td>
-              <td style="font-size:0.85rem;font-weight:600">华立股份</td>
-              <td style="font-size:0.8rem;color:#666">603038</td>
-              <td style="font-size:0.85rem">14.37</td>
-              <td style="font-size:0.85rem"><span style="color:#e63946;font-weight:700">🔴+10.02%</span></td>
-              <td style="font-size:0.85rem"><span style="color:#e63946">🔴+5.98%</span></td>
-              <td style="font-size:0.85rem"><span style="color:#16a34a">🟢-4.52%</span></td>
-            </tr><tr>
-              <td style="font-size:0.85rem">2026-12-08</td>
-              <td style="font-size:0.85rem;font-weight:600">中央商场</td>
-              <td style="font-size:0.8rem;color:#666">600280</td>
-              <td style="font-size:0.85rem">3.5</td>
-              <td style="font-size:0.85rem"><span style="color:#16a34a">🟢-2.00%</span></td>
-              <td style="font-size:0.85rem"><span style="color:#16a34a">🟢-1.14%</span></td>
-              <td style="font-size:0.85rem"><span style="color:#e63946">🔴+2.57%</span></td>
-            </tr><tr>
-              <td style="font-size:0.85rem">2026-12-08</td>
-              <td style="font-size:0.85rem;font-weight:600">中央商场</td>
-              <td style="font-size:0.8rem;color:#666">600280</td>
-              <td style="font-size:0.85rem">3.5</td>
-              <td style="font-size:0.85rem"><span style="color:#16a34a">🟢-2.00%</span></td>
-              <td style="font-size:0.85rem"><span style="color:#16a34a">🟢-1.14%</span></td>
-              <td style="font-size:0.85rem"><span style="color:#e63946">🔴+2.57%</span></td>
-            </tr><tr>
-              <td style="font-size:0.85rem">2026-12-10</td>
-              <td style="font-size:0.85rem;font-weight:600">峨眉山Ａ</td>
-              <td style="font-size:0.8rem;color:#666">000888</td>
-              <td style="font-size:0.85rem">13.11</td>
-              <td style="font-size:0.85rem"><span style="color:#e63946;font-weight:700">🔴+9.99%</span></td>
-              <td style="font-size:0.85rem"><span style="color:#e63946;font-weight:700">🔴+14.72%</span></td>
-              <td style="font-size:0.85rem"><span style="color:#9ca3af">—</span></td>
-            </tr><tr>
-              <td style="font-size:0.85rem">2026-12-10</td>
-              <td style="font-size:0.85rem;font-weight:600">西藏旅游</td>
-              <td style="font-size:0.8rem;color:#666">600749</td>
-              <td style="font-size:0.85rem">12.91</td>
-              <td style="font-size:0.85rem"><span style="color:#e63946">🔴+5.50%</span></td>
-              <td style="font-size:0.85rem"><span style="color:#16a34a">🟢-1.47%</span></td>
-              <td style="font-size:0.85rem"><span style="color:#9ca3af">—</span></td>
-            </tr><tr>
-              <td style="font-size:0.85rem">2026-12-11</td>
-              <td style="font-size:0.85rem;font-weight:600">南宁百货</td>
-              <td style="font-size:0.8rem;color:#666">600712</td>
-              <td style="font-size:0.85rem">5.12</td>
-              <td style="font-size:0.85rem"><span style="color:#16a34a">🟢-1.95%</span></td>
-              <td style="font-size:0.85rem"><span style="color:#9ca3af">—</span></td>
-              <td style="font-size:0.85rem"><span style="color:#9ca3af">—</span></td>
-            </tr><tr>
-              <td style="font-size:0.85rem">2026-12-11</td>
-              <td style="font-size:0.85rem;font-weight:600">浙大网新</td>
-              <td style="font-size:0.8rem;color:#666">600797</td>
-              <td style="font-size:0.85rem">8.13</td>
-              <td style="font-size:0.85rem"><span style="color:#e63946;font-weight:700">🔴+9.96%</span></td>
-              <td style="font-size:0.85rem"><span style="color:#9ca3af">—</span></td>
-              <td style="font-size:0.85rem"><span style="color:#9ca3af">—</span></td>
-            </tr><tr>
-              <td style="font-size:0.85rem">2026-12-11</td>
-              <td style="font-size:0.85rem;font-weight:600">陕西金叶</td>
-              <td style="font-size:0.8rem;color:#666">000812</td>
-              <td style="font-size:0.85rem">4.07</td>
-              <td style="font-size:0.85rem"><span style="color:#e63946">🔴+1.72%</span></td>
-              <td style="font-size:0.85rem"><span style="color:#9ca3af">—</span></td>
-              <td style="font-size:0.85rem"><span style="color:#9ca3af">—</span></td>
-            </tr></tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="block" id="concept">
-    <h2>🔥 热门概念板块（集群涨停） <span class="tag">华为/信创/算力等</span></h2>
-    <p class="muted" style="margin-bottom:1rem;">按概念归类涨停股，只保留有2只以上涨停的概念（有集群效应的主线）</p>
-    <div class="concept-card">
-              <div class="concept-name">央国企改革 <span class="concept-count">16只涨停</span></div>
-              <div class="concept-stocks">西安饮食(000721)、航锦科技(000818)、杭钢股份(600126)、大连热电(600719)、云鼎科技(000409)、首开股份(600376)、兰石重装(603169)、华电辽能(600396)、华光环能(600475)、金开新能(600821)、豫能控股(001896)、杭州热电(605011)、华电能源(600726)、福瑞达(600223)、顺控发展(003039)、闽东电力(000993)</div>
-            </div><div class="concept-card">
-              <div class="concept-name">数据中心 <span class="concept-count">10只涨停</span></div>
-              <div class="concept-stocks">航锦科技(000818)、中恒电气(002364)、杭钢股份(600126)、浙大网新(600797)、云鼎科技(000409)、劲旅环境(001230)、顺钠股份(000533)、望变电气(603191)、二六三(002467)、天博智能(603448)</div>
-            </div><div class="concept-card">
-              <div class="concept-name">光伏概念 <span class="concept-count">10只涨停</span></div>
-              <div class="concept-stocks">顺钠股份(000533)、望变电气(603191)、东尼电子(603595)、华光环能(600475)、金开新能(600821)、豫能控股(001896)、杭州热电(605011)、卧龙新能(600173)、闽东电力(000993)、中旗新材(001212)</div>
-            </div><div class="concept-card">
-              <div class="concept-name">新能源车 <span class="concept-count">9只涨停</span></div>
-              <div class="concept-stocks">九安医疗(002432)、五洲新春(603667)、华新精科(603370)、劲旅环境(001230)、长城汽车(601633)、传化智联(002010)、海马汽车(000572)、天博智能(603448)、腾龙股份(603158)</div>
-            </div><div class="concept-card">
-              <div class="concept-name">人工智能 <span class="concept-count">7只涨停</span></div>
-              <div class="concept-stocks">航锦科技(000818)、中恒电气(002364)、浙大网新(600797)、云鼎科技(000409)、劲旅环境(001230)、长城汽车(601633)、二六三(002467)</div>
-            </div>
-  </section>
-
-  <section class="block">
-    <h2>🏗️ 涨停梯队分类</h2>
-    <section class="tier-section" id="tier-t34">
-          <h3>🚀 三进四候选（当前 3 板） <span class="count">3只</span></h3>
+  <section class="tier-section" id="tier-t34">
+          <h3>🚀 三进四梯队 <span class="count">3只</span></h3>
           <p class="tier-desc">今日 3 板，明日冲击 4 板，决定行情高度的关键一战</p>
           <div class="table-wrap"><table><thead><tr>
       <th>股票</th><th class="num">现价</th><th class="num">涨幅</th><th>行业</th><th class="num">首封时间</th><th class="num">换手</th><th class="num">封单</th>
@@ -606,375 +378,106 @@ footer {
           <td class="num">12.7%</td>
           <td class="num">0.38亿</td>
         </tr></tbody></table></div>
-        </section><section class="tier-section" id="tier-multi">
-          <h3>🏆 高位连板（≥4板） <span class="count">2只</span></h3>
-          <p class="tier-desc">市场最高标，情绪标杆</p>
-          <div class="table-wrap"><table><thead><tr>
-      <th>股票</th><th class="num">现价</th><th class="num">涨幅</th><th>行业</th><th class="num">首封时间</th><th class="num">换手</th><th class="num">封单</th>
-    </tr></thead><tbody><tr>
-          <td><strong>西安饮食</strong><span class="badge badge-lbc">6板</span><span class="badge badge-zb">炸8</span><br><span class="muted">000721</span></td>
-          <td class="num">10.05</td>
-          <td class="num up">+9.96%</td>
-          <td>酒店餐饮</td>
-          <td class="num">09:25:00</td>
-          <td class="num">31.6%</td>
-          <td class="num">0.56亿</td>
-        </tr><tr>
-          <td><strong>华新精科</strong><span class="badge badge-lbc">4板</span><br><span class="muted">603370</span></td>
-          <td class="num">33.25</td>
-          <td class="num up">+9.99%</td>
-          <td>电机Ⅱ</td>
-          <td class="num">09:30:06</td>
-          <td class="num">6.1%</td>
-          <td class="num">0.88亿</td>
-        </tr></tbody></table></div>
-        </section><section class="tier-section" id="tier-second">
-          <h3>二连板梯队（干净二板） <span class="count">6只</span></h3>
-          <p class="tier-desc">昨日首板→今日二板，全天未炸，承接强</p>
-          <div class="table-wrap"><table><thead><tr>
-      <th>股票</th><th class="num">现价</th><th class="num">涨幅</th><th>行业</th><th class="num">首封时间</th><th class="num">换手</th><th class="num">封单</th>
-    </tr></thead><tbody><tr>
-          <td><strong>航锦科技</strong><span class="badge badge-lbc">2板</span><br><span class="muted">000818</span></td>
-          <td class="num">11.35</td>
-          <td class="num up">+9.98%</td>
-          <td>化学原料</td>
-          <td class="num">09:25:00</td>
-          <td class="num">2.2%</td>
-          <td class="num">1.30亿</td>
-        </tr><tr>
-          <td><strong>九安医疗</strong><span class="badge badge-lbc">2板</span><br><span class="muted">002432</span></td>
-          <td class="num">60.51</td>
-          <td class="num up">+10.00%</td>
-          <td>医疗器械</td>
-          <td class="num">09:25:00</td>
-          <td class="num">1.4%</td>
-          <td class="num">4.01亿</td>
-        </tr><tr>
-          <td><strong>杭钢股份</strong><span class="badge badge-lbc">2板</span><br><span class="muted">600126</span></td>
-          <td class="num">6.51</td>
-          <td class="num up">+9.97%</td>
-          <td>普钢</td>
-          <td class="num">09:25:00</td>
-          <td class="num">0.8%</td>
-          <td class="num">2.45亿</td>
-        </tr><tr>
-          <td><strong>大连热电</strong><span class="badge badge-lbc">2板</span><br><span class="muted">600719</span></td>
-          <td class="num">6.78</td>
-          <td class="num up">+10.06%</td>
-          <td>电力</td>
-          <td class="num">09:25:01</td>
-          <td class="num">1.3%</td>
-          <td class="num">0.75亿</td>
-        </tr><tr>
-          <td><strong>华电辽能</strong><span class="badge badge-lbc">2板</span><br><span class="muted">600396</span></td>
-          <td class="num">10.13</td>
-          <td class="num up">+9.99%</td>
-          <td>电力</td>
-          <td class="num">09:46:32</td>
-          <td class="num">7.1%</td>
-          <td class="num">3.14亿</td>
-        </tr><tr>
-          <td><strong>杭州热电</strong><span class="badge badge-lbc">2板</span><br><span class="muted">605011</span></td>
-          <td class="num">17.56</td>
-          <td class="num up">+10.03%</td>
-          <td>电力</td>
-          <td class="num">10:03:30</td>
-          <td class="num">5.9%</td>
-          <td class="num">0.47亿</td>
-        </tr></tbody></table></div>
-        </section><section class="tier-section" id="tier-rebreak">
-          <h3>⚡ 炸板回封（分歧转一致） <span class="count">19只</span></h3>
-          <p class="tier-desc">盘中炸板后重新封回，多空分歧后多头重新掌控，常见于强势股洗盘</p>
-          <div class="table-wrap"><table><thead><tr>
-      <th>股票</th><th class="num">现价</th><th class="num">涨幅</th><th>行业</th><th class="num">首封时间</th><th class="num">换手</th><th class="num">封单</th>
-    </tr></thead><tbody><tr>
-          <td><strong>利仁科技</strong><span class="badge badge-zb">炸1</span><br><span class="muted">001259</span></td>
-          <td class="num">36.97</td>
-          <td class="num up">+10.00%</td>
-          <td>小家电</td>
-          <td class="num">09:25:00</td>
-          <td class="num">1.6%</td>
-          <td class="num">0.49亿</td>
-        </tr><tr>
-          <td><strong>云鼎科技</strong><span class="badge badge-lbc">2板</span><span class="badge badge-zb">炸2</span><br><span class="muted">000409</span></td>
-          <td class="num">11.13</td>
-          <td class="num up">+9.98%</td>
-          <td>IT服务Ⅱ</td>
-          <td class="num">09:30:00</td>
-          <td class="num">15.0%</td>
-          <td class="num">0.37亿</td>
-        </tr><tr>
-          <td><strong>五洲新春</strong><span class="badge badge-zb">炸1</span><br><span class="muted">603667</span></td>
-          <td class="num">61.04</td>
-          <td class="num up">+10.00%</td>
-          <td>通用设备</td>
-          <td class="num">09:30:03</td>
-          <td class="num">12.5%</td>
-          <td class="num">0.96亿</td>
-        </tr><tr>
-          <td><strong>国茂股份</strong><span class="badge badge-zb">炸4</span><br><span class="muted">603915</span></td>
-          <td class="num">17.60</td>
-          <td class="num up">+10.00%</td>
-          <td>通用设备</td>
-          <td class="num">09:30:39</td>
-          <td class="num">5.9%</td>
-          <td class="num">0.43亿</td>
-        </tr><tr>
-          <td><strong>首开股份</strong><span class="badge badge-zb">炸1</span><br><span class="muted">600376</span></td>
-          <td class="num">2.62</td>
-          <td class="num up">+10.08%</td>
-          <td>房地产开</td>
-          <td class="num">09:31:02</td>
-          <td class="num">2.2%</td>
-          <td class="num">0.36亿</td>
-        </tr><tr>
-          <td><strong>劲旅环境</strong><span class="badge badge-lbc">2板</span><span class="badge badge-zb">炸2</span><br><span class="muted">001230</span></td>
-          <td class="num">16.21</td>
-          <td class="num up">+9.97%</td>
-          <td>环境治理</td>
-          <td class="num">09:32:21</td>
-          <td class="num">10.7%</td>
-          <td class="num">3.25亿</td>
-        </tr><tr>
-          <td><strong>嘉立创</strong><span class="badge badge-zb">炸7</span><br><span class="muted">001232</span></td>
-          <td class="num">188.50</td>
-          <td class="num up">+10.00%</td>
-          <td>元件</td>
-          <td class="num">09:33:00</td>
-          <td class="num">10.2%</td>
-          <td class="num">0.23亿</td>
-        </tr><tr>
-          <td><strong>兰石重装</strong><span class="badge badge-zb">炸3</span><br><span class="muted">603169</span></td>
-          <td class="num">6.29</td>
-          <td class="num up">+9.97%</td>
-          <td>专用设备</td>
-          <td class="num">09:34:01</td>
-          <td class="num">6.9%</td>
-          <td class="num">0.47亿</td>
-        </tr><tr>
-          <td><strong>祥源文旅</strong><span class="badge badge-zb">炸6</span><br><span class="muted">600576</span></td>
-          <td class="num">5.63</td>
-          <td class="num up">+9.96%</td>
-          <td>旅游及景</td>
-          <td class="num">09:38:10</td>
-          <td class="num">12.1%</td>
-          <td class="num">0.21亿</td>
-        </tr><tr>
-          <td><strong>传化智联</strong><span class="badge badge-zb">炸4</span><br><span class="muted">002010</span></td>
-          <td class="num">4.73</td>
-          <td class="num up">+10.00%</td>
-          <td>物流</td>
-          <td class="num">09:40:12</td>
-          <td class="num">3.2%</td>
-          <td class="num">0.35亿</td>
-        </tr><tr>
-          <td><strong>顺钠股份</strong><span class="badge badge-zb">炸1</span><br><span class="muted">000533</span></td>
-          <td class="num">10.15</td>
-          <td class="num up">+9.97%</td>
-          <td>电网设备</td>
-          <td class="num">09:44:21</td>
-          <td class="num">12.3%</td>
-          <td class="num">0.83亿</td>
-        </tr><tr>
-          <td><strong>海马汽车</strong><span class="badge badge-zb">炸3</span><br><span class="muted">000572</span></td>
-          <td class="num">3.10</td>
-          <td class="num up">+9.93%</td>
-          <td>乘用车</td>
-          <td class="num">09:51:39</td>
-          <td class="num">7.6%</td>
-          <td class="num">0.13亿</td>
-        </tr><tr>
-          <td><strong>东尼电子</strong><span class="badge badge-zb">炸1</span><br><span class="muted">603595</span></td>
-          <td class="num">29.26</td>
-          <td class="num up">+10.00%</td>
-          <td>消费电子</td>
-          <td class="num">09:53:08</td>
-          <td class="num">2.9%</td>
-          <td class="num">0.60亿</td>
-        </tr><tr>
-          <td><strong>东方海洋</strong><span class="badge badge-zb">炸2</span><br><span class="muted">002086</span></td>
-          <td class="num">6.58</td>
-          <td class="num up">+10.03%</td>
-          <td>农产品加</td>
-          <td class="num">10:00:33</td>
-          <td class="num">41.0%</td>
-          <td class="num">0.69亿</td>
-        </tr><tr>
-          <td><strong>明新旭腾</strong><span class="badge badge-zb">炸1</span><br><span class="muted">605068</span></td>
-          <td class="num">18.83</td>
-          <td class="num up">+9.99%</td>
-          <td>汽车零部</td>
-          <td class="num">10:30:13</td>
-          <td class="num">4.2%</td>
-          <td class="num">0.10亿</td>
-        </tr><tr>
-          <td><strong>扬州金泉</strong><span class="badge badge-zb">炸4</span><br><span class="muted">603307</span></td>
-          <td class="num">24.81</td>
-          <td class="num up">+10.02%</td>
-          <td>服装家纺</td>
-          <td class="num">10:55:45</td>
-          <td class="num">4.7%</td>
-          <td class="num">0.09亿</td>
-        </tr><tr>
-          <td><strong>二六三</strong><span class="badge badge-zb">炸2</span><br><span class="muted">002467</span></td>
-          <td class="num">5.79</td>
-          <td class="num up">+10.08%</td>
-          <td>通信服务</td>
-          <td class="num">11:00:03</td>
-          <td class="num">23.2%</td>
-          <td class="num">0.66亿</td>
-        </tr><tr>
-          <td><strong>顺控发展</strong><span class="badge badge-lbc">2板</span><span class="badge badge-zb">炸1</span><br><span class="muted">003039</span></td>
-          <td class="num">13.19</td>
-          <td class="num up">+10.01%</td>
-          <td>环境治理</td>
-          <td class="num">11:08:00</td>
-          <td class="num">4.9%</td>
-          <td class="num">0.30亿</td>
-        </tr><tr>
-          <td><strong>腾龙股份</strong><span class="badge badge-zb">炸1</span><br><span class="muted">603158</span></td>
-          <td class="num">9.17</td>
-          <td class="num up">+9.95%</td>
-          <td>汽车零部</td>
-          <td class="num">14:44:52</td>
-          <td class="num">6.3%</td>
-          <td class="num">0.57亿</td>
-        </tr></tbody></table></div>
-        </section><section class="tier-section" id="tier-first">
-          <h3>首板梯队（干净首板） <span class="count">16只</span></h3>
-          <p class="tier-desc">今日新启动，全天未开板</p>
-          <div class="table-wrap"><table><thead><tr>
-      <th>股票</th><th class="num">现价</th><th class="num">涨幅</th><th>行业</th><th class="num">首封时间</th><th class="num">换手</th><th class="num">封单</th>
-    </tr></thead><tbody><tr>
-          <td><strong>中恒电气</strong><br><span class="muted">002364</span></td>
-          <td class="num">23.64</td>
-          <td class="num up">+10.00%</td>
-          <td>其他电源</td>
-          <td class="num">09:25:00</td>
-          <td class="num">0.6%</td>
-          <td class="num">2.65亿</td>
-        </tr><tr>
-          <td><strong>共创草坪</strong><br><span class="muted">605099</span></td>
-          <td class="num">31.93</td>
-          <td class="num up">+9.99%</td>
-          <td>家居用品</td>
-          <td class="num">09:35:02</td>
-          <td class="num">0.6%</td>
-          <td class="num">0.26亿</td>
-        </tr><tr>
-          <td><strong>长城汽车</strong><br><span class="muted">601633</span></td>
-          <td class="num">12.78</td>
-          <td class="num up">+9.98%</td>
-          <td>乘用车</td>
-          <td class="num">09:36:39</td>
-          <td class="num">0.9%</td>
-          <td class="num">1.81亿</td>
-        </tr><tr>
-          <td><strong>东瑞股份</strong><br><span class="muted">001201</span></td>
-          <td class="num">22.28</td>
-          <td class="num up">+10.02%</td>
-          <td>养殖业</td>
-          <td class="num">09:37:42</td>
-          <td class="num">5.2%</td>
-          <td class="num">0.64亿</td>
-        </tr><tr>
-          <td><strong>华光环能</strong><br><span class="muted">600475</span></td>
-          <td class="num">11.54</td>
-          <td class="num up">+10.01%</td>
-          <td>电力</td>
-          <td class="num">09:54:33</td>
-          <td class="num">1.0%</td>
-          <td class="num">0.52亿</td>
-        </tr><tr>
-          <td><strong>金开新能</strong><br><span class="muted">600821</span></td>
-          <td class="num">5.40</td>
-          <td class="num up">+9.98%</td>
-          <td>电力</td>
-          <td class="num">10:00:43</td>
-          <td class="num">4.6%</td>
-          <td class="num">0.65亿</td>
-        </tr><tr>
-          <td><strong>豫能控股</strong><br><span class="muted">001896</span></td>
-          <td class="num">9.37</td>
-          <td class="num up">+9.98%</td>
-          <td>电力</td>
-          <td class="num">10:02:00</td>
-          <td class="num">4.3%</td>
-          <td class="num">1.00亿</td>
-        </tr><tr>
-          <td><strong>华东数控</strong><br><span class="muted">002248</span></td>
-          <td class="num">10.26</td>
-          <td class="num up">+9.97%</td>
-          <td>通用设备</td>
-          <td class="num">10:16:54</td>
-          <td class="num">15.6%</td>
-          <td class="num">0.41亿</td>
-        </tr><tr>
-          <td><strong>华电能源</strong><br><span class="muted">600726</span></td>
-          <td class="num">4.60</td>
-          <td class="num up">+10.05%</td>
-          <td>电力</td>
-          <td class="num">10:17:20</td>
-          <td class="num">2.5%</td>
-          <td class="num">0.54亿</td>
-        </tr><tr>
-          <td><strong>福瑞达</strong><br><span class="muted">600223</span></td>
-          <td class="num">6.13</td>
-          <td class="num up">+10.05%</td>
-          <td>化妆品</td>
-          <td class="num">10:47:29</td>
-          <td class="num">2.7%</td>
-          <td class="num">0.38亿</td>
-        </tr><tr>
-          <td><strong>卧龙新能</strong><br><span class="muted">600173</span></td>
-          <td class="num">5.52</td>
-          <td class="num up">+9.96%</td>
-          <td>房地产开</td>
-          <td class="num">13:02:19</td>
-          <td class="num">5.3%</td>
-          <td class="num">0.29亿</td>
-        </tr><tr>
-          <td><strong>道恩股份</strong><br><span class="muted">002838</span></td>
-          <td class="num">22.31</td>
-          <td class="num up">+10.01%</td>
-          <td>塑料</td>
-          <td class="num">13:08:33</td>
-          <td class="num">2.2%</td>
-          <td class="num">0.49亿</td>
-        </tr><tr>
-          <td><strong>闽东电力</strong><br><span class="muted">000993</span></td>
-          <td class="num">13.13</td>
-          <td class="num up">+9.97%</td>
-          <td>电力</td>
-          <td class="num">13:12:03</td>
-          <td class="num">19.1%</td>
-          <td class="num">0.95亿</td>
-        </tr><tr>
-          <td><strong>宝明科技</strong><br><span class="muted">002992</span></td>
-          <td class="num">28.90</td>
-          <td class="num up">+10.01%</td>
-          <td>光学光电</td>
-          <td class="num">13:56:45</td>
-          <td class="num">2.2%</td>
-          <td class="num">0.58亿</td>
-        </tr><tr>
-          <td><strong>中旗新材</strong><br><span class="muted">001212</span></td>
-          <td class="num">27.01</td>
-          <td class="num up">+10.02%</td>
-          <td>装修建材</td>
-          <td class="num">14:18:36</td>
-          <td class="num">6.2%</td>
-          <td class="num">1.03亿</td>
-        </tr><tr>
-          <td><strong>天博智能</strong><br><span class="muted">603448</span></td>
-          <td class="num">49.67</td>
-          <td class="num up">+10.01%</td>
-          <td>汽车零部</td>
-          <td class="num">14:25:37</td>
-          <td class="num">16.6%</td>
-          <td class="num">0.82亿</td>
-        </tr></tbody></table></div>
         </section>
+
+  
+  <section class="block" id="tracking">
+    <div class="block-title" style="display:flex;align-items:center;gap:0.6rem">
+      <span style="font-size:1.3rem">🎯 核心股追踪</span>
+      <span style="font-size:0.95rem;color:#9ca3af;font-weight:400">仅「优先观察」· 已去重 · 连续5天表现</span>
+    </div>
+    <div style="display:flex;gap:1.5rem;margin:1rem 0;font-size:1.05rem;flex-wrap:wrap">
+      <div>D1 收红：<b style="color:#e63946">67%</b>（4/6）</div><div>D2 收红：<b style="color:#e63946">100%</b>（3/3）</div><div>D3 收红：<b style="color:#e63946">100%</b>（1/1）</div><div>D4 收红：<b style="color:#e63946">0%</b>（0/1）</div><div>D5 收红：<b style="color:#e63946">—</b>（0/0）</div>
+    </div>
+    <div style="overflow-x:auto">
+      <table style="width:100%;border-collapse:collapse;font-size:1.05rem">
+        <thead>
+          <tr style="border-bottom:2px solid #e5e7eb">
+            <th style="text-align:left;padding:0.5rem 0.7rem;font-size:0.95rem;color:#666">推荐日</th>
+            <th style="text-align:left;padding:0.5rem 0.7rem;font-size:0.95rem;color:#666">股票</th>
+            <th style="text-align:left;padding:0.5rem 0.7rem;font-size:0.95rem;color:#666">D1</th>
+            <th style="text-align:left;padding:0.5rem 0.7rem;font-size:0.95rem;color:#666">D2</th>
+            <th style="text-align:left;padding:0.5rem 0.7rem;font-size:0.95rem;color:#666">D3</th>
+            <th style="text-align:left;padding:0.5rem 0.7rem;font-size:0.95rem;color:#666">D4</th>
+            <th style="text-align:left;padding:0.5rem 0.7rem;font-size:0.95rem;color:#666">D5</th>
+            <th style="text-align:left;padding:0.5rem 0.7rem;font-size:0.95rem;color:#666">累计</th>
+          </tr>
+        </thead>
+        <tbody><tr>
+              <td style="font-size:1.05rem">2026-12-08</td>
+              <td style="font-size:1.05rem;font-weight:600">中央商场</td>
+              <td style="font-size:1.05rem"><span style="color:#16a34a">🟢-2.00%</span></td>
+              <td style="font-size:1.05rem"><span style="color:#e63946">🔴+0.87%</span></td>
+              <td style="font-size:1.05rem"><span style="color:#e63946">🔴+3.76%</span></td>
+              <td style="font-size:1.05rem"><span style="color:#16a34a">🟢-3.62%</span></td>
+              <td style="font-size:1.05rem"><span style="color:#9ca3af">—</span></td>
+              <td style="font-size:1.05rem;font-weight:600"><span style="color:#16a34a;font-weight:700">-1.14%</span></td>
+            </tr><tr>
+              <td style="font-size:1.05rem">2026-12-10</td>
+              <td style="font-size:1.05rem;font-weight:600">峨眉山Ａ</td>
+              <td style="font-size:1.05rem"><span style="color:#e63946;font-weight:700">🔴+9.99%</span></td>
+              <td style="font-size:1.05rem"><span style="color:#e63946">🔴+4.30%</span></td>
+              <td style="font-size:1.05rem"><span style="color:#9ca3af">—</span></td>
+              <td style="font-size:1.05rem"><span style="color:#9ca3af">—</span></td>
+              <td style="font-size:1.05rem"><span style="color:#9ca3af">—</span></td>
+              <td style="font-size:1.05rem;font-weight:600"><span style="color:#e63946;font-weight:700">+14.72%</span></td>
+            </tr><tr>
+              <td style="font-size:1.05rem">2026-12-10</td>
+              <td style="font-size:1.05rem;font-weight:600">东信和平</td>
+              <td style="font-size:1.05rem"><span style="color:#e63946;font-weight:700">🔴+10.00%</span></td>
+              <td style="font-size:1.05rem"><span style="color:#e63946">🔴+0.17%</span></td>
+              <td style="font-size:1.05rem"><span style="color:#9ca3af">—</span></td>
+              <td style="font-size:1.05rem"><span style="color:#9ca3af">—</span></td>
+              <td style="font-size:1.05rem"><span style="color:#9ca3af">—</span></td>
+              <td style="font-size:1.05rem;font-weight:600"><span style="color:#e63946;font-weight:700">+10.19%</span></td>
+            </tr><tr>
+              <td style="font-size:1.05rem">2026-12-11</td>
+              <td style="font-size:1.05rem;font-weight:600">南宁百货</td>
+              <td style="font-size:1.05rem"><span style="color:#16a34a">🟢-1.95%</span></td>
+              <td style="font-size:1.05rem"><span style="color:#9ca3af">—</span></td>
+              <td style="font-size:1.05rem"><span style="color:#9ca3af">—</span></td>
+              <td style="font-size:1.05rem"><span style="color:#9ca3af">—</span></td>
+              <td style="font-size:1.05rem"><span style="color:#9ca3af">—</span></td>
+              <td style="font-size:1.05rem;font-weight:600"><span style="color:#16a34a;font-weight:700">-1.95%</span></td>
+            </tr><tr>
+              <td style="font-size:1.05rem">2026-12-11</td>
+              <td style="font-size:1.05rem;font-weight:600">陕西金叶</td>
+              <td style="font-size:1.05rem"><span style="color:#e63946">🔴+1.72%</span></td>
+              <td style="font-size:1.05rem"><span style="color:#9ca3af">—</span></td>
+              <td style="font-size:1.05rem"><span style="color:#9ca3af">—</span></td>
+              <td style="font-size:1.05rem"><span style="color:#9ca3af">—</span></td>
+              <td style="font-size:1.05rem"><span style="color:#9ca3af">—</span></td>
+              <td style="font-size:1.05rem;font-weight:600"><span style="color:#e63946;font-weight:700">+1.72%</span></td>
+            </tr><tr>
+              <td style="font-size:1.05rem">2026-12-11</td>
+              <td style="font-size:1.05rem;font-weight:600">浙大网新</td>
+              <td style="font-size:1.05rem"><span style="color:#e63946;font-weight:700">🔴+9.96%</span></td>
+              <td style="font-size:1.05rem"><span style="color:#9ca3af">—</span></td>
+              <td style="font-size:1.05rem"><span style="color:#9ca3af">—</span></td>
+              <td style="font-size:1.05rem"><span style="color:#9ca3af">—</span></td>
+              <td style="font-size:1.05rem"><span style="color:#9ca3af">—</span></td>
+              <td style="font-size:1.05rem;font-weight:600"><span style="color:#e63946;font-weight:700">+9.96%</span></td>
+            </tr><tr>
+              <td style="font-size:1.05rem">2026-12-14</td>
+              <td style="font-size:1.05rem;font-weight:600">华电辽能</td>
+              <td style="font-size:1.05rem"><span style="color:#9ca3af">—</span></td>
+              <td style="font-size:1.05rem"><span style="color:#9ca3af">—</span></td>
+              <td style="font-size:1.05rem"><span style="color:#9ca3af">—</span></td>
+              <td style="font-size:1.05rem"><span style="color:#9ca3af">—</span></td>
+              <td style="font-size:1.05rem"><span style="color:#9ca3af">—</span></td>
+              <td style="font-size:1.05rem;font-weight:600"><span style="color:#9ca3af">—</span></td>
+            </tr><tr>
+              <td style="font-size:1.05rem">2026-12-14</td>
+              <td style="font-size:1.05rem;font-weight:600">大连热电</td>
+              <td style="font-size:1.05rem"><span style="color:#9ca3af">—</span></td>
+              <td style="font-size:1.05rem"><span style="color:#9ca3af">—</span></td>
+              <td style="font-size:1.05rem"><span style="color:#9ca3af">—</span></td>
+              <td style="font-size:1.05rem"><span style="color:#9ca3af">—</span></td>
+              <td style="font-size:1.05rem"><span style="color:#9ca3af">—</span></td>
+              <td style="font-size:1.05rem;font-weight:600"><span style="color:#9ca3af">—</span></td>
+            </tr></tbody>
+      </table>
+    </div>
   </section>
 
   <section class="block" id="up5">
@@ -1057,7 +560,7 @@ footer {
 
   <footer>
     <p>⚠️ 本页面仅作数据整理，不构成任何投资建议。股市有风险，入市需谨慎。</p>
-    <p style="margin-top:0.3rem;">数据源：东方财富 / 新浪财经 · 自动生成于 2026-12-14 08:58</p>
+    <p style="margin-top:0.3rem;">数据源：东方财富 / 新浪财经 · 自动生成于 2026-12-14 17:52</p>
   </footer>
 </div>
 

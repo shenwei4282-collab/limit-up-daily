@@ -1,32 +1,4 @@
 {
-  "20261207": [
-    {
-      "code": "603038",
-      "name": "华立股份",
-      "rec_close": 14.37,
-      "d1": {
-        "date": "20261208",
-        "close": 15.81,
-        "chg": 10.02,
-        "is_zt": true,
-        "is_red": true
-      },
-      "d2": {
-        "date": "20261209",
-        "close": 15.23,
-        "chg": 5.98,
-        "is_zt": false,
-        "is_red": true
-      },
-      "d3": {
-        "date": "20261210",
-        "close": 13.72,
-        "chg": -4.52,
-        "is_zt": false,
-        "is_red": false
-      }
-    }
-  ],
   "20261208": [
     {
       "code": "600280",
@@ -36,49 +8,35 @@
         "date": "20261209",
         "close": 3.43,
         "chg": -2.0,
+        "cum_chg": -2.0,
         "is_zt": false,
         "is_red": false
       },
       "d2": {
         "date": "20261210",
         "close": 3.46,
-        "chg": -1.14,
+        "chg": 0.87,
+        "cum_chg": -1.14,
         "is_zt": false,
-        "is_red": false
+        "is_red": true
       },
       "d3": {
         "date": "20261211",
         "close": 3.59,
-        "chg": 2.57,
+        "chg": 3.76,
+        "cum_chg": 2.57,
         "is_zt": false,
         "is_red": true
-      }
-    },
-    {
-      "code": "600280",
-      "name": "中央商场",
-      "rec_close": 3.5,
-      "d1": {
-        "date": "20261209",
-        "close": 3.43,
-        "chg": -2.0,
-        "is_zt": false,
-        "is_red": false
       },
-      "d2": {
-        "date": "20261210",
+      "d4": {
+        "date": "20261214",
         "close": 3.46,
-        "chg": -1.14,
+        "chg": -3.62,
+        "cum_chg": -1.14,
         "is_zt": false,
         "is_red": false
       },
-      "d3": {
-        "date": "20261211",
-        "close": 3.59,
-        "chg": 2.57,
-        "is_zt": false,
-        "is_red": true
-      }
+      "d5": null
     }
   ],
   "20261209": [],
@@ -91,25 +49,45 @@
         "date": "20261211",
         "close": 14.42,
         "chg": 9.99,
+        "cum_chg": 9.99,
         "is_zt": true,
         "is_red": true
       },
-      "d2": null,
-      "d3": null
-    },
-    {
-      "code": "600749",
-      "name": "西藏旅游",
-      "rec_close": 12.91,
-      "d1": {
-        "date": "20261211",
-        "close": 13.62,
-        "chg": 5.5,
+      "d2": {
+        "date": "20261214",
+        "close": 15.04,
+        "chg": 4.3,
+        "cum_chg": 14.72,
         "is_zt": false,
         "is_red": true
       },
-      "d2": null,
-      "d3": null
+      "d3": null,
+      "d4": null,
+      "d5": null
+    },
+    {
+      "code": "002017",
+      "name": "东信和平",
+      "rec_close": 15.8,
+      "d1": {
+        "date": "20261211",
+        "close": 17.38,
+        "chg": 10.0,
+        "cum_chg": 10.0,
+        "is_zt": true,
+        "is_red": true
+      },
+      "d2": {
+        "date": "20261214",
+        "close": 17.41,
+        "chg": 0.17,
+        "cum_chg": 10.19,
+        "is_zt": false,
+        "is_red": true
+      },
+      "d3": null,
+      "d4": null,
+      "d5": null
     }
   ],
   "20261211": [
@@ -117,25 +95,74 @@
       "code": "600712",
       "name": "南宁百货",
       "rec_close": 5.12,
-      "d1": null,
+      "d1": {
+        "date": "20261214",
+        "close": 5.02,
+        "chg": -1.95,
+        "cum_chg": -1.95,
+        "is_zt": false,
+        "is_red": false
+      },
       "d2": null,
-      "d3": null
-    },
-    {
-      "code": "600797",
-      "name": "浙大网新",
-      "rec_close": 8.13,
-      "d1": null,
-      "d2": null,
-      "d3": null
+      "d3": null,
+      "d4": null,
+      "d5": null
     },
     {
       "code": "000812",
       "name": "陕西金叶",
       "rec_close": 4.07,
+      "d1": {
+        "date": "20261214",
+        "close": 4.14,
+        "chg": 1.72,
+        "cum_chg": 1.72,
+        "is_zt": false,
+        "is_red": true
+      },
+      "d2": null,
+      "d3": null,
+      "d4": null,
+      "d5": null
+    },
+    {
+      "code": "600797",
+      "name": "浙大网新",
+      "rec_close": 8.13,
+      "d1": {
+        "date": "20261214",
+        "close": 8.94,
+        "chg": 9.96,
+        "cum_chg": 9.96,
+        "is_zt": true,
+        "is_red": true
+      },
+      "d2": null,
+      "d3": null,
+      "d4": null,
+      "d5": null
+    }
+  ],
+  "20261214": [
+    {
+      "code": "600396",
+      "name": "华电辽能",
+      "rec_close": 10.13,
       "d1": null,
       "d2": null,
-      "d3": null
+      "d3": null,
+      "d4": null,
+      "d5": null
+    },
+    {
+      "code": "600719",
+      "name": "大连热电",
+      "rec_close": 6.78,
+      "d1": null,
+      "d2": null,
+      "d3": null,
+      "d4": null,
+      "d5": null
     }
   ]
 }

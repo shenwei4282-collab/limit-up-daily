@@ -77,6 +77,112 @@ def fetch_etf():
     except Exception:
         return []
 
+# 大盘指数白名单
+BROAD_INDEX_LIST = [
+    ("sh000001", "上证指数"),
+    ("sz399001", "深证成指"),
+    ("sz399006", "创业板指"),
+    ("sh000688", "科创50"),
+    ("sh000300", "沪深300"),
+    ("sh000905", "中证500"),
+    ("sh000852", "中证1000"),
+]
+
+def fetch_broad_index():
+    """拉大盘指数实时行情"""
+    codes = ",".join(c for c, _ in BROAD_INDEX_LIST)
+    url = f"https://hq.sinajs.cn/list={codes}"
+    try:
+        r = subprocess.run(
+            ["curl", "-s", "--max-time", "10",
+             "-H", "User-Agent: Mozilla/5.0",
+             "-H", "Referer: https://finance.sina.com.cn",
+             url],
+            capture_output=True, timeout=15
+        )
+        text = r.stdout.decode("gbk", errors="ignore")
+        results = []
+        name_map = dict(BROAD_INDEX_LIST)
+        for line in text.strip().split("\n"):
+            if "=" not in line:
+                continue
+            try:
+                var_part, data_part = line.split("=", 1)
+                code = var_part.replace("var hq_str_", "").strip()
+                data = data_part.strip('";\n ').split(",")
+                if len(data) < 4:
+                    continue
+                current = float(data[3])
+                prev_close = float(data[2])
+                chg = (current - prev_close) / prev_close * 100 if prev_close > 0 else 0
+                results.append({
+                    "code": code,
+                    "name": name_map.get(code, data[0]),
+                    "price": current,
+                    "chg": round(chg, 2),
+                })
+            except Exception:
+                continue
+        return results
+    except Exception:
+        return []
+
+# 宽基指数 ETF 白名单（代码 → 显示名）
+BROAD_ETF_LIST = [
+    ("sh510050", "上证50ETF"),
+    ("sh510300", "沪深300ETF"),
+    ("sh510500", "中证500ETF"),
+    ("sh588000", "科创50ETF"),
+    ("sz159915", "创业板ETF"),
+    ("sh512100", "中证1000ETF"),
+    ("sh588800", "科创100ETF"),
+    ("sz159901", "深证100ETF"),
+    ("sh510880", "红利ETF"),
+    ("sh513100", "纳指ETF"),
+    ("sh513500", "标普500ETF"),
+    ("sh513180", "恒生科技ETF"),
+]
+
+def fetch_broad_etf():
+    """拉宽基指数 ETF 实时行情"""
+    codes = ",".join(c for c, _ in BROAD_ETF_LIST)
+    url = f"https://hq.sinajs.cn/list={codes}"
+    try:
+        r = subprocess.run(
+            ["curl", "-s", "--max-time", "10",
+             "-H", "User-Agent: Mozilla/5.0",
+             "-H", "Referer: https://finance.sina.com.cn",
+             url],
+            capture_output=True, timeout=15
+        )
+        # 新浪返回 GBK 编码
+        text = r.stdout.decode("gbk", errors="ignore")
+        results = []
+        name_map = dict(BROAD_ETF_LIST)
+        for line in text.strip().split("\n"):
+            if "=" not in line:
+                continue
+            try:
+                var_part, data_part = line.split("=", 1)
+                code = var_part.replace("var hq_str_", "").strip()
+                data = data_part.strip('";\n ').split(",")
+                if len(data) < 4:
+                    continue
+                prev_close = float(data[2])
+                current = float(data[3])
+                chg = (current - prev_close) / prev_close * 100 if prev_close > 0 else 0
+                results.append({
+                    "code": code,
+                    "name": name_map.get(code, data[0]),
+                    "price": current,
+                    "chg": round(chg, 2),
+                })
+            except Exception:
+                continue
+        return results
+    except Exception:
+        return []
+
 # 热门概念关键词白名单（只保留打板圈关注的概念，过滤掉无关的）
 CONCEPT_WHITELIST = [
     "华为", "鸿蒙", "昇腾", "鲲鹏", "信创", "国产软件", "网络安全", "数据安全",
@@ -353,7 +459,7 @@ def pick_top5(zt_pool, etf_pool, sector_heat, concept_groups=None):
         pool_main,
         key=lambda s: (rating_priority.get(s["_rating"], 0), s["_score"]),
         reverse=True
-    )[:5]
+    )[:3]
 
     # 全市场最高板（用于"情绪联动"兜底提示）
     max_lbc_all = max((s.get("lbc", 1) for s in pool_main), default=1)
@@ -523,7 +629,7 @@ def pick_first_board_top5(zt_pool, sector_heat):
     scored.sort(key=lambda x: -x[0])
 
     top5 = []
-    for sc, s, reasons, meta in scored[:5]:
+    for sc, s, reasons, meta in scored[:1]:
         # 评级
         if sc >= 10: grade = "A"; grade_color = "#16a34a"
         elif sc >= 6: grade = "B"; grade_color = "#f59e0b"
@@ -567,6 +673,29 @@ def generate_html(date, zt_pool, zb_pool, etf_pool, picks=None):
     top5_stocks, top5_etfs = pick_top5(zt_pool, etf_pool, sector_heat, concept_groups)
     first_board_top5 = pick_first_board_top5(zt_pool, sector_heat)
     up5_pool = fetch_up5_pool()
+
+    # 宽基指数 ETF
+    broad_etf_list = fetch_broad_etf()
+    broad_etf_html = '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:0.6rem">'
+    for e in broad_etf_list:
+        color = "#e63946" if e["chg"] > 0 else ("#16a34a" if e["chg"] < 0 else "#666")
+        broad_etf_html += f"""<div style="background:#f9fafb;border-radius:8px;padding:0.7rem 0.9rem">
+          <div style="font-size:0.78rem;color:#666;margin-bottom:0.2rem">{e['name']}</div>
+          <div style="font-size:1rem;font-weight:700;color:{color}">{e['chg']:+.2f}%</div>
+          <div style="font-size:0.72rem;color:#9ca3af">¥{e['price']:.3f}</div>
+        </div>"""
+    broad_etf_html += "</div>"
+
+    # 大盘指数（放在顶部）
+    broad_index_list = fetch_broad_index()
+    broad_index_html = '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:0.8rem;margin-bottom:1.5rem">'
+    for e in broad_index_list:
+        color = "#e63946" if e["chg"] > 0 else ("#16a34a" if e["chg"] < 0 else "#666")
+        broad_index_html += f"""<div style="background:linear-gradient(135deg,#fff5f5,#fff);border:1px solid #fee2e2;border-radius:10px;padding:0.8rem 1.1rem">
+          <div style="font-size:0.9rem;color:#666;margin-bottom:0.2rem">{e['name']}</div>
+          <div style="font-size:1.2rem;font-weight:700;color:{color}">{e['price']:.2f} <span style="font-size:1rem">{e['chg']:+.2f}%</span></div>
+        </div>"""
+    broad_index_html += "</div>"
 
     max_lbc = max((s.get("lbc", 1) for s in zt_pool if not is_chinext(s["c"])), default=1)
     cy_count = sum(1 for s in zt_pool if is_chinext(s["c"]))
@@ -632,13 +761,12 @@ def generate_html(date, zt_pool, zb_pool, etf_pool, picks=None):
     else:
         up5_cards = '<p class="muted">当日无连续 5 日上涨的非涨停股</p>'
 
-    # 梯队 HTML（一进二回封单独成块）
-    tiers_html = ""
-    for key, t in tiers.items():
-        if not t["items"]: continue
-        anchor = f'tier-{key}'
-        tiers_html += f"""<section class="tier-section" id="{anchor}">
-          <h3>{t['title']} <span class="count">{len(t['items'])}只</span></h3>
+    # 梯队 HTML（只保留三进四）
+    t34_html = ""
+    if tiers.get("t34", {}).get("items"):
+        t = tiers["t34"]
+        t34_html = f"""<section class="tier-section" id="tier-t34">
+          <h3>🚀 三进四梯队 <span class="count">{len(t['items'])}只</span></h3>
           <p class="tier-desc">{t['desc']}</p>
           {render_stock_table(t['items'])}
         </section>"""
@@ -746,31 +874,31 @@ def generate_html(date, zt_pool, zb_pool, etf_pool, picks=None):
 html {{ scroll-behavior: smooth; scroll-padding-top: 80px; }}
 body {{ font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
        background: var(--bg); color: var(--ink); line-height: 1.6; padding: 0; }}
-.container {{ max-width: 1200px; margin: 0 auto; padding: 1.5rem; }}
+.container {{ max-width: 1280px; margin: 0 auto; padding: 2rem; }}
 
 /* 顶部导航 */
 .nav {{
   position: sticky; top: 0; z-index: 100;
   background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--rule);
-  padding: 0.8rem 1.5rem;
+  padding: 1rem 2rem;
 }}
-.nav-inner {{ max-width: 1200px; margin: 0 auto; display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }}
-.nav-brand {{ font-weight: 800; font-size: 1.05rem; color: var(--accent); margin-right: 1.5rem; }}
+.nav-inner {{ max-width: 1280px; margin: 0 auto; display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }}
+.nav-brand {{ font-weight: 800; font-size: 1.3rem; color: var(--accent); margin-right: 2rem; }}
 .nav a {{
-  font-size: 0.88rem; color: var(--ink); text-decoration: none;
-  padding: 0.4rem 0.9rem; border-radius: 20px; transition: all 0.2s;
+  font-size: 1.05rem; color: var(--ink); text-decoration: none;
+  padding: 0.5rem 1.1rem; border-radius: 20px; transition: all 0.2s;
 }}
 .nav a:hover {{ background: var(--accent-light); color: var(--accent); }}
 .nav a.active {{ background: var(--accent); color: #fff; font-weight: 600; }}
 .nav a.active .num {{ background: #fff; color: var(--accent); }}
-.nav a .num {{ background: var(--accent); color: #fff; font-size: 0.7rem; padding: 1px 6px; border-radius: 8px; margin-left: 0.3rem; }}
+.nav a .num {{ background: var(--accent); color: #fff; font-size: 0.85rem; padding: 2px 8px; border-radius: 8px; margin-left: 0.4rem; }}
 
 /* 头部 */
-header {{ padding: 2rem 0 1.5rem; }}
-header h1 {{ font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; }}
+header {{ padding: 2.5rem 0 2rem; }}
+header h1 {{ font-size: 2.6rem; font-weight: 800; letter-spacing: -0.02em; }}
 header h1 .accent {{ color: var(--accent); }}
-header .sub {{ color: var(--muted); margin-top: 0.5rem; font-size: 0.95rem; }}
+header .sub {{ color: var(--muted); margin-top: 0.6rem; font-size: 1.15rem; }}
 
 /* 统计卡片 */
 .stats {{
@@ -816,46 +944,46 @@ header .sub {{ color: var(--muted); margin-top: 0.5rem; font-size: 0.95rem; }}
 
 /* 区块 */
 section.block {{
-  background: var(--bg2); border: 1px solid var(--rule); border-radius: 14px;
-  padding: 1.8rem; margin-bottom: 1.5rem;
+  background: var(--bg2); border: 1px solid var(--rule); border-radius: 16px;
+  padding: 2.2rem; margin-bottom: 2rem;
 }}
 section.block > h2 {{
-  font-size: 1.2rem; font-weight: 700; margin-bottom: 1.2rem;
-  display: flex; align-items: center; gap: 0.6rem;
+  font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem;
+  display: flex; align-items: center; gap: 0.7rem;
 }}
 section.block > h2::before {{
-  content: ''; width: 4px; height: 1.2rem; background: var(--accent); border-radius: 2px;
+  content: ''; width: 5px; height: 1.5rem; background: var(--accent); border-radius: 2px;
 }}
 section.block > h2 .tag {{
-  font-size: 0.72rem; background: var(--accent-light); color: var(--accent);
-  padding: 2px 10px; border-radius: 10px; font-weight: 600;
+  font-size: 0.9rem; background: var(--accent-light); color: var(--accent);
+  padding: 3px 12px; border-radius: 12px; font-weight: 600;
 }}
 
 /* 梯队 */
-.tier-section {{ margin-bottom: 2rem; }}
+.tier-section {{ margin-bottom: 2.5rem; }}
 .tier-section:last-child {{ margin-bottom: 0; }}
 .tier-section h3 {{
-  font-size: 1.05rem; font-weight: 700; margin-bottom: 0.3rem;
-  display: flex; align-items: center; gap: 0.5rem;
+  font-size: 1.3rem; font-weight: 700; margin-bottom: 0.4rem;
+  display: flex; align-items: center; gap: 0.6rem;
 }}
 .tier-section h3 .count {{
-  font-size: 0.75rem; background: var(--bg); color: var(--muted);
-  padding: 2px 8px; border-radius: 10px; font-weight: 500;
+  font-size: 0.9rem; background: var(--bg); color: var(--muted);
+  padding: 3px 10px; border-radius: 12px; font-weight: 500;
 }}
 .tier-section.highlight h3 {{ color: var(--gold); }}
 .tier-section.highlight h3 .count {{ background: #fef3c7; color: var(--gold); }}
-.tier-desc {{ font-size: 0.85rem; color: var(--muted); margin-bottom: 0.8rem; }}
+.tier-desc {{ font-size: 1.05rem; color: var(--muted); margin-bottom: 1rem; }}
 
 /* 表格 */
 .table-wrap {{ overflow-x: auto; overflow-y: auto; max-height: 600px; border-radius: 8px; border: 1px solid var(--rule); }}
-table {{ width: 100%; border-collapse: collapse; font-size: 0.88rem; }}
+table {{ width: 100%; border-collapse: collapse; font-size: 1.05rem; }}
 thead {{ background: var(--bg); position: sticky; top: 0; }}
-th, td {{ padding: 0.7rem 0.9rem; text-align: left; border-bottom: 1px solid var(--rule); }}
-th {{ font-weight: 600; color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; }}
+th, td {{ padding: 0.9rem 1.1rem; text-align: left; border-bottom: 1px solid var(--rule); }}
+th {{ font-weight: 600; color: var(--muted); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; }}
 tbody tr:hover {{ background: #fafbfc; }}
 .num {{ text-align: right; font-variant-numeric: tabular-nums; }}
 .up {{ color: var(--accent); font-weight: 600; }}
-.muted {{ color: var(--muted); font-size: 0.8rem; }}
+.muted {{ color: var(--muted); font-size: 0.95rem; }}
 
 /* 徽标 */
 .badge {{
@@ -867,42 +995,42 @@ tbody tr:hover {{ background: #fafbfc; }}
 .badge-lbc {{ background: var(--accent); color: #fff; }}
 
 /* Top5 子标题 */
-.sub-title {{ font-size: 1rem; font-weight: 700; color: var(--ink); margin-bottom: 1rem; }}
+.sub-title {{ font-size: 1.25rem; font-weight: 700; color: var(--ink); margin-bottom: 1.2rem; }}
 
 /* 股票卡片列表 */
-.stock-list {{ display: flex; flex-direction: column; gap: 0.6rem; }}
+.stock-list {{ display: flex; flex-direction: column; gap: 0.8rem; }}
 .stock-card {{
-  border: 1px solid var(--rule); border-radius: 8px; padding: 0.7rem 1rem;
+  border: 1px solid var(--rule); border-radius: 10px; padding: 1rem 1.3rem;
   background: #fafbfc; transition: all 0.15s;
 }}
 .stock-card:hover {{ border-color: var(--accent); background: #fff; }}
 .stock-card-head {{
-  display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+  display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
 }}
 .rank-badge {{
-  width: 1.6rem; height: 1.6rem; border-radius: 50%;
+  width: 2rem; height: 2rem; border-radius: 50%;
   background: var(--gold); color: #fff; font-weight: 800;
-  display: flex; align-items: center; justify-content: center; font-size: 0.85rem;
+  display: flex; align-items: center; justify-content: center; font-size: 1.05rem;
   flex-shrink: 0;
 }}
-.stock-meta {{ flex: 1; min-width: 120px; }}
-.stock-name {{ font-size: 0.95rem; font-weight: 700; color: var(--ink); }}
-.stock-code {{ font-size: 0.72rem; color: var(--muted); margin-top: 0.1rem; }}
-.stock-tags {{ display: flex; gap: 0.5rem; flex-wrap: wrap; }}
+.stock-meta {{ flex: 1; min-width: 140px; }}
+.stock-name {{ font-size: 1.2rem; font-weight: 700; color: var(--ink); }}
+.stock-code {{ font-size: 0.9rem; color: var(--muted); margin-top: 0.15rem; }}
+.stock-tags {{ display: flex; gap: 0.6rem; flex-wrap: wrap; }}
 .stock-tags span {{
-  font-size: 0.78rem; padding: 3px 10px; border-radius: 12px; font-weight: 600;
+  font-size: 0.95rem; padding: 4px 12px; border-radius: 14px; font-weight: 600;
 }}
 .tag-lbc {{ background: var(--accent); color: #fff; }}
 .tag-fund {{ background: #e0f2fe; color: #0369a1; }}
 .tag-ratio {{ background: #fef3c7; color: #b45309; }}
 .stock-reasons {{
-  list-style: none; padding: 0; margin-top: 0.5rem;
+  list-style: none; padding: 0; margin-top: 0.7rem;
   display: grid; grid-template-columns: repeat(3, 1fr);
-  gap: 0.2rem 1rem;
+  gap: 0.3rem 1.2rem;
 }}
 .stock-reasons li {{
-  font-size: 0.85rem; color: #333; line-height: 1.5;
-  padding-left: 1rem; position: relative;
+  font-size: 1.05rem; color: #333; line-height: 1.6;
+  padding-left: 1.1rem; position: relative;
 }}
 .stock-reasons li::before {{
   content: '▸'; position: absolute; left: 0; color: var(--accent); font-weight: bold;
@@ -962,12 +1090,7 @@ footer {{
   <div class="nav-inner">
     <div class="nav-brand">📈 涨停复盘</div>
     <a href="#top5">⭐ TOP5</a>
-    <a href="#concept">🔥 概念板块</a>
     <a href="#tier-t34">🚀 三进四<span class="num">{t34_count}</span></a>
-    <a href="#tier-multi">🏆 高位板<span class="num">{multi_count}</span></a>
-    <a href="#tier-second">二连板<span class="num">{second_count}</span></a>
-    <a href="#tier-rebreak">⚡ 炸板回封<span class="num">{rebreak_count}</span></a>
-    <a href="#tier-first">干净首板<span class="num">{first_count}</span></a>
     <a href="#up5">📈 连涨精选</a>
   </div>
 </nav>
@@ -975,18 +1098,12 @@ footer {{
 <div class="container">
   <header>
     <h1>每日涨停复盘 · <span class="accent">{date_fmt}</span></h1>
-    <p class="sub">周{weekday_cn} · 数据源：东方财富涨停池 + 新浪 ETF · 仅保留主板（60/00），已剔除创业板/科创板/北交所</p>
   </header>
 
-  <div class="stats">
-    <div class="stat-card c-red"><div class="num">{zt_count_main}</div><div class="label">涨停总数（主板）</div></div>
-    <div class="stat-card c-orange"><div class="num">{len(zb_pool)}</div><div class="label">炸板总数</div></div>
-    <div class="stat-card c-gold"><div class="num">{max_lbc}板</div><div class="label">市场最高板</div></div>
-    <div class="stat-card c-gray"><div class="num">0</div><div class="label">跌停数</div></div>
-  </div>
+  {broad_index_html}
 
   <section class="block" id="top5">
-    <h2>⭐ 精选关注 TOP5 <span class="tag">已剔除创业板</span></h2>
+    <h2>⭐ 精选关注 TOP3 <span class="tag">已剔除创业板</span></h2>
     <div class="sector-bar">
       <span class="label">🔥 今日热点板块 TOP5：</span>
       {hot_sectors_html}
@@ -998,29 +1115,15 @@ footer {{
     </div>
 
     <div class="first-board-recommend">
-      <h4>🎯 首板晋级 TOP5（预测明日进二板概率评级）</h4>
+      <h4>🎯 首板晋级 TOP1（预测明日进二板概率评级）</h4>
       <p class="muted" style="margin-bottom:1rem;">基于封板时间、封单强度、板块联动、流通市值、换手健康度综合评分，已剔除创业板</p>
       <div class="stock-list">{first_board_cards}</div>
     </div>
-
-    <h3 class="sub-title" style="margin-top:2rem;">💰 ETF 关注（按成交额筛流动性）</h3>
-    <div class="etf-list">
-      {top5_etf_cards}
-    </div>
   </section>
+
+  {t34_html}
 
   {render_tracking_section(picks or {}, date)}
-
-  <section class="block" id="concept">
-    <h2>🔥 热门概念板块（集群涨停） <span class="tag">华为/信创/算力等</span></h2>
-    <p class="muted" style="margin-bottom:1rem;">按概念归类涨停股，只保留有2只以上涨停的概念（有集群效应的主线）</p>
-    {concept_html}
-  </section>
-
-  <section class="block">
-    <h2>🏗️ 涨停梯队分类</h2>
-    {tiers_html}
-  </section>
 
   <section class="block" id="up5">
     <h2>📈 近 5 日连涨精选 <span class="tag">非涨停 · 可关注</span></h2>
@@ -1094,14 +1197,14 @@ def fetch_kline(code, datalen=10):
 
 def update_picks_with_next_day(picks, current_date):
     """
-    对历史推荐（不含今天），回填「推荐日后第1、2、3天」的表现。
+    对历史推荐（不含今天），回填「推荐日后第1~5天」的表现。
     picks 结构：
       {
         "20261207": [
           {"code":"600xxx","name":"xxx","rec_close":14.37,
            "d1":{"date":"20261208","close":15.81,"chg":10.02,"is_zt":true},
-           "d2":{"date":"20261209","close":15.23,"chg":5.98,"is_zt":false},
-           "d3":{"date":"20261210","close":13.72,"chg":-4.52,"is_zt":false}},
+           ...
+           "d5":{"date":"20261212","close":...,"chg":...,"is_zt":false}},
           ...
         ],
         ...
@@ -1111,53 +1214,65 @@ def update_picks_with_next_day(picks, current_date):
         if date >= current_date:
             continue
         for s in stocks:
-            klines = fetch_kline(s["code"], datalen=15)
+            klines = fetch_kline(s["code"], datalen=20)
             rec_day_fmt = f"{date[:4]}-{date[4:6]}-{date[6:]}"
-            # 找到推荐日在K线里的位置，取之后 1/2/3 天
             post_klines = []
             found_rec = False
             for k in klines:
                 if found_rec:
                     post_klines.append(k)
-                    if len(post_klines) >= 3:
+                    if len(post_klines) >= 5:
                         break
                 if k["day"] == rec_day_fmt:
                     found_rec = True
 
             try:
                 rec_close = float(s["rec_close"])
+                prev_close = rec_close  # 第一天相对推荐日，之后相对前一天
                 for i, k in enumerate(post_klines, 1):
                     key = f"d{i}"
-                    # 已回填过且日期没变就跳过（幂等）
                     if s.get(key) and s[key].get("date") == k["day"].replace("-", ""):
+                        # 已回填的也要更新 prev_close
+                        prev_close = float(s[key]["close"])
                         continue
                     close = float(k["close"])
-                    chg = (close - rec_close) / rec_close * 100
+                    chg = (close - prev_close) / prev_close * 100       # 当天盈亏
+                    cum_chg = (close - rec_close) / rec_close * 100      # 相对推荐价累计
                     s[key] = {
                         "date": k["day"].replace("-", ""),
                         "close": round(close, 2),
                         "chg": round(chg, 2),
+                        "cum_chg": round(cum_chg, 2),
                         "is_zt": chg >= 9.5,
                         "is_red": chg > 0,
                     }
+                    prev_close = close
             except Exception:
                 pass
     return picks
 
 def save_today_picks(picks, date, top5_stocks):
-    """只保存「👀 优先观察」评级的核心股（按 code 去重）。picks 只保留最近 5 天。"""
+    """只保存「👀 优先观察」评级的核心股。去除已推荐过的重复股票。picks 只保留最近 5 天。"""
+    # 收集历史已推荐过的 code（不含今天）
+    recommended_codes = set()
+    for d, stocks in picks.items():
+        if d >= date:
+            continue
+        for s in stocks:
+            recommended_codes.add(s["code"])
+
     core = [s for s in top5_stocks if "优先观察" in s.get("buy_rating", "")]
-    seen = set()
     picks[date] = []
     for s in core:
-        if s["code"] in seen:
+        # 去重：这只票之前推荐过，就不再记录
+        if s["code"] in recommended_codes:
             continue
-        seen.add(s["code"])
+        recommended_codes.add(s["code"])  # 同一天内也去重
         picks[date].append({
             "code": s["code"],
             "name": s["name"],
             "rec_close": s.get("p", 0) / 1000 if s.get("p") else None,
-            "d1": None, "d2": None, "d3": None,
+            "d1": None, "d2": None, "d3": None, "d4": None, "d5": None,
         })
 
     # 只保留最近 5 天
@@ -1167,13 +1282,11 @@ def save_today_picks(picks, date, top5_stocks):
     return picks
 
 def render_tracking_section(picks, current_date):
-    """渲染「核心股追踪」板块：只显示优先观察股，连续 3 天表现"""
+    """渲染「核心股追踪」板块：只显示优先观察股，连续 5 天表现"""
     dates = sorted([d for d in picks.keys() if d <= current_date], reverse=True)[:5]
 
     rows_html = ""
-    total_d1_red = total_d1_zt = total_d1_eval = 0
-    total_d2_red = total_d2_zt = total_d2_eval = 0
-    total_d3_red = total_d3_zt = total_d3_eval = 0
+    stats = {i: {"red": 0, "zt": 0, "eval": 0} for i in range(1, 6)}
 
     def cell(d):
         if d is None:
@@ -1189,62 +1302,66 @@ def render_tracking_section(picks, current_date):
     for d in reversed(dates):
         stocks = picks[d]
         for s in stocks:
-            d1 = s.get("d1")
-            d2 = s.get("d2")
-            d3 = s.get("d3")
+            # 找最近一天有数据的收盘价（D1-D5 中最后一个非空的）
+            latest_cum = None
+            for i in range(1, 6):
+                di = s.get(f"d{i}")
+                if di:
+                    stats[i]["eval"] += 1
+                    if di.get("is_zt"): stats[i]["zt"] += 1
+                    if di.get("is_red"): stats[i]["red"] += 1
+                    latest_cum = di.get("cum_chg", di.get("chg"))
 
-            if d1:
-                total_d1_eval += 1
-                if d1.get("is_zt"): total_d1_zt += 1
-                if d1.get("is_red"): total_d1_red += 1
-            if d2:
-                total_d2_eval += 1
-                if d2.get("is_zt"): total_d2_zt += 1
-                if d2.get("is_red"): total_d2_red += 1
-            if d3:
-                total_d3_eval += 1
-                if d3.get("is_zt"): total_d3_zt += 1
-                if d3.get("is_red"): total_d3_red += 1
+            # 行尾列：5天累计涨幅（相对推荐价）
+            if latest_cum is None:
+                total_summary = '<span style="color:#9ca3af">—</span>'
+            else:
+                color = "#e63946" if latest_cum > 0 else "#16a34a"
+                total_summary = f'<span style="color:{color};font-weight:700">{latest_cum:+.2f}%</span>'
 
             rows_html += f"""<tr>
-              <td style="font-size:0.85rem">{d[:4]}-{d[4:6]}-{d[6:]}</td>
-              <td style="font-size:0.85rem;font-weight:600">{s['name']}</td>
-              <td style="font-size:0.8rem;color:#666">{s['code']}</td>
-              <td style="font-size:0.85rem">{s.get('rec_close', '-')}</td>
-              <td style="font-size:0.85rem">{cell(d1)}</td>
-              <td style="font-size:0.85rem">{cell(d2)}</td>
-              <td style="font-size:0.85rem">{cell(d3)}</td>
+              <td style="font-size:1.05rem">{d[:4]}-{d[4:6]}-{d[6:]}</td>
+              <td style="font-size:1.05rem;font-weight:600">{s['name']}</td>
+              <td style="font-size:1.05rem">{cell(s.get('d1'))}</td>
+              <td style="font-size:1.05rem">{cell(s.get('d2'))}</td>
+              <td style="font-size:1.05rem">{cell(s.get('d3'))}</td>
+              <td style="font-size:1.05rem">{cell(s.get('d4'))}</td>
+              <td style="font-size:1.05rem">{cell(s.get('d5'))}</td>
+              <td style="font-size:1.05rem;font-weight:600">{total_summary}</td>
             </tr>"""
 
-    # 统计区
+    # 统计区：每天的收红率
     def rate(red, eval_):
         return f"{red/eval_*100:.0f}%" if eval_ > 0 else "—"
 
-    stats_html = f"""<div style="display:flex;gap:1.5rem;margin:0.8rem 0;font-size:0.85rem;flex-wrap:wrap">
-      <div>D1 收红：<b style="color:#e63946">{rate(total_d1_red, total_d1_eval)}</b>（{total_d1_red}/{total_d1_eval}）</div>
-      <div>D1 涨停：<b style="color:#e63946">{rate(total_d1_zt, total_d1_eval)}</b>（{total_d1_zt}/{total_d1_eval}）</div>
-      <div>D2 收红：<b style="color:#e63946">{rate(total_d2_red, total_d2_eval)}</b>（{total_d2_red}/{total_d2_eval}）</div>
-      <div>D3 收红：<b style="color:#e63946">{rate(total_d3_red, total_d3_eval)}</b>（{total_d3_red}/{total_d3_eval}）</div>
+    stats_items = "".join(
+        f'<div>D{i} 收红：<b style="color:#e63946">{rate(stats[i]["red"], stats[i]["eval"])}</b>'
+        f'（{stats[i]["red"]}/{stats[i]["eval"]}）</div>'
+        for i in range(1, 6)
+    )
+    stats_html = f"""<div style="display:flex;gap:1.5rem;margin:1rem 0;font-size:1.05rem;flex-wrap:wrap">
+      {stats_items}
     </div>"""
 
     return f"""
   <section class="block" id="tracking">
-    <div class="block-title" style="display:flex;align-items:center;gap:0.5rem">
-      <span>🎯 核心股追踪</span>
-      <span style="font-size:0.75rem;color:#9ca3af;font-weight:400">仅「优先观察」评级 · 连续3天表现 · 最近5天</span>
+    <div class="block-title" style="display:flex;align-items:center;gap:0.6rem">
+      <span style="font-size:1.3rem">🎯 核心股追踪</span>
+      <span style="font-size:0.95rem;color:#9ca3af;font-weight:400">仅「优先观察」· 已去重 · 连续5天表现</span>
     </div>
     {stats_html}
     <div style="overflow-x:auto">
-      <table style="width:100%;border-collapse:collapse;font-size:0.85rem">
+      <table style="width:100%;border-collapse:collapse;font-size:1.05rem">
         <thead>
           <tr style="border-bottom:2px solid #e5e7eb">
-            <th style="text-align:left;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">推荐日</th>
-            <th style="text-align:left;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">股票</th>
-            <th style="text-align:left;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">代码</th>
-            <th style="text-align:left;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">推荐价</th>
-            <th style="text-align:left;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">次日 D1</th>
-            <th style="text-align:left;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">第2天 D2</th>
-            <th style="text-align:left;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">第3天 D3</th>
+            <th style="text-align:left;padding:0.5rem 0.7rem;font-size:0.95rem;color:#666">推荐日</th>
+            <th style="text-align:left;padding:0.5rem 0.7rem;font-size:0.95rem;color:#666">股票</th>
+            <th style="text-align:left;padding:0.5rem 0.7rem;font-size:0.95rem;color:#666">D1</th>
+            <th style="text-align:left;padding:0.5rem 0.7rem;font-size:0.95rem;color:#666">D2</th>
+            <th style="text-align:left;padding:0.5rem 0.7rem;font-size:0.95rem;color:#666">D3</th>
+            <th style="text-align:left;padding:0.5rem 0.7rem;font-size:0.95rem;color:#666">D4</th>
+            <th style="text-align:left;padding:0.5rem 0.7rem;font-size:0.95rem;color:#666">D5</th>
+            <th style="text-align:left;padding:0.5rem 0.7rem;font-size:0.95rem;color:#666">累计</th>
           </tr>
         </thead>
         <tbody>{rows_html}</tbody>

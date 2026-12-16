@@ -315,7 +315,21 @@ def fetch_up5_pool():
             sc += 2
         return sc
 
-    results.sort(key=lambda x: -score(x))
+    # 评级逻辑（连涨池专属）
+    def rating(x):
+        if x["up_days"] >= 5 and x["cum_chg"] >= 20 and 50 < x["ltsz"] < 200:
+            return "👀 优先观察", 4
+        if x["up_days"] >= 4 and x["cum_chg"] >= 15:
+            return "🟡 次选关注", 3
+        if x["up_days"] >= 3:
+            return "🟠 小仓博弈", 2
+        return "⚪ 观望", 1
+
+    for r in results:
+        r["rating"], r["rating_priority"] = rating(r)
+
+    # 先按评级优先级，再按分数
+    results.sort(key=lambda x: (-x["rating_priority"], -score(x)))
     return results[:5]
 
 # ============ 分类逻辑 ============
@@ -754,6 +768,7 @@ def generate_html(date, zt_pool, zb_pool, etf_pool, picks=None):
                   <span class="tag-lbc" style="background:#0ea5e9">{s['up_days']}连阳</span>
                   <span class="tag-fund">5日+{s['cum_chg']:.1f}%</span>
                   <span class="tag-ratio">今日+{s['today_chg']:.2f}%</span>
+                  <span class="tag-lbc">{s.get('rating', '⚪ 观望')}</span>
                 </div>
               </div>
               <ul class="stock-reasons">{reasons_html}</ul>
@@ -1292,12 +1307,15 @@ def render_tracking_section(picks, current_date):
         if d is None:
             return '<span style="color:#9ca3af">—</span>'
         chg = d["chg"]
+        # 从 d 的 date 字段取出 MM-DD
+        d_date = d.get("date", "")
+        short = f"{d_date[4:6]}-{d_date[6:]}" if len(d_date) == 8 else ""
         if d.get("is_zt"):
-            return f'<span style="color:#e63946;font-weight:700">🔴{chg:+.2f}%</span>'
+            return f'<span style="color:#e63946;font-weight:700">{short} 🔴{chg:+.2f}%</span>'
         elif d.get("is_red"):
-            return f'<span style="color:#e63946">🔴{chg:+.2f}%</span>'
+            return f'<span style="color:#e63946">{short} 🔴{chg:+.2f}%</span>'
         else:
-            return f'<span style="color:#16a34a">🟢{chg:+.2f}%</span>'
+            return f'<span style="color:#16a34a">{short} 🟢{chg:+.2f}%</span>'
 
     for d in reversed(dates):
         stocks = picks[d]
@@ -1319,15 +1337,34 @@ def render_tracking_section(picks, current_date):
                 color = "#e63946" if latest_cum > 0 else "#16a34a"
                 total_summary = f'<span style="color:{color};font-weight:700">{latest_cum:+.2f}%</span>'
 
+            # 新增列：D1收盘价买入后的持仓收益（D2~D5 最新收盘价 / D1收盘价 - 1）
+            d1 = s.get("d1")
+            if d1 and d1.get("close"):
+                buy = d1["close"]
+                sell = None
+                for i in range(2, 6):
+                    di = s.get(f"d{i}")
+                    if di and di.get("close"):
+                        sell = di["close"]
+                if sell is None:
+                    d1_summary = '<span style="color:#9ca3af">—</span>'
+                else:
+                    ret = (sell - buy) / buy * 100
+                    c = "#e63946" if ret > 0 else ("#16a34a" if ret < 0 else "#666")
+                    d1_summary = f'<span style="color:{c};font-weight:700">{ret:+.2f}%</span>'
+            else:
+                d1_summary = '<span style="color:#9ca3af">—</span>'
+
             rows_html += f"""<tr>
-              <td style="font-size:0.85rem">{d[:4]}-{d[4:6]}-{d[6:]}</td>
-              <td style="font-size:0.85rem;font-weight:600">{s['name']}</td>
-              <td style="font-size:0.85rem">{cell(s.get('d1'))}</td>
-              <td style="font-size:0.85rem">{cell(s.get('d2'))}</td>
-              <td style="font-size:0.85rem">{cell(s.get('d3'))}</td>
-              <td style="font-size:0.85rem">{cell(s.get('d4'))}</td>
-              <td style="font-size:0.85rem">{cell(s.get('d5'))}</td>
-              <td style="font-size:0.85rem;font-weight:600">{total_summary}</td>
+              <td style="font-size:0.85rem;text-align:center">{d[:4]}-{d[4:6]}-{d[6:]}</td>
+              <td style="font-size:0.85rem;font-weight:600;text-align:center">{s['name']}</td>
+              <td style="font-size:0.85rem;text-align:center">{cell(s.get('d1'))}</td>
+              <td style="font-size:0.85rem;text-align:center">{cell(s.get('d2'))}</td>
+              <td style="font-size:0.85rem;text-align:center">{cell(s.get('d3'))}</td>
+              <td style="font-size:0.85rem;text-align:center">{cell(s.get('d4'))}</td>
+              <td style="font-size:0.85rem;text-align:center">{cell(s.get('d5'))}</td>
+              <td style="font-size:0.85rem;font-weight:600;text-align:center">{total_summary}</td>
+              <td style="font-size:0.85rem;text-align:center;background:#fffbeb">{d1_summary}</td>
             </tr>"""
 
     # 统计区：每天的收红率
@@ -1343,6 +1380,45 @@ def render_tracking_section(picks, current_date):
       {stats_items}
     </div>"""
 
+    # 总体胜率：基于「次日收盘价买入」口径
+    # 买入价 = D1 收盘价；收益 = 最新可用日（D2~D5）相对 D1 收盘价的累计涨幅
+    all_cum = []
+    all_stocks = 0
+    win_zt = 0  # 持仓期间涨停次数
+    for d in reversed(dates):
+        for s in picks[d]:
+            all_stocks += 1
+            d1 = s.get("d1")
+            if not d1:
+                continue  # D1 还没数据（今天刚推荐）
+            buy_close = d1.get("close")
+            if not buy_close:
+                continue
+            # 找 D2~D5 中最新一个有数据的
+            latest = None
+            for i in range(2, 6):
+                di = s.get(f"d{i}")
+                if di and di.get("close"):
+                    latest = di
+                    if di.get("is_zt"):
+                        win_zt += 1
+            if latest is None:
+                continue  # 只有 D1 一天，还没持仓收益数据
+            cum = (latest["close"] - buy_close) / buy_close * 100
+            all_cum.append(cum)
+
+    win_count = sum(1 for c in all_cum if c > 0)
+    win_rate = win_count / len(all_cum) * 100 if all_cum else 0
+    avg_chg = sum(all_cum) / len(all_cum) if all_cum else 0
+    win_color = "#e63946" if win_rate >= 50 else "#16a34a"
+    overall_html = f"""<div style="margin-top:1rem;padding:0.8rem 1rem;background:linear-gradient(135deg,#fef3c7,#fff);border-radius:8px;font-size:0.85rem;display:flex;gap:1.5rem;flex-wrap:wrap">
+      <div>📊 总体胜率：<b style="color:{win_color}">{win_rate:.0f}%</b>（{win_count}/{len(all_cum)}）</div>
+      <div>📈 平均收益：<b style="color:{'#e63946' if avg_chg > 0 else '#16a34a'}">{avg_chg:+.2f}%</b></div>
+      <div>🎯 推荐总数：<b>{all_stocks}</b> 只（含待验证）</div>
+      <div>🚀 持仓涨停：<b>{win_zt}</b> 次</div>
+      <div style="color:#9ca3af;font-size:0.78rem">口径：D1 收盘价买入，统计 D2 起的持仓收益</div>
+    </div>"""
+
     return f"""
   <section class="block" id="tracking">
     <div class="block-title" style="display:flex;align-items:center;gap:0.5rem">
@@ -1354,19 +1430,21 @@ def render_tracking_section(picks, current_date):
       <table style="width:100%;border-collapse:collapse;font-size:0.85rem">
         <thead>
           <tr style="border-bottom:2px solid #e5e7eb">
-            <th style="text-align:left;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">推荐日</th>
-            <th style="text-align:left;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">股票</th>
-            <th style="text-align:left;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">D1</th>
-            <th style="text-align:left;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">D2</th>
-            <th style="text-align:left;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">D3</th>
-            <th style="text-align:left;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">D4</th>
-            <th style="text-align:left;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">D5</th>
-            <th style="text-align:left;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">累计</th>
+            <th style="text-align:center;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">推荐日</th>
+            <th style="text-align:center;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">股票</th>
+            <th style="text-align:center;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">D1</th>
+            <th style="text-align:center;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">D2</th>
+            <th style="text-align:center;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">D3</th>
+            <th style="text-align:center;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">D4</th>
+            <th style="text-align:center;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">D5</th>
+            <th style="text-align:center;padding:0.4rem 0.6rem;font-size:0.8rem;color:#666">累计</th>
+            <th style="text-align:center;padding:0.4rem 0.6rem;font-size:0.8rem;color:#b45309;background:#fffbeb">次日买入收益</th>
           </tr>
         </thead>
         <tbody>{rows_html}</tbody>
       </table>
     </div>
+    {overall_html}
   </section>"""
 
 # ============ 主流程 ============

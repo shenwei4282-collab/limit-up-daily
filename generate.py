@@ -442,6 +442,7 @@ def pick_top5(zt_pool, etf_pool, sector_heat, concept_groups=None):
     pool_main = [s for s in zt_pool if not is_chinext(s["c"])]
 
     # 买入评级优先级（数值越大越靠前）
+    # 龙头战法：首板拼速度 / 二板拼强度 / 三板拼人气
     rating_priority = {
         "👀 优先观察": 4,
         "🟡 次选关注": 3,
@@ -455,14 +456,37 @@ def pick_top5(zt_pool, etf_pool, sector_heat, concept_groups=None):
         heat = sector_heat.get(hy, 1)
         ratio = (s.get("fund", 0) / s.get("ltsz", 1) * 100) if s.get("ltsz") else 0
         lbc = s.get("lbc", 1)
-        if lbc == 2 and heat >= 3 and ratio >= 1:
-            return "👀 优先观察"
-        elif lbc == 2 and heat >= 2:
-            return "🟡 次选关注"
-        elif lbc >= 3:
-            return "🟠 小仓博弈"
-        else:
-            return "⚪ 观望"
+        fbt = s.get("fbt", 150000)
+        zbc = s.get("zbc", 0)
+
+        # === 三板看辨识度（≥3板，人气龙头） ===
+        if lbc >= 3:
+            if heat >= 3 and zbc == 0:
+                return "👀 优先观察"   # 三板+板块效应+不炸板 = 总龙候选
+            elif heat >= 2:
+                return "🟡 次选关注"
+            else:
+                return "🟠 小仓博弈"
+
+        # === 二板看强度（2板，封单+封板质量） ===
+        if lbc == 2:
+            if ratio >= 2 and zbc == 0 and fbt <= 100000:
+                return "👀 优先观察"   # 二板+封单强+早盘封板+不炸 = 真龙
+            elif ratio >= 1 and zbc <= 1:
+                return "🟡 次选关注"
+            else:
+                return "🟠 小仓博弈"
+
+        # === 首板拼速度（1板，早盘+板块效应） ===
+        if lbc == 1:
+            if fbt <= 100000 and heat >= 3:
+                return "🟡 次选关注"   # 首板早盘+板块热点 = 龙头候选
+            elif fbt <= 110000:
+                return "🟠 小仓博弈"
+            else:
+                return "⚪ 观望"
+
+        return "⚪ 观望"
 
     for s in pool_main:
         s["_rating"] = calc_rating(s)
@@ -493,14 +517,21 @@ def pick_top5(zt_pool, etf_pool, sector_heat, concept_groups=None):
 
         # ----- 明日买入评级（直接用前面算好的 _rating）-----
         buy_rating = s["_rating"]
+        lbc_now = s.get("lbc", 1)
         if buy_rating == "👀 优先观察":
-            buy_reason = "主线板块+早盘封单强，关注板块3板龙头能否走出"
+            if lbc_now >= 3:
+                buy_reason = "三板辨识度龙头，板块效应强，总龙候选"
+            else:
+                buy_reason = "二板强度验证，封单坚决+早盘封板，真龙候选"
         elif buy_rating == "🟡 次选关注":
-            buy_reason = "2板+板块联动，支线弹性弱于主线"
+            if lbc_now == 1:
+                buy_reason = "首板速度快+板块热点，龙头候选"
+            else:
+                buy_reason = "梯队地位明确，关注板块梯队能否续板"
         elif buy_rating == "🟠 小仓博弈":
-            buy_reason = "独立行情，空间板博弈，断板风险高"
+            buy_reason = "独立行情，断板风险高，小仓试错"
         else:
-            buy_reason = "独立行情，缺板块加持，性价比低"
+            buy_reason = "尾盘封板，板块无加持，性价比低"
 
         # ----- 生成基于真实数据的推荐理由 -----
         reasons = []

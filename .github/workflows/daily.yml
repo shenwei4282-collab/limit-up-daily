@@ -1,11 +1,8 @@
 name: daily
 
 on:
-  # 每个交易日（周一到周五）北京时间 15:35 跑
-  # GitHub Actions 用 UTC，15:35 北京 = 07:35 UTC
   schedule:
-     - cron: '0 7 * * 1-5'
-  # 也支持手动触发（Actions 页 → Run workflow）
+    - cron: '0 7 * * 1-5'
   workflow_dispatch:
 
 permissions:
@@ -27,27 +24,31 @@ jobs:
       - name: Generate index.html
         run: python3 generate.py
 
-      - name: Commit & push index.html to gh-pages
+      - name: Deploy
         run: |
           set -e
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-          # 保存刚生成的 index.html
           cp index.html /tmp/index.html
+          cp picks.json /tmp/picks.json
 
-          # 切到 gh-pages 分支
+          # 1. 推 index.html 到 gh-pages
           git fetch origin gh-pages
           git checkout -f gh-pages
-
-          # 用刚生成的覆盖
           cp /tmp/index.html ./index.html
-
-          # 有变化才提交
-          if git diff --quiet index.html; then
-            echo "No changes, skip commit."
-          else
+          if ! git diff --quiet index.html; then
             git add index.html
             git commit -m "auto: $(date -u '+%Y-%m-%d') update"
             git push origin gh-pages
+          fi
+
+          # 2. 推 picks.json 回 main（回填次日表现）
+          git fetch origin main
+          git checkout -f main
+          cp /tmp/picks.json ./picks.json
+          if ! git diff --quiet picks.json; then
+            git add picks.json
+            git commit -m "auto: picks.json backfill $(date -u '+%Y-%m-%d')"
+            git push origin main
           fi

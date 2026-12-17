@@ -1,5 +1,4 @@
 {
-  "20261209": [],
   "20261210": [
     {
       "code": "000888",
@@ -37,7 +36,14 @@
         "is_zt": false,
         "is_red": false
       },
-      "d5": null
+      "d5": {
+        "date": "20261217",
+        "close": 13.6,
+        "chg": -5.09,
+        "cum_chg": 3.74,
+        "is_zt": false,
+        "is_red": false
+      }
     },
     {
       "code": "002017",
@@ -75,7 +81,14 @@
         "is_zt": false,
         "is_red": true
       },
-      "d5": null
+      "d5": {
+        "date": "20261217",
+        "close": 16.78,
+        "chg": 3.84,
+        "cum_chg": 6.2,
+        "is_zt": false,
+        "is_red": true
+      }
     }
   ],
   "20261211": [
@@ -107,7 +120,14 @@
         "is_zt": false,
         "is_red": false
       },
-      "d4": null,
+      "d4": {
+        "date": "20261217",
+        "close": 4.9,
+        "chg": -1.41,
+        "cum_chg": -4.3,
+        "is_zt": false,
+        "is_red": false
+      },
       "d5": null
     },
     {
@@ -138,7 +158,14 @@
         "is_zt": false,
         "is_red": false
       },
-      "d4": null,
+      "d4": {
+        "date": "20261217",
+        "close": 3.88,
+        "chg": 0.78,
+        "cum_chg": -4.67,
+        "is_zt": false,
+        "is_red": true
+      },
       "d5": null
     },
     {
@@ -169,7 +196,14 @@
         "is_zt": false,
         "is_red": true
       },
-      "d4": null,
+      "d4": {
+        "date": "20261217",
+        "close": 8.33,
+        "chg": -10.04,
+        "cum_chg": 2.46,
+        "is_zt": false,
+        "is_red": false
+      },
       "d5": null
     }
   ],
@@ -194,7 +228,14 @@
         "is_zt": false,
         "is_red": false
       },
-      "d3": null,
+      "d3": {
+        "date": "20261217",
+        "close": 8.92,
+        "chg": -1.44,
+        "cum_chg": -11.94,
+        "is_zt": false,
+        "is_red": false
+      },
       "d4": null,
       "d5": null
     },
@@ -218,7 +259,14 @@
         "is_zt": false,
         "is_red": true
       },
-      "d3": null,
+      "d3": {
+        "date": "20261217",
+        "close": 7.45,
+        "chg": -3.75,
+        "cum_chg": 9.88,
+        "is_zt": false,
+        "is_red": false
+      },
       "d4": null,
       "d5": null
     }
@@ -228,6 +276,35 @@
       "code": "002133",
       "name": "广宇集团",
       "rec_close": 2.77,
+      "d1": {
+        "date": "20261217",
+        "close": 2.69,
+        "chg": -2.89,
+        "cum_chg": -2.89,
+        "is_zt": false,
+        "is_red": false
+      },
+      "d2": null,
+      "d3": null,
+      "d4": null,
+      "d5": null
+    }
+  ],
+  "20261217": [
+    {
+      "code": "002045",
+      "name": "国光电器",
+      "rec_close": 12.24,
+      "d1": null,
+      "d2": null,
+      "d3": null,
+      "d4": null,
+      "d5": null
+    },
+    {
+      "code": "000586",
+      "name": "汇源通信",
+      "rec_close": 11.26,
       "d1": null,
       "d2": null,
       "d3": null,

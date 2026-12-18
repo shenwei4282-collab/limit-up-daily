@@ -1,96 +1,4 @@
 {
-  "20261210": [
-    {
-      "code": "000888",
-      "name": "峨眉山Ａ",
-      "rec_close": 13.11,
-      "d1": {
-        "date": "20261211",
-        "close": 14.42,
-        "chg": 9.99,
-        "cum_chg": 9.99,
-        "is_zt": true,
-        "is_red": true
-      },
-      "d2": {
-        "date": "20261214",
-        "close": 15.04,
-        "chg": 4.3,
-        "cum_chg": 14.72,
-        "is_zt": false,
-        "is_red": true
-      },
-      "d3": {
-        "date": "20261215",
-        "close": 15.92,
-        "chg": 5.85,
-        "cum_chg": 21.43,
-        "is_zt": false,
-        "is_red": true
-      },
-      "d4": {
-        "date": "20261216",
-        "close": 14.33,
-        "chg": -9.99,
-        "cum_chg": 9.31,
-        "is_zt": false,
-        "is_red": false
-      },
-      "d5": {
-        "date": "20261217",
-        "close": 13.6,
-        "chg": -5.09,
-        "cum_chg": 3.74,
-        "is_zt": false,
-        "is_red": false
-      }
-    },
-    {
-      "code": "002017",
-      "name": "东信和平",
-      "rec_close": 15.8,
-      "d1": {
-        "date": "20261211",
-        "close": 17.38,
-        "chg": 10.0,
-        "cum_chg": 10.0,
-        "is_zt": true,
-        "is_red": true
-      },
-      "d2": {
-        "date": "20261214",
-        "close": 17.41,
-        "chg": 0.17,
-        "cum_chg": 10.19,
-        "is_zt": false,
-        "is_red": true
-      },
-      "d3": {
-        "date": "20261215",
-        "close": 15.67,
-        "chg": -9.99,
-        "cum_chg": -0.82,
-        "is_zt": false,
-        "is_red": false
-      },
-      "d4": {
-        "date": "20261216",
-        "close": 16.16,
-        "chg": 3.13,
-        "cum_chg": 2.28,
-        "is_zt": false,
-        "is_red": true
-      },
-      "d5": {
-        "date": "20261217",
-        "close": 16.78,
-        "chg": 3.84,
-        "cum_chg": 6.2,
-        "is_zt": false,
-        "is_red": true
-      }
-    }
-  ],
   "20261211": [
     {
       "code": "600712",
@@ -128,7 +36,14 @@
         "is_zt": false,
         "is_red": false
       },
-      "d5": null
+      "d5": {
+        "date": "20261218",
+        "close": 5.1,
+        "chg": 4.08,
+        "cum_chg": -0.39,
+        "is_zt": false,
+        "is_red": true
+      }
     },
     {
       "code": "000812",
@@ -166,7 +81,14 @@
         "is_zt": false,
         "is_red": true
       },
-      "d5": null
+      "d5": {
+        "date": "20261218",
+        "close": 3.9,
+        "chg": 0.52,
+        "cum_chg": -4.18,
+        "is_zt": false,
+        "is_red": true
+      }
     },
     {
       "code": "600797",
@@ -204,7 +126,14 @@
         "is_zt": false,
         "is_red": false
       },
-      "d5": null
+      "d5": {
+        "date": "20261218",
+        "close": 8.59,
+        "chg": 3.12,
+        "cum_chg": 5.66,
+        "is_zt": false,
+        "is_red": true
+      }
     }
   ],
   "20261214": [
@@ -236,7 +165,14 @@
         "is_zt": false,
         "is_red": false
       },
-      "d4": null,
+      "d4": {
+        "date": "20261218",
+        "close": 9.81,
+        "chg": 9.98,
+        "cum_chg": -3.16,
+        "is_zt": true,
+        "is_red": true
+      },
       "d5": null
     },
     {
@@ -267,7 +203,14 @@
         "is_zt": false,
         "is_red": false
       },
-      "d4": null,
+      "d4": {
+        "date": "20261218",
+        "close": 8.2,
+        "chg": 10.07,
+        "cum_chg": 20.94,
+        "is_zt": true,
+        "is_red": true
+      },
       "d5": null
     }
   ],
@@ -284,7 +227,14 @@
         "is_zt": false,
         "is_red": false
       },
-      "d2": null,
+      "d2": {
+        "date": "20261218",
+        "close": 2.63,
+        "chg": -2.23,
+        "cum_chg": -5.05,
+        "is_zt": false,
+        "is_red": false
+      },
       "d3": null,
       "d4": null,
       "d5": null
@@ -295,7 +245,14 @@
       "code": "002045",
       "name": "国光电器",
       "rec_close": 12.24,
-      "d1": null,
+      "d1": {
+        "date": "20261218",
+        "close": 13.46,
+        "chg": 9.97,
+        "cum_chg": 9.97,
+        "is_zt": true,
+        "is_red": true
+      },
       "d2": null,
       "d3": null,
       "d4": null,
@@ -305,6 +262,35 @@
       "code": "000586",
       "name": "汇源通信",
       "rec_close": 11.26,
+      "d1": {
+        "date": "20261218",
+        "close": 12.39,
+        "chg": 10.04,
+        "cum_chg": 10.04,
+        "is_zt": true,
+        "is_red": true
+      },
+      "d2": null,
+      "d3": null,
+      "d4": null,
+      "d5": null
+    }
+  ],
+  "20261218": [
+    {
+      "code": "002660",
+      "name": "茂硕电源",
+      "rec_close": 8.02,
+      "d1": null,
+      "d2": null,
+      "d3": null,
+      "d4": null,
+      "d5": null
+    },
+    {
+      "code": "002583",
+      "name": "海能达",
+      "rec_close": 10.25,
       "d1": null,
       "d2": null,
       "d3": null,

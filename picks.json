@@ -1,141 +1,4 @@
 {
-  "20261211": [
-    {
-      "code": "600712",
-      "name": "南宁百货",
-      "rec_close": 5.12,
-      "d1": {
-        "date": "20261214",
-        "close": 5.02,
-        "chg": -1.95,
-        "cum_chg": -1.95,
-        "is_zt": false,
-        "is_red": false
-      },
-      "d2": {
-        "date": "20261215",
-        "close": 5.52,
-        "chg": 9.96,
-        "cum_chg": 7.81,
-        "is_zt": true,
-        "is_red": true
-      },
-      "d3": {
-        "date": "20261216",
-        "close": 4.97,
-        "chg": -9.96,
-        "cum_chg": -2.93,
-        "is_zt": false,
-        "is_red": false
-      },
-      "d4": {
-        "date": "20261217",
-        "close": 4.9,
-        "chg": -1.41,
-        "cum_chg": -4.3,
-        "is_zt": false,
-        "is_red": false
-      },
-      "d5": {
-        "date": "20261218",
-        "close": 5.1,
-        "chg": 4.08,
-        "cum_chg": -0.39,
-        "is_zt": false,
-        "is_red": true
-      }
-    },
-    {
-      "code": "000812",
-      "name": "陕西金叶",
-      "rec_close": 4.07,
-      "d1": {
-        "date": "20261214",
-        "close": 4.14,
-        "chg": 1.72,
-        "cum_chg": 1.72,
-        "is_zt": false,
-        "is_red": true
-      },
-      "d2": {
-        "date": "20261215",
-        "close": 4.0,
-        "chg": -3.38,
-        "cum_chg": -1.72,
-        "is_zt": false,
-        "is_red": false
-      },
-      "d3": {
-        "date": "20261216",
-        "close": 3.85,
-        "chg": -3.75,
-        "cum_chg": -5.41,
-        "is_zt": false,
-        "is_red": false
-      },
-      "d4": {
-        "date": "20261217",
-        "close": 3.88,
-        "chg": 0.78,
-        "cum_chg": -4.67,
-        "is_zt": false,
-        "is_red": true
-      },
-      "d5": {
-        "date": "20261218",
-        "close": 3.9,
-        "chg": 0.52,
-        "cum_chg": -4.18,
-        "is_zt": false,
-        "is_red": true
-      }
-    },
-    {
-      "code": "600797",
-      "name": "浙大网新",
-      "rec_close": 8.13,
-      "d1": {
-        "date": "20261214",
-        "close": 8.94,
-        "chg": 9.96,
-        "cum_chg": 9.96,
-        "is_zt": true,
-        "is_red": true
-      },
-      "d2": {
-        "date": "20261215",
-        "close": 9.14,
-        "chg": 2.24,
-        "cum_chg": 12.42,
-        "is_zt": false,
-        "is_red": true
-      },
-      "d3": {
-        "date": "20261216",
-        "close": 9.26,
-        "chg": 1.31,
-        "cum_chg": 13.9,
-        "is_zt": false,
-        "is_red": true
-      },
-      "d4": {
-        "date": "20261217",
-        "close": 8.33,
-        "chg": -10.04,
-        "cum_chg": 2.46,
-        "is_zt": false,
-        "is_red": false
-      },
-      "d5": {
-        "date": "20261218",
-        "close": 8.59,
-        "chg": 3.12,
-        "cum_chg": 5.66,
-        "is_zt": false,
-        "is_red": true
-      }
-    }
-  ],
   "20261214": [
     {
       "code": "600396",
@@ -173,7 +36,14 @@
         "is_zt": true,
         "is_red": true
       },
-      "d5": null
+      "d5": {
+        "date": "20261221",
+        "close": 9.91,
+        "chg": 1.02,
+        "cum_chg": -2.17,
+        "is_zt": false,
+        "is_red": true
+      }
     },
     {
       "code": "600719",
@@ -211,7 +81,14 @@
         "is_zt": true,
         "is_red": true
       },
-      "d5": null
+      "d5": {
+        "date": "20261221",
+        "close": 8.4,
+        "chg": 2.44,
+        "cum_chg": 23.89,
+        "is_zt": false,
+        "is_red": true
+      }
     }
   ],
   "20261216": [
@@ -235,7 +112,14 @@
         "is_zt": false,
         "is_red": false
       },
-      "d3": null,
+      "d3": {
+        "date": "20261221",
+        "close": 2.56,
+        "chg": -2.66,
+        "cum_chg": -7.58,
+        "is_zt": false,
+        "is_red": false
+      },
       "d4": null,
       "d5": null
     }
@@ -253,7 +137,14 @@
         "is_zt": true,
         "is_red": true
       },
-      "d2": null,
+      "d2": {
+        "date": "20261221",
+        "close": 14.81,
+        "chg": 10.03,
+        "cum_chg": 21.0,
+        "is_zt": true,
+        "is_red": true
+      },
       "d3": null,
       "d4": null,
       "d5": null
@@ -270,7 +161,14 @@
         "is_zt": true,
         "is_red": true
       },
-      "d2": null,
+      "d2": {
+        "date": "20261221",
+        "close": 12.61,
+        "chg": 1.78,
+        "cum_chg": 11.99,
+        "is_zt": false,
+        "is_red": true
+      },
       "d3": null,
       "d4": null,
       "d5": null
@@ -281,7 +179,14 @@
       "code": "002660",
       "name": "茂硕电源",
       "rec_close": 8.02,
-      "d1": null,
+      "d1": {
+        "date": "20261221",
+        "close": 8.03,
+        "chg": 0.12,
+        "cum_chg": 0.12,
+        "is_zt": false,
+        "is_red": true
+      },
       "d2": null,
       "d3": null,
       "d4": null,
@@ -291,6 +196,35 @@
       "code": "002583",
       "name": "海能达",
       "rec_close": 10.25,
+      "d1": {
+        "date": "20261221",
+        "close": 11.28,
+        "chg": 10.05,
+        "cum_chg": 10.05,
+        "is_zt": true,
+        "is_red": true
+      },
+      "d2": null,
+      "d3": null,
+      "d4": null,
+      "d5": null
+    }
+  ],
+  "20261221": [
+    {
+      "code": "002368",
+      "name": "太极股份",
+      "rec_close": 15.75,
+      "d1": null,
+      "d2": null,
+      "d3": null,
+      "d4": null,
+      "d5": null
+    },
+    {
+      "code": "000796",
+      "name": "凯撒旅业",
+      "rec_close": 3.72,
       "d1": null,
       "d2": null,
       "d3": null,

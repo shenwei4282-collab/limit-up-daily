@@ -1,96 +1,4 @@
 {
-  "20261214": [
-    {
-      "code": "600396",
-      "name": "华电辽能",
-      "rec_close": 10.13,
-      "d1": {
-        "date": "20261215",
-        "close": 10.06,
-        "chg": -0.69,
-        "cum_chg": -0.69,
-        "is_zt": false,
-        "is_red": false
-      },
-      "d2": {
-        "date": "20261216",
-        "close": 9.05,
-        "chg": -10.04,
-        "cum_chg": -10.66,
-        "is_zt": false,
-        "is_red": false
-      },
-      "d3": {
-        "date": "20261217",
-        "close": 8.92,
-        "chg": -1.44,
-        "cum_chg": -11.94,
-        "is_zt": false,
-        "is_red": false
-      },
-      "d4": {
-        "date": "20261218",
-        "close": 9.81,
-        "chg": 9.98,
-        "cum_chg": -3.16,
-        "is_zt": true,
-        "is_red": true
-      },
-      "d5": {
-        "date": "20261221",
-        "close": 9.91,
-        "chg": 1.02,
-        "cum_chg": -2.17,
-        "is_zt": false,
-        "is_red": true
-      }
-    },
-    {
-      "code": "600719",
-      "name": "大连热电",
-      "rec_close": 6.78,
-      "d1": {
-        "date": "20261215",
-        "close": 7.46,
-        "chg": 10.03,
-        "cum_chg": 10.03,
-        "is_zt": true,
-        "is_red": true
-      },
-      "d2": {
-        "date": "20261216",
-        "close": 7.74,
-        "chg": 3.75,
-        "cum_chg": 14.16,
-        "is_zt": false,
-        "is_red": true
-      },
-      "d3": {
-        "date": "20261217",
-        "close": 7.45,
-        "chg": -3.75,
-        "cum_chg": 9.88,
-        "is_zt": false,
-        "is_red": false
-      },
-      "d4": {
-        "date": "20261218",
-        "close": 8.2,
-        "chg": 10.07,
-        "cum_chg": 20.94,
-        "is_zt": true,
-        "is_red": true
-      },
-      "d5": {
-        "date": "20261221",
-        "close": 8.4,
-        "chg": 2.44,
-        "cum_chg": 23.89,
-        "is_zt": false,
-        "is_red": true
-      }
-    }
-  ],
   "20261216": [
     {
       "code": "002133",
@@ -120,7 +28,14 @@
         "is_zt": false,
         "is_red": false
       },
-      "d4": null,
+      "d4": {
+        "date": "20261222",
+        "close": 2.36,
+        "chg": -7.81,
+        "cum_chg": -14.8,
+        "is_zt": false,
+        "is_red": false
+      },
       "d5": null
     }
   ],
@@ -145,7 +60,14 @@
         "is_zt": true,
         "is_red": true
       },
-      "d3": null,
+      "d3": {
+        "date": "20261222",
+        "close": 13.33,
+        "chg": -9.99,
+        "cum_chg": 8.91,
+        "is_zt": false,
+        "is_red": false
+      },
       "d4": null,
       "d5": null
     },
@@ -169,7 +91,14 @@
         "is_zt": false,
         "is_red": true
       },
-      "d3": null,
+      "d3": {
+        "date": "20261222",
+        "close": 11.35,
+        "chg": -9.99,
+        "cum_chg": 0.8,
+        "is_zt": false,
+        "is_red": false
+      },
       "d4": null,
       "d5": null
     }
@@ -187,7 +116,14 @@
         "is_zt": false,
         "is_red": true
       },
-      "d2": null,
+      "d2": {
+        "date": "20261222",
+        "close": 7.32,
+        "chg": -8.84,
+        "cum_chg": -8.73,
+        "is_zt": false,
+        "is_red": false
+      },
       "d3": null,
       "d4": null,
       "d5": null
@@ -204,7 +140,14 @@
         "is_zt": true,
         "is_red": true
       },
-      "d2": null,
+      "d2": {
+        "date": "20261222",
+        "close": 10.85,
+        "chg": -3.81,
+        "cum_chg": 5.85,
+        "is_zt": false,
+        "is_red": false
+      },
       "d3": null,
       "d4": null,
       "d5": null
@@ -215,7 +158,14 @@
       "code": "002368",
       "name": "太极股份",
       "rec_close": 15.75,
-      "d1": null,
+      "d1": {
+        "date": "20261222",
+        "close": 17.07,
+        "chg": 8.38,
+        "cum_chg": 8.38,
+        "is_zt": false,
+        "is_red": true
+      },
       "d2": null,
       "d3": null,
       "d4": null,
@@ -225,6 +175,25 @@
       "code": "000796",
       "name": "凯撒旅业",
       "rec_close": 3.72,
+      "d1": {
+        "date": "20261222",
+        "close": 4.09,
+        "chg": 9.95,
+        "cum_chg": 9.95,
+        "is_zt": true,
+        "is_red": true
+      },
+      "d2": null,
+      "d3": null,
+      "d4": null,
+      "d5": null
+    }
+  ],
+  "20261222": [
+    {
+      "code": "000736",
+      "name": "中交发展",
+      "rec_close": 4.38,
       "d1": null,
       "d2": null,
       "d3": null,

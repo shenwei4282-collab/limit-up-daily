@@ -7,6 +7,7 @@
 - 输出自包含 HTML（双击就能打开）
 """
 import json
+import math
 import sys
 import subprocess
 from datetime import datetime, timedelta
@@ -389,6 +390,77 @@ def build_sector_heatmap(zt_pool):
         heat[hy] = heat.get(hy, 0) + 1
     # 按热度排序
     return dict(sorted(heat.items(), key=lambda x: -x[1]))
+
+def judge_mainline(zt_pool, zb_pool):
+    """
+    主线判断：4个维度打分
+    - 广度（涨停家数）：30%
+    - 梯队（最高连板）：30%
+    - 封板坚决度：20%（1 - 炸板率）
+    - 资金强度：20%（板块总封单对数）
+    """
+    # 按行业分组
+    hy_zt = {}  # 涨停
+    hy_zb = {}  # 炸板
+    for s in zt_pool:
+        if is_chinext(s["c"]):
+            continue
+        hy = s.get("hybk", "其他")
+        hy_zt.setdefault(hy, []).append(s)
+    for s in zb_pool:
+        if is_chinext(s["c"]):
+            continue
+        hy = s.get("hybk", "其他")
+        hy_zb.setdefault(hy, []).append(s)
+
+    results = []
+    for hy, stocks in hy_zt.items():
+        # 1. 广度分（封顶8分）
+        breadth = min(len(stocks), 8)
+
+        # 2. 梯队分（最高连板）
+        max_lbc = max(s.get("lbc", 1) for s in stocks)
+        ladder = min(max_lbc, 5)
+
+        # 3. 封板坚决度（1 - 炸板率）
+        zb_count = len(hy_zb.get(hy, []))
+        total = len(stocks) + zb_count
+        zb_rate = zb_count / total if total else 0
+        firmness = max(0, 1 - zb_rate)
+
+        # 4. 资金强度（总封单，亿元）
+        total_fund = sum(s.get("fund", 0) for s in stocks) / 1e8
+        fund_score = min(3, math.log10(total_fund + 1))
+
+        # 加权总分（10分制，四维各归一化）
+        # 广度30% + 梯队30% + 封板坚决度20% + 资金强度20%
+        score = (
+            (breadth / 8 * 10) * 0.30 +
+            (ladder / 5 * 10) * 0.30 +
+            firmness * 10 * 0.20 +
+            (fund_score / 3 * 10) * 0.20
+        )
+
+        if score >= 6:
+            level = "🔥 主线"
+        elif score >= 4:
+            level = "🟡 支线"
+        else:
+            level = "⚪ 观察"
+
+        results.append({
+            "hy": hy,
+            "score": round(score, 1),
+            "level": level,
+            "zt_count": len(stocks),
+            "zb_count": zb_count,
+            "max_lbc": max_lbc,
+            "total_fund_yi": round(total_fund, 2),
+            "top_stock": max(stocks, key=lambda s: s.get("lbc", 1)).get("n", ""),
+        })
+
+    results.sort(key=lambda x: -x["score"])
+    return results
 
 def pick_top5(zt_pool, etf_pool, sector_heat, concept_groups=None):
     """
@@ -817,6 +889,26 @@ def generate_html(date, zt_pool, zb_pool, etf_pool, picks=None):
           {render_stock_table(t['items'])}
         </section>"""
 
+    # 主线判断 HTML
+    mainline_list = judge_mainline(zt_pool, zb_pool)
+    mainline_html = '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0.8rem">'
+    for m in mainline_list[:6]:  # 只显示前6个
+        bg = "#fff5f5" if "主线" in m["level"] else ("#fffbeb" if "支线" in m["level"] else "#f9fafb")
+        border = "#e63946" if "主线" in m["level"] else ("#f59e0b" if "支线" in m["level"] else "#d1d5db")
+        mainline_html += f"""<div style="background:{bg};border:1px solid {border};border-radius:10px;padding:0.9rem 1rem">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem">
+            <div style="font-size:1rem;font-weight:700">{m['hy']}</div>
+            <div style="font-size:0.85rem;font-weight:700">{m['level']}</div>
+          </div>
+          <div style="font-size:1.6rem;font-weight:800;color:{border};margin-bottom:0.3rem">{m['score']}<span style="font-size:0.8rem;color:#666"> /10</span></div>
+          <div style="font-size:0.78rem;color:#666;line-height:1.6">
+            涨停 <b>{m['zt_count']}</b> 家 · 炸板 <b>{m['zb_count']}</b> 家<br>
+            最高 <b>{m['max_lbc']}</b> 板 · 龙头 <b>{m['top_stock']}</b><br>
+            总封单 <b>{m['total_fund_yi']}</b> 亿
+          </div>
+        </div>"""
+    mainline_html += "</div>"
+
     # 概念板块分组 HTML（只显示有2只以上涨停的热门概念，最多5个）
     concept_html = ""
     if concept_groups:
@@ -1168,6 +1260,12 @@ footer {{
   </section>
 
   {t34_html}
+
+  <section class="block" id="mainline">
+    <h2>🎯 主线判断 <span class="tag">4维评分</span></h2>
+    <p class="muted" style="margin-bottom:1rem;">广度30% + 梯队30% + 封板坚决度20% + 资金强度20% · 🔥主线≥6分 · 🟡支线4~6分 · ⚪观察<4分</p>
+    {mainline_html}
+  </section>
 
   {render_tracking_section(picks or {}, date)}
 

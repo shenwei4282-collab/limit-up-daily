@@ -265,14 +265,7 @@
         "is_zt": false,
         "is_red": false
       },
-      "d5": {
-        "date": "20261223",
-        "close": 2.18,
-        "chg": -7.63,
-        "cum_chg": -21.3,
-        "is_zt": false,
-        "is_red": false
-      }
+      "d5": null
     }
   ],
   "20261217": [
@@ -304,14 +297,7 @@
         "is_zt": false,
         "is_red": false
       },
-      "d4": {
-        "date": "20261223",
-        "close": 12.0,
-        "chg": -9.98,
-        "cum_chg": -1.96,
-        "is_zt": false,
-        "is_red": false
-      },
+      "d4": null,
       "d5": null
     },
     {
@@ -342,14 +328,105 @@
         "is_zt": false,
         "is_red": false
       },
-      "d4": {
-        "date": "20261223",
-        "close": 10.22,
-        "chg": -9.96,
-        "cum_chg": -9.24,
+      "d4": null,
+      "d5": null
+    }
+  ],
+  "20261218": [
+    {
+      "code": "002660",
+      "name": "茂硕电源",
+      "rec_close": 8.02,
+      "d1": {
+        "date": "20261221",
+        "close": 8.03,
+        "chg": 0.12,
+        "cum_chg": 0.12,
+        "is_zt": false,
+        "is_red": true
+      },
+      "d2": {
+        "date": "20261222",
+        "close": 7.32,
+        "chg": -8.84,
+        "cum_chg": -8.73,
         "is_zt": false,
         "is_red": false
       },
+      "d3": null,
+      "d4": null,
+      "d5": null
+    },
+    {
+      "code": "002583",
+      "name": "海能达",
+      "rec_close": 10.25,
+      "d1": {
+        "date": "20261221",
+        "close": 11.28,
+        "chg": 10.05,
+        "cum_chg": 10.05,
+        "is_zt": true,
+        "is_red": true
+      },
+      "d2": {
+        "date": "20261222",
+        "close": 10.85,
+        "chg": -3.81,
+        "cum_chg": 5.85,
+        "is_zt": false,
+        "is_red": false
+      },
+      "d3": null,
+      "d4": null,
+      "d5": null
+    }
+  ],
+  "20261221": [
+    {
+      "code": "002368",
+      "name": "太极股份",
+      "rec_close": 15.75,
+      "d1": {
+        "date": "20261222",
+        "close": 17.07,
+        "chg": 8.38,
+        "cum_chg": 8.38,
+        "is_zt": false,
+        "is_red": true
+      },
+      "d2": null,
+      "d3": null,
+      "d4": null,
+      "d5": null
+    },
+    {
+      "code": "000796",
+      "name": "凯撒旅业",
+      "rec_close": 3.72,
+      "d1": {
+        "date": "20261222",
+        "close": 4.09,
+        "chg": 9.95,
+        "cum_chg": 9.95,
+        "is_zt": true,
+        "is_red": true
+      },
+      "d2": null,
+      "d3": null,
+      "d4": null,
+      "d5": null
+    }
+  ],
+  "20261222": [
+    {
+      "code": "000736",
+      "name": "中交发展",
+      "rec_close": 4.38,
+      "d1": null,
+      "d2": null,
+      "d3": null,
+      "d4": null,
       "d5": null
     }
   ],

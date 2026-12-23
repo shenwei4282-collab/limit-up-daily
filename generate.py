@@ -1310,6 +1310,7 @@ onScroll(); // 初始化
 
 # ============ 推荐追踪（picks.json） ============
 PICKS_FILE = "picks.json"
+TRACK_DAYS = 7  # 核心股追踪保留的最近交易日数
 
 def load_picks():
     """读取历史推荐记录"""
@@ -1419,15 +1420,15 @@ def save_today_picks(picks, date, top5_stocks):
             "d1": None, "d2": None, "d3": None, "d4": None, "d5": None,
         })
 
-    # 只保留最近 5 天
+    # 只保留最近 7 个交易日
     all_dates = sorted(picks.keys(), reverse=True)
-    keep = set(all_dates[:5])
+    keep = set(all_dates[:TRACK_DAYS])
     picks = {d: picks[d] for d in picks if d in keep}
     return picks
 
 def render_tracking_section(picks, current_date):
-    """渲染「核心股追踪」板块：只显示优先观察股，连续 5 天表现"""
-    dates = sorted([d for d in picks.keys() if d <= current_date], reverse=True)[:5]
+    """渲染「核心股追踪」板块：只显示优先观察股，最近 7 个交易日推荐 + 连续 5 天表现"""
+    dates = sorted([d for d in picks.keys() if d <= current_date], reverse=True)[:TRACK_DAYS]
 
     rows_html = ""
     stats = {i: {"red": 0, "zt": 0, "eval": 0} for i in range(1, 6)}
@@ -1552,7 +1553,7 @@ def render_tracking_section(picks, current_date):
   <section class="block" id="tracking">
     <div class="block-title" style="display:flex;align-items:center;gap:0.5rem">
       <span>🎯 核心股追踪</span>
-      <span style="font-size:0.75rem;color:#9ca3af;font-weight:400">仅「优先观察」· 已去重 · 连续5天表现</span>
+      <span style="font-size:0.75rem;color:#9ca3af;font-weight:400">仅「优先观察」· 已去重 · 最近7个交易日 · 连续5天表现</span>
     </div>
     {stats_html}
     <div style="overflow-x:auto">

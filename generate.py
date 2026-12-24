@@ -243,17 +243,23 @@ def fetch_up5_pool():
     3. 对每只股票拉近 10 天日 K 线，判断是否连续 5 天收阳
     4. 综合评分（连涨天数、累计涨幅、换手、流通市值）筛出 Top5
     """
-    url = ("https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/"
-           "Market_Center.getHQNodeData?page=1&num=400&sort=changepercent&asc=0&node=hs_a")
-    try:
-        r = subprocess.run(
-            ["curl", "-s", "--max-time", "15",
-             "-H", "User-Agent: Mozilla/5.0", url],
-            capture_output=True, text=True, timeout=20
-        )
-        pool = json.loads(r.stdout)
-    except Exception:
-        return []
+    # 新浪该接口每页最多返回 100 条，单页在涨停多的日子会把候选挤掉，故取多页
+    pool = []
+    for page in range(1, 5):
+        url = ("https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/"
+               f"Market_Center.getHQNodeData?page={page}&num=100&sort=changepercent&asc=0&node=hs_a")
+        try:
+            r = subprocess.run(
+                ["curl", "-s", "--max-time", "15",
+                 "-H", "User-Agent: Mozilla/5.0", url],
+                capture_output=True, text=True, timeout=20
+            )
+            rows = json.loads(r.stdout)
+            if not rows:
+                break
+            pool.extend(rows)
+        except Exception:
+            break
 
     cleaned = []
     for s in pool:
@@ -1588,22 +1594,20 @@ def main():
     etf_pool = fetch_etf()
     print(f"  ETF: {len(etf_pool)} 条")
 
-    # 推荐追踪：读历史 → 回填次日表现 → 保存今天
+    # 推荐追踪：读历史 → 回填次日表现 → 写入今日推荐
     picks = load_picks()
     print(f"  历史推荐: {len(picks)} 天")
     picks = update_picks_with_next_day(picks, date)
-    save_picks(picks)
 
-    html = generate_html(date, zt_pool, zb_pool, etf_pool, picks=picks)
-
-    # 生成今天 Top5 后，写入 picks（要在 generate_html 之后拿 top5_stocks）
-    # 我们重新算一次 top5 来写 picks（避免改 generate_html 返回值）
+    # 先写入今日 Top5，再渲染，保证「核心股追踪」当天就能看到今日推荐
     sector_heat = build_sector_heatmap(zt_pool)
     concept_groups = build_concept_groups(zt_pool)
     top5_stocks, _ = pick_top5(zt_pool, etf_pool, sector_heat, concept_groups)
     picks = save_today_picks(picks, date, top5_stocks)
     save_picks(picks)
     print(f"  今日 Top5 已写入 picks.json")
+
+    html = generate_html(date, zt_pool, zb_pool, etf_pool, picks=picks)
 
     with open("index.html", "w", encoding="utf-8") as f:
         f.write(html)

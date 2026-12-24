@@ -83,7 +83,14 @@
         "is_zt": false,
         "is_red": false
       },
-      "d5": null
+      "d5": {
+        "date": "20261224",
+        "close": 11.56,
+        "chg": -3.67,
+        "cum_chg": -5.56,
+        "is_zt": false,
+        "is_red": false
+      }
     },
     {
       "code": "000586",
@@ -121,7 +128,14 @@
         "is_zt": false,
         "is_red": false
       },
-      "d5": null
+      "d5": {
+        "date": "20261224",
+        "close": 9.82,
+        "chg": -3.91,
+        "cum_chg": -12.79,
+        "is_zt": false,
+        "is_red": false
+      }
     }
   ],
   "20261218": [
@@ -153,7 +167,14 @@
         "is_zt": false,
         "is_red": false
       },
-      "d4": null,
+      "d4": {
+        "date": "20261224",
+        "close": 6.56,
+        "chg": -4.93,
+        "cum_chg": -18.2,
+        "is_zt": false,
+        "is_red": false
+      },
       "d5": null
     },
     {
@@ -184,7 +205,14 @@
         "is_zt": false,
         "is_red": true
       },
-      "d4": null,
+      "d4": {
+        "date": "20261224",
+        "close": 11.15,
+        "chg": -2.87,
+        "cum_chg": 8.78,
+        "is_zt": false,
+        "is_red": false
+      },
       "d5": null
     }
   ],
@@ -209,7 +237,14 @@
         "is_zt": false,
         "is_red": true
       },
-      "d3": null,
+      "d3": {
+        "date": "20261224",
+        "close": 19.02,
+        "chg": 3.59,
+        "cum_chg": 20.76,
+        "is_zt": false,
+        "is_red": true
+      },
       "d4": null,
       "d5": null
     },
@@ -233,7 +268,14 @@
         "is_zt": false,
         "is_red": false
       },
-      "d3": null,
+      "d3": {
+        "date": "20261224",
+        "close": 3.9,
+        "chg": -1.76,
+        "cum_chg": 4.84,
+        "is_zt": false,
+        "is_red": false
+      },
       "d4": null,
       "d5": null
     }
@@ -251,7 +293,14 @@
         "is_zt": false,
         "is_red": false
       },
-      "d2": null,
+      "d2": {
+        "date": "20261224",
+        "close": 3.91,
+        "chg": -4.63,
+        "cum_chg": -10.73,
+        "is_zt": false,
+        "is_red": false
+      },
       "d3": null,
       "d4": null,
       "d5": null
@@ -273,6 +322,16 @@
       "code": "002969",
       "name": "嘉美包装",
       "rec_close": 10.49,
+      "d1": null,
+      "d2": null,
+      "d3": null,
+      "d4": null,
+      "d5": null
+    },
+    {
+      "code": "603221",
+      "name": "爱丽家居",
+      "rec_close": 17.06,
       "d1": null,
       "d2": null,
       "d3": null,

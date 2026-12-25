@@ -1,51 +1,4 @@
 {
-  "20261216": [
-    {
-      "code": "002133",
-      "name": "广宇集团",
-      "rec_close": 2.77,
-      "d1": {
-        "date": "20261217",
-        "close": 2.69,
-        "chg": -2.89,
-        "cum_chg": -2.89,
-        "is_zt": false,
-        "is_red": false
-      },
-      "d2": {
-        "date": "20261218",
-        "close": 2.63,
-        "chg": -2.23,
-        "cum_chg": -5.05,
-        "is_zt": false,
-        "is_red": false
-      },
-      "d3": {
-        "date": "20261221",
-        "close": 2.56,
-        "chg": -2.66,
-        "cum_chg": -7.58,
-        "is_zt": false,
-        "is_red": false
-      },
-      "d4": {
-        "date": "20261222",
-        "close": 2.36,
-        "chg": -7.81,
-        "cum_chg": -14.8,
-        "is_zt": false,
-        "is_red": false
-      },
-      "d5": {
-        "date": "20261223",
-        "close": 2.18,
-        "chg": -7.63,
-        "cum_chg": -21.3,
-        "is_zt": false,
-        "is_red": false
-      }
-    }
-  ],
   "20261217": [
     {
       "code": "002045",
@@ -175,7 +128,14 @@
         "is_zt": false,
         "is_red": false
       },
-      "d5": null
+      "d5": {
+        "date": "20261225",
+        "close": 6.1,
+        "chg": -7.01,
+        "cum_chg": -23.94,
+        "is_zt": false,
+        "is_red": false
+      }
     },
     {
       "code": "002583",
@@ -213,7 +173,14 @@
         "is_zt": false,
         "is_red": false
       },
-      "d5": null
+      "d5": {
+        "date": "20261225",
+        "close": 10.04,
+        "chg": -9.96,
+        "cum_chg": -2.05,
+        "is_zt": false,
+        "is_red": false
+      }
     }
   ],
   "20261221": [
@@ -245,7 +212,14 @@
         "is_zt": false,
         "is_red": true
       },
-      "d4": null,
+      "d4": {
+        "date": "20261225",
+        "close": 18.0,
+        "chg": -5.36,
+        "cum_chg": 14.29,
+        "is_zt": false,
+        "is_red": false
+      },
       "d5": null
     },
     {
@@ -276,7 +250,14 @@
         "is_zt": false,
         "is_red": false
       },
-      "d4": null,
+      "d4": {
+        "date": "20261225",
+        "close": 3.51,
+        "chg": -10.0,
+        "cum_chg": -5.65,
+        "is_zt": false,
+        "is_red": false
+      },
       "d5": null
     }
   ],
@@ -301,7 +282,14 @@
         "is_zt": false,
         "is_red": false
       },
-      "d3": null,
+      "d3": {
+        "date": "20261225",
+        "close": 3.68,
+        "chg": -5.88,
+        "cum_chg": -15.98,
+        "is_zt": false,
+        "is_red": false
+      },
       "d4": null,
       "d5": null
     }
@@ -312,7 +300,14 @@
       "code": "002104",
       "name": "恒宝股份",
       "rec_close": 12.21,
-      "d1": null,
+      "d1": {
+        "date": "20261225",
+        "close": 13.43,
+        "chg": 9.99,
+        "cum_chg": 9.99,
+        "is_zt": true,
+        "is_red": true
+      },
       "d2": null,
       "d3": null,
       "d4": null,
@@ -322,7 +317,14 @@
       "code": "002969",
       "name": "嘉美包装",
       "rec_close": 10.49,
-      "d1": null,
+      "d1": {
+        "date": "20261225",
+        "close": 11.15,
+        "chg": 6.29,
+        "cum_chg": 6.29,
+        "is_zt": false,
+        "is_red": true
+      },
       "d2": null,
       "d3": null,
       "d4": null,
@@ -332,6 +334,25 @@
       "code": "603221",
       "name": "爱丽家居",
       "rec_close": 17.06,
+      "d1": {
+        "date": "20261225",
+        "close": 18.77,
+        "chg": 10.02,
+        "cum_chg": 10.02,
+        "is_zt": true,
+        "is_red": true
+      },
+      "d2": null,
+      "d3": null,
+      "d4": null,
+      "d5": null
+    }
+  ],
+  "20261225": [
+    {
+      "code": "002212",
+      "name": "天融信",
+      "rec_close": 8.47,
       "d1": null,
       "d2": null,
       "d3": null,

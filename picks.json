@@ -1,96 +1,4 @@
 {
-  "20261217": [
-    {
-      "code": "002045",
-      "name": "国光电器",
-      "rec_close": 12.24,
-      "d1": {
-        "date": "20261218",
-        "close": 13.46,
-        "chg": 9.97,
-        "cum_chg": 9.97,
-        "is_zt": true,
-        "is_red": true
-      },
-      "d2": {
-        "date": "20261221",
-        "close": 14.81,
-        "chg": 10.03,
-        "cum_chg": 21.0,
-        "is_zt": true,
-        "is_red": true
-      },
-      "d3": {
-        "date": "20261222",
-        "close": 13.33,
-        "chg": -9.99,
-        "cum_chg": 8.91,
-        "is_zt": false,
-        "is_red": false
-      },
-      "d4": {
-        "date": "20261223",
-        "close": 12.0,
-        "chg": -9.98,
-        "cum_chg": -1.96,
-        "is_zt": false,
-        "is_red": false
-      },
-      "d5": {
-        "date": "20261224",
-        "close": 11.56,
-        "chg": -3.67,
-        "cum_chg": -5.56,
-        "is_zt": false,
-        "is_red": false
-      }
-    },
-    {
-      "code": "000586",
-      "name": "汇源通信",
-      "rec_close": 11.26,
-      "d1": {
-        "date": "20261218",
-        "close": 12.39,
-        "chg": 10.04,
-        "cum_chg": 10.04,
-        "is_zt": true,
-        "is_red": true
-      },
-      "d2": {
-        "date": "20261221",
-        "close": 12.61,
-        "chg": 1.78,
-        "cum_chg": 11.99,
-        "is_zt": false,
-        "is_red": true
-      },
-      "d3": {
-        "date": "20261222",
-        "close": 11.35,
-        "chg": -9.99,
-        "cum_chg": 0.8,
-        "is_zt": false,
-        "is_red": false
-      },
-      "d4": {
-        "date": "20261223",
-        "close": 10.22,
-        "chg": -9.96,
-        "cum_chg": -9.24,
-        "is_zt": false,
-        "is_red": false
-      },
-      "d5": {
-        "date": "20261224",
-        "close": 9.82,
-        "chg": -3.91,
-        "cum_chg": -12.79,
-        "is_zt": false,
-        "is_red": false
-      }
-    }
-  ],
   "20261218": [
     {
       "code": "002660",
@@ -220,7 +128,14 @@
         "is_zt": false,
         "is_red": false
       },
-      "d5": null
+      "d5": {
+        "date": "20261228",
+        "close": 17.36,
+        "chg": -3.56,
+        "cum_chg": 10.22,
+        "is_zt": false,
+        "is_red": false
+      }
     },
     {
       "code": "000796",
@@ -258,7 +173,14 @@
         "is_zt": false,
         "is_red": false
       },
-      "d5": null
+      "d5": {
+        "date": "20261228",
+        "close": 3.16,
+        "chg": -9.97,
+        "cum_chg": -15.05,
+        "is_zt": false,
+        "is_red": false
+      }
     }
   ],
   "20261222": [
@@ -290,7 +212,14 @@
         "is_zt": false,
         "is_red": false
       },
-      "d4": null,
+      "d4": {
+        "date": "20261228",
+        "close": 3.61,
+        "chg": -1.9,
+        "cum_chg": -17.58,
+        "is_zt": false,
+        "is_red": false
+      },
       "d5": null
     }
   ],
@@ -308,7 +237,14 @@
         "is_zt": true,
         "is_red": true
       },
-      "d2": null,
+      "d2": {
+        "date": "20261228",
+        "close": 12.45,
+        "chg": -7.3,
+        "cum_chg": 1.97,
+        "is_zt": false,
+        "is_red": false
+      },
       "d3": null,
       "d4": null,
       "d5": null
@@ -325,7 +261,14 @@
         "is_zt": false,
         "is_red": true
       },
-      "d2": null,
+      "d2": {
+        "date": "20261228",
+        "close": 10.04,
+        "chg": -9.96,
+        "cum_chg": -4.29,
+        "is_zt": false,
+        "is_red": false
+      },
       "d3": null,
       "d4": null,
       "d5": null
@@ -342,7 +285,14 @@
         "is_zt": true,
         "is_red": true
       },
-      "d2": null,
+      "d2": {
+        "date": "20261228",
+        "close": 16.89,
+        "chg": -10.02,
+        "cum_chg": -1.0,
+        "is_zt": false,
+        "is_red": false
+      },
       "d3": null,
       "d4": null,
       "d5": null
@@ -353,11 +303,19 @@
       "code": "002212",
       "name": "天融信",
       "rec_close": 8.47,
-      "d1": null,
+      "d1": {
+        "date": "20261228",
+        "close": 9.32,
+        "chg": 10.04,
+        "cum_chg": 10.04,
+        "is_zt": true,
+        "is_red": true
+      },
       "d2": null,
       "d3": null,
       "d4": null,
       "d5": null
     }
-  ]
+  ],
+  "20261228": []
 }

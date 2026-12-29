@@ -1,96 +1,4 @@
 {
-  "20261218": [
-    {
-      "code": "002660",
-      "name": "茂硕电源",
-      "rec_close": 8.02,
-      "d1": {
-        "date": "20261221",
-        "close": 8.03,
-        "chg": 0.12,
-        "cum_chg": 0.12,
-        "is_zt": false,
-        "is_red": true
-      },
-      "d2": {
-        "date": "20261222",
-        "close": 7.32,
-        "chg": -8.84,
-        "cum_chg": -8.73,
-        "is_zt": false,
-        "is_red": false
-      },
-      "d3": {
-        "date": "20261223",
-        "close": 6.9,
-        "chg": -5.74,
-        "cum_chg": -13.97,
-        "is_zt": false,
-        "is_red": false
-      },
-      "d4": {
-        "date": "20261224",
-        "close": 6.56,
-        "chg": -4.93,
-        "cum_chg": -18.2,
-        "is_zt": false,
-        "is_red": false
-      },
-      "d5": {
-        "date": "20261225",
-        "close": 6.1,
-        "chg": -7.01,
-        "cum_chg": -23.94,
-        "is_zt": false,
-        "is_red": false
-      }
-    },
-    {
-      "code": "002583",
-      "name": "海能达",
-      "rec_close": 10.25,
-      "d1": {
-        "date": "20261221",
-        "close": 11.28,
-        "chg": 10.05,
-        "cum_chg": 10.05,
-        "is_zt": true,
-        "is_red": true
-      },
-      "d2": {
-        "date": "20261222",
-        "close": 10.85,
-        "chg": -3.81,
-        "cum_chg": 5.85,
-        "is_zt": false,
-        "is_red": false
-      },
-      "d3": {
-        "date": "20261223",
-        "close": 11.48,
-        "chg": 5.81,
-        "cum_chg": 12.0,
-        "is_zt": false,
-        "is_red": true
-      },
-      "d4": {
-        "date": "20261224",
-        "close": 11.15,
-        "chg": -2.87,
-        "cum_chg": 8.78,
-        "is_zt": false,
-        "is_red": false
-      },
-      "d5": {
-        "date": "20261225",
-        "close": 10.04,
-        "chg": -9.96,
-        "cum_chg": -2.05,
-        "is_zt": false,
-        "is_red": false
-      }
-    }
-  ],
   "20261221": [
     {
       "code": "002368",
@@ -220,7 +128,14 @@
         "is_zt": false,
         "is_red": false
       },
-      "d5": null
+      "d5": {
+        "date": "20261229",
+        "close": 3.55,
+        "chg": -1.66,
+        "cum_chg": -18.95,
+        "is_zt": false,
+        "is_red": false
+      }
     }
   ],
   "20261223": [],
@@ -245,7 +160,14 @@
         "is_zt": false,
         "is_red": false
       },
-      "d3": null,
+      "d3": {
+        "date": "20261229",
+        "close": 12.78,
+        "chg": 2.65,
+        "cum_chg": 4.67,
+        "is_zt": false,
+        "is_red": true
+      },
       "d4": null,
       "d5": null
     },
@@ -269,7 +191,14 @@
         "is_zt": false,
         "is_red": false
       },
-      "d3": null,
+      "d3": {
+        "date": "20261229",
+        "close": 9.44,
+        "chg": -5.98,
+        "cum_chg": -10.01,
+        "is_zt": false,
+        "is_red": false
+      },
       "d4": null,
       "d5": null
     },
@@ -293,7 +222,14 @@
         "is_zt": false,
         "is_red": false
       },
-      "d3": null,
+      "d3": {
+        "date": "20261229",
+        "close": 18.09,
+        "chg": 7.1,
+        "cum_chg": 6.04,
+        "is_zt": false,
+        "is_red": true
+      },
       "d4": null,
       "d5": null
     }
@@ -311,11 +247,30 @@
         "is_zt": true,
         "is_red": true
       },
-      "d2": null,
+      "d2": {
+        "date": "20261229",
+        "close": 10.25,
+        "chg": 9.98,
+        "cum_chg": 21.02,
+        "is_zt": true,
+        "is_red": true
+      },
       "d3": null,
       "d4": null,
       "d5": null
     }
   ],
-  "20261228": []
+  "20261228": [],
+  "20261229": [
+    {
+      "code": "003016",
+      "name": "欣贺股份",
+      "rec_close": 6.92,
+      "d1": null,
+      "d2": null,
+      "d3": null,
+      "d4": null,
+      "d5": null
+    }
+  ]
 }

@@ -1,96 +1,4 @@
 {
-  "20261221": [
-    {
-      "code": "002368",
-      "name": "太极股份",
-      "rec_close": 15.75,
-      "d1": {
-        "date": "20261222",
-        "close": 17.07,
-        "chg": 8.38,
-        "cum_chg": 8.38,
-        "is_zt": false,
-        "is_red": true
-      },
-      "d2": {
-        "date": "20261223",
-        "close": 18.36,
-        "chg": 7.56,
-        "cum_chg": 16.57,
-        "is_zt": false,
-        "is_red": true
-      },
-      "d3": {
-        "date": "20261224",
-        "close": 19.02,
-        "chg": 3.59,
-        "cum_chg": 20.76,
-        "is_zt": false,
-        "is_red": true
-      },
-      "d4": {
-        "date": "20261225",
-        "close": 18.0,
-        "chg": -5.36,
-        "cum_chg": 14.29,
-        "is_zt": false,
-        "is_red": false
-      },
-      "d5": {
-        "date": "20261228",
-        "close": 17.36,
-        "chg": -3.56,
-        "cum_chg": 10.22,
-        "is_zt": false,
-        "is_red": false
-      }
-    },
-    {
-      "code": "000796",
-      "name": "凯撒旅业",
-      "rec_close": 3.72,
-      "d1": {
-        "date": "20261222",
-        "close": 4.09,
-        "chg": 9.95,
-        "cum_chg": 9.95,
-        "is_zt": true,
-        "is_red": true
-      },
-      "d2": {
-        "date": "20261223",
-        "close": 3.97,
-        "chg": -2.93,
-        "cum_chg": 6.72,
-        "is_zt": false,
-        "is_red": false
-      },
-      "d3": {
-        "date": "20261224",
-        "close": 3.9,
-        "chg": -1.76,
-        "cum_chg": 4.84,
-        "is_zt": false,
-        "is_red": false
-      },
-      "d4": {
-        "date": "20261225",
-        "close": 3.51,
-        "chg": -10.0,
-        "cum_chg": -5.65,
-        "is_zt": false,
-        "is_red": false
-      },
-      "d5": {
-        "date": "20261228",
-        "close": 3.16,
-        "chg": -9.97,
-        "cum_chg": -15.05,
-        "is_zt": false,
-        "is_red": false
-      }
-    }
-  ],
   "20261222": [
     {
       "code": "000736",
@@ -168,7 +76,14 @@
         "is_zt": false,
         "is_red": true
       },
-      "d4": null,
+      "d4": {
+        "date": "20261230",
+        "close": 11.69,
+        "chg": -8.53,
+        "cum_chg": -4.26,
+        "is_zt": false,
+        "is_red": false
+      },
       "d5": null
     },
     {
@@ -199,7 +114,14 @@
         "is_zt": false,
         "is_red": false
       },
-      "d4": null,
+      "d4": {
+        "date": "20261230",
+        "close": 8.5,
+        "chg": -9.96,
+        "cum_chg": -18.97,
+        "is_zt": false,
+        "is_red": false
+      },
       "d5": null
     },
     {
@@ -230,7 +152,14 @@
         "is_zt": false,
         "is_red": true
       },
-      "d4": null,
+      "d4": {
+        "date": "20261230",
+        "close": 16.28,
+        "chg": -10.01,
+        "cum_chg": -4.57,
+        "is_zt": false,
+        "is_red": false
+      },
       "d5": null
     }
   ],
@@ -255,7 +184,14 @@
         "is_zt": true,
         "is_red": true
       },
-      "d3": null,
+      "d3": {
+        "date": "20261230",
+        "close": 10.43,
+        "chg": 1.76,
+        "cum_chg": 23.14,
+        "is_zt": false,
+        "is_red": true
+      },
       "d4": null,
       "d5": null
     }
@@ -266,6 +202,35 @@
       "code": "003016",
       "name": "欣贺股份",
       "rec_close": 6.92,
+      "d1": {
+        "date": "20261230",
+        "close": 6.23,
+        "chg": -9.97,
+        "cum_chg": -9.97,
+        "is_zt": false,
+        "is_red": false
+      },
+      "d2": null,
+      "d3": null,
+      "d4": null,
+      "d5": null
+    }
+  ],
+  "20261230": [
+    {
+      "code": "002912",
+      "name": "中新赛克",
+      "rec_close": 28.44,
+      "d1": null,
+      "d2": null,
+      "d3": null,
+      "d4": null,
+      "d5": null
+    },
+    {
+      "code": "000590",
+      "name": "古汉医药",
+      "rec_close": 8.07,
       "d1": null,
       "d2": null,
       "d3": null,

@@ -1,51 +1,4 @@
 {
-  "20261222": [
-    {
-      "code": "000736",
-      "name": "中交发展",
-      "rec_close": 4.38,
-      "d1": {
-        "date": "20261223",
-        "close": 4.1,
-        "chg": -6.39,
-        "cum_chg": -6.39,
-        "is_zt": false,
-        "is_red": false
-      },
-      "d2": {
-        "date": "20261224",
-        "close": 3.91,
-        "chg": -4.63,
-        "cum_chg": -10.73,
-        "is_zt": false,
-        "is_red": false
-      },
-      "d3": {
-        "date": "20261225",
-        "close": 3.68,
-        "chg": -5.88,
-        "cum_chg": -15.98,
-        "is_zt": false,
-        "is_red": false
-      },
-      "d4": {
-        "date": "20261228",
-        "close": 3.61,
-        "chg": -1.9,
-        "cum_chg": -17.58,
-        "is_zt": false,
-        "is_red": false
-      },
-      "d5": {
-        "date": "20261229",
-        "close": 3.55,
-        "chg": -1.66,
-        "cum_chg": -18.95,
-        "is_zt": false,
-        "is_red": false
-      }
-    }
-  ],
   "20261223": [],
   "20261224": [
     {
@@ -84,7 +37,14 @@
         "is_zt": false,
         "is_red": false
       },
-      "d5": null
+      "d5": {
+        "date": "20261231",
+        "close": 12.25,
+        "chg": 4.79,
+        "cum_chg": 0.33,
+        "is_zt": false,
+        "is_red": true
+      }
     },
     {
       "code": "002969",
@@ -122,7 +82,14 @@
         "is_zt": false,
         "is_red": false
       },
-      "d5": null
+      "d5": {
+        "date": "20261231",
+        "close": 7.96,
+        "chg": -6.35,
+        "cum_chg": -24.12,
+        "is_zt": false,
+        "is_red": false
+      }
     },
     {
       "code": "603221",
@@ -160,7 +127,14 @@
         "is_zt": false,
         "is_red": false
       },
-      "d5": null
+      "d5": {
+        "date": "20261231",
+        "close": 14.68,
+        "chg": -9.83,
+        "cum_chg": -13.95,
+        "is_zt": false,
+        "is_red": false
+      }
     }
   ],
   "20261225": [
@@ -192,7 +166,14 @@
         "is_zt": false,
         "is_red": true
       },
-      "d4": null,
+      "d4": {
+        "date": "20261231",
+        "close": 11.47,
+        "chg": 9.97,
+        "cum_chg": 35.42,
+        "is_zt": true,
+        "is_red": true
+      },
       "d5": null
     }
   ],
@@ -210,7 +191,14 @@
         "is_zt": false,
         "is_red": false
       },
-      "d2": null,
+      "d2": {
+        "date": "20261231",
+        "close": 5.61,
+        "chg": -9.95,
+        "cum_chg": -18.93,
+        "is_zt": false,
+        "is_red": false
+      },
       "d3": null,
       "d4": null,
       "d5": null
@@ -221,7 +209,14 @@
       "code": "002912",
       "name": "中新赛克",
       "rec_close": 28.44,
-      "d1": null,
+      "d1": {
+        "date": "20261231",
+        "close": 31.28,
+        "chg": 9.99,
+        "cum_chg": 9.99,
+        "is_zt": true,
+        "is_red": true
+      },
       "d2": null,
       "d3": null,
       "d4": null,
@@ -231,11 +226,19 @@
       "code": "000590",
       "name": "古汉医药",
       "rec_close": 8.07,
-      "d1": null,
+      "d1": {
+        "date": "20261231",
+        "close": 7.26,
+        "chg": -10.04,
+        "cum_chg": -10.04,
+        "is_zt": false,
+        "is_red": false
+      },
       "d2": null,
       "d3": null,
       "d4": null,
       "d5": null
     }
-  ]
+  ],
+  "20261231": []
 }
